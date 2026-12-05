@@ -17,12 +17,12 @@ DECKS = HERE.parent / "decks"
 # blob: (cx, cy, rx, ry, "#RRGGBB", alpha 0-255) in canvas pixels, then blurred by `blur`
 ASSETS = {
     "kr-class-presentation": [
-        dict(file="lens_cover.png", size=(560, 520), blur=40, blobs=[
-            (280, 170, 220, 80, "#1E3A6B", 70), (280, 230, 140, 40, "#FFFFFF", 150),
-            (270, 270, 190, 65, "#B9C3D3", 140), (270, 340, 230, 80, "#9FB0CC", 95),
-            (280, 390, 140, 30, "#FFFFFF", 120)]),
-        dict(file="lens_corner.png", size=(520, 420), blur=40, blobs=[
-            (260, 190, 200, 70, "#1E3A6B", 55), (280, 250, 150, 50, "#C9D2E0", 120)]),
+        dict(file="lens_cover.png", size=(620, 600), blur=34, blobs=[
+            (310, 200, 190, 62, "#1E3A6B", 105), (320, 240, 120, 30, "#FFFFFF", 170),
+            (300, 290, 170, 52, "#B9C3D3", 150), (300, 360, 200, 62, "#8FA3C4", 135),
+            (320, 410, 120, 26, "#FFFFFF", 140)]),
+        dict(file="lens_corner.png", size=(560, 460), blur=34, blobs=[
+            (280, 200, 170, 56, "#1E3A6B", 60), (290, 260, 130, 40, "#C9D2E0", 130)]),
     ],
 }
 
@@ -39,7 +39,8 @@ def make(spec, out_dir):
         layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         ImageDraw.Draw(layer).ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=hex_rgb(color) + (alpha,))
         img = Image.alpha_composite(img, layer)
-    img = img.filter(ImageFilter.GaussianBlur(spec["blur"]))
+    # blur in premultiplied alpha so transparent black does not leak a gray halo
+    img = img.convert("RGBa").filter(ImageFilter.GaussianBlur(spec["blur"])).convert("RGBA")
     path = out_dir / spec["file"]
     img.save(path)
     print(path.name)
