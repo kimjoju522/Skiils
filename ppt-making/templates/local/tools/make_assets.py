@@ -16,6 +16,10 @@ DECKS = HERE.parent / "decks"
 
 # blob: (cx, cy, rx, ry, "#RRGGBB", alpha 0-255) in canvas pixels, then blurred by `blur`
 ASSETS = {
+    "kr-activity-report": [
+        dict(file="glow_tl.png", size=(980, 640), blur=70, blobs=[(490, 300, 380, 230, "#FFFFFF", 235)]),
+        dict(file="glow_br.png", size=(900, 620), blur=70, blobs=[(450, 310, 330, 220, "#B7C6FF", 200)]),
+    ],
     "kr-class-presentation": [
         dict(file="lens_cover.png", size=(620, 600), blur=34, blobs=[
             (310, 200, 190, 62, "#1E3A6B", 105), (320, 240, 120, 30, "#FFFFFF", 170),
