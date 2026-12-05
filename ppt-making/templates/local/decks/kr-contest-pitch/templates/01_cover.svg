@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_contest_master" data-pptx-master-name="KR Contest"
+  data-pptx-layout="cover" data-pptx-layout-name="Cover">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F5"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="cover-card" x="858" y="51" width="371" height="618" href="../images/card_waves.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cover-arrow" cx="873" cy="138" r="24" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cover-arrow-a" x="873" y="147.12" fill="#0E0E0F" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="25" font-weight="700" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">↘</text>
+  <path id="cover-ff-0" d="M1150,600 L1166,609.0 L1150,618 Z" fill="#F2462E"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <path id="cover-ff-1" d="M1168,600 L1184,609.0 L1168,618 Z" fill="#F2462E"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-by" x="58" y="563" width="170" height="36" rx="18" fill="#E6E6E3"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-tag" x="238" y="563" width="110" height="36" rx="18" fill="#D8F24A"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="cover-meta-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="58 57 560 51.8">
+    <text id="cover-meta-carrier" data-pptx-carrier="true" x="58" y="76" fill="#55575D" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400"><tspan x="58" fill="#111111" font-weight="700" dy="0">2026 청년 아이디어 공모전</tspan><tspan x="58" dy="24">본선 발표 자료 · 팀 로컬리스트</tspan></text>
+  </g>
+  <g id="cover-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="54 238 760 271.2">
+    <text id="cover-title-carrier" data-pptx-carrier="true" x="54" y="352" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="110" font-weight="400" letter-spacing="-6"><tspan x="54" dy="0">로컬 브랜딩</tspan><tspan x="54" dy="118">제안.</tspan></text>
+  </g>
+  <g id="cover-by-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="58 563 170 36">
+    <text id="cover-by-carrier" data-pptx-carrier="true" x="143.0" y="587" fill="#0E0E0F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">By. 팀 로컬리스트</text>
+  </g>
+  <g id="cover-tag-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="238 563 110 36">
+    <text id="cover-tag-carrier" data-pptx-carrier="true" x="293.0" y="587" fill="#0E0E0F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">본선 진출</text>
+  </g>
+  <g id="foot-page-slot" data-pptx-placeholder="slide-number" data-pptx-idx="4"
+    data-pptx-bounds="44 681 200 25.16">
+    <text id="foot-page-carrier" data-pptx-carrier="true" x="44" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" letter-spacing="1">PAGE 1</text>
+  </g>
+  <g id="foot-team-slot" data-pptx-placeholder="footer" data-pptx-idx="5"
+    data-pptx-bounds="519 681 300 25.16">
+    <text id="foot-team-carrier" data-pptx-carrier="true" x="819" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" text-anchor="end" letter-spacing="1">LOCALIST</text>
+  </g>
+</svg>

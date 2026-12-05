@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_contest_master" data-pptx-master-name="KR Contest"
+  data-pptx-layout="roadmap" data-pptx-layout-name="Roadmap">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F5"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="road-line" x1="90" y1="360" x2="1190" y2="360" stroke="#111111" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="road-dot-1" cx="102" cy="360" r="12" fill="#111111"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="road-dot-2" cx="432" cy="360" r="12" fill="#111111"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="road-dot-3" cx="762" cy="360" r="12" fill="#111111"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="road-dot-4" cx="1092" cy="360" r="12" fill="#D8F24A" stroke="#111111" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <path id="road-ff-0" d="M1196,352 L1212,361.0 L1196,370 Z" fill="#F2462E"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <path id="road-ff-1" d="M1214,352 L1230,361.0 L1214,370 Z" fill="#F2462E"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="road-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="58 61 900 64.76">
+    <text id="road-title-carrier" data-pptx-carrier="true" x="58" y="108" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="43" font-weight="400" letter-spacing="-2">실행 로드맵</text>
+  </g>
+  <g id="road-time-1-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="90 290 190 36">
+    <text id="road-time-1-carrier" data-pptx-carrier="true" x="90" y="316" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="400">1~2개월</text>
+  </g>
+  <g id="road-head-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="90 400 190 48.96">
+    <text id="road-head-1-carrier" data-pptx-carrier="true" x="90" y="436" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">상권 조사</text>
+  </g>
+  <g id="road-desc-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="90 456 190 70">
+    <text id="road-desc-1-carrier" data-pptx-carrier="true" x="90" y="484" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="90" dy="0">상가 40곳 인터뷰</tspan><tspan x="90" dy="28">브랜드 후보 선정</tspan></text>
+  </g>
+  <g id="road-time-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="420 290 190 36">
+    <text id="road-time-2-carrier" data-pptx-carrier="true" x="420" y="316" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="400">3~4개월</text>
+  </g>
+  <g id="road-head-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="420 400 190 48.96">
+    <text id="road-head-2-carrier" data-pptx-carrier="true" x="420" y="436" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">아카이브 제작</text>
+  </g>
+  <g id="road-desc-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="420 456 190 70">
+    <text id="road-desc-2-carrier" data-pptx-carrier="true" x="420" y="484" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="420" dy="0">가게별 이야기 기록</tspan><tspan x="420" dy="28">사진·영상 촬영</tspan></text>
+  </g>
+  <g id="road-time-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="750 290 190 36">
+    <text id="road-time-3-carrier" data-pptx-carrier="true" x="750" y="316" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="400">5~6개월</text>
+  </g>
+  <g id="road-head-3-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="750 400 190 48.96">
+    <text id="road-head-3-carrier" data-pptx-carrier="true" x="750" y="436" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">온라인 공개</text>
+  </g>
+  <g id="road-desc-3-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="750 456 190 70">
+    <text id="road-desc-3-carrier" data-pptx-carrier="true" x="750" y="484" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="750" dy="0">웹 아카이브 오픈</tspan><tspan x="750" dy="28">SNS 캠페인</tspan></text>
+  </g>
+  <g id="road-time-4-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="1080 290 190 36">
+    <text id="road-time-4-carrier" data-pptx-carrier="true" x="1080" y="316" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="400">7개월~</text>
+  </g>
+  <g id="road-head-4-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="1080 400 190 48.96">
+    <text id="road-head-4-carrier" data-pptx-carrier="true" x="1080" y="436" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">창업 연결</text>
+  </g>
+  <g id="road-desc-4-slot" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="1080 456 190 70">
+    <text id="road-desc-4-carrier" data-pptx-carrier="true" x="1080" y="484" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="1080" dy="0">빈 상가 매칭</tspan><tspan x="1080" dy="28">청년 창업 지원</tspan></text>
+  </g>
+  <g id="foot-page-slot" data-pptx-placeholder="slide-number" data-pptx-idx="13"
+    data-pptx-bounds="44 681 200 25.16">
+    <text id="foot-page-carrier" data-pptx-carrier="true" x="44" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" letter-spacing="1">PAGE 5</text>
+  </g>
+  <g id="foot-team-slot" data-pptx-placeholder="footer" data-pptx-idx="14"
+    data-pptx-bounds="936 681 300 25.16">
+    <text id="foot-team-carrier" data-pptx-carrier="true" x="1236" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" text-anchor="end" letter-spacing="1">LOCALIST</text>
+  </g>
+</svg>
