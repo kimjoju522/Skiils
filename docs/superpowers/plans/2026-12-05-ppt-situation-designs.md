@@ -16,7 +16,7 @@
 - 원본 파일(`ppt-making/templates/{styles,decks,layouts,brands}/`, 기존 workflows·references·scripts)은 수정하지 않는다. 바꾸는 원본 파일은 `ppt-making/SKILL.md`의 표시된 단락 하나뿐이다.
 - ID: `kr-activity-report`, `kr-contest-pitch`, `kr-class-presentation`, `kr-club-intro`, `kr-portfolio`, `kr-cardnews` (스타일과 덱이 같은 ID를 쓴다).
 - 캔버스: 1~5번 `ppt169` 1280×720, `kr-cardnews`는 `moments` 1080×1080.
-- 주색: 성과 `#2F5BFF`(잉크 `#0B0F14`, 네이비 `#0B1A5C`, 포인트 라임 `#D4F53C`), 공모전 `#0E0E0F`(포인트 `#F2462E`·`#D8F24A`), 수업 `#7B2A26`(바탕 `#E4DFD3`, 글자 `#2B2622`, 보조 `#525C44`, 회색조 `#A39384`), 동아리 바탕 `#FFF8E7`(면 `#95BBEA`, 테두리 `#2A1716`, 포인트 `#930500`), 포트폴리오 `#1846C7`, 카드뉴스 포인트 `#D3968C`(바탕 `#F6F2DE`, 잉크 `#0A3323`, 번호·체크 `#105666`, 숫자 스티커 `#839958`, 마지막 장 `#0A3323`). 동아리·카드뉴스는 비비드를 작은 포인트에만 쓴다.
+- 주색: 성과 `#2F5BFF`(잉크 `#0B0F14`, 네이비 `#0B1A5C`, 포인트 라임 `#D4F53C`), 공모전 `#0E0E0F`(포인트 `#F2462E`·`#D8F24A`), 수업 `#1E3A6B`(바탕 `#F1F3F6`, 글자 `#16202F`, 본문 회색 `#5C6575`, 카드 `#FFFFFF`), 동아리 바탕 `#FFF8E7`(면 `#95BBEA`, 테두리 `#2A1716`, 포인트 `#930500`), 포트폴리오 `#1846C7`, 카드뉴스 포인트 `#D3968C`(바탕 `#F6F2DE`, 잉크 `#0A3323`, 번호·체크 `#105666`, 숫자 스티커 `#839958`, 마지막 장 `#0A3323`). 동아리·카드뉴스는 비비드를 작은 포인트에만 쓴다.
 - 한글 폰트 스택: `Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif`. 동아리 제목은 Pretendard 900, 포트폴리오 영문 제목은 `Montserrat, Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`.
 - 장식과 구성: 덱별 시안 `docs/superpowers/specs/situation-designs-pages.png`(소스 `situation-designs-pages.html`)의 표지·목차·본문을 그대로 재현하고, 나머지 페이지도 같은 언어로 만든다. 설계서 5.3.1의 본문 공통 구성을 쓴다. 흐린 블롭·그레인·3D 도형은 Pillow로 미리 렌더링한 투명 PNG(`images/`, 덱별 `templates/local/tools/make_assets.py`로 재생성 가능)로, 유리 카드·선·별·아이콘은 SVG 도형으로, 글자·숫자는 편집 가능한 텍스트로 둔다. SVG에 `feGaussianBlur` 등 실시간 블러를 쓰지 않는다.
 - 레퍼런스 이미지의 문구, 이름, 연락처, 로고, 사진, 일러스트는 넣지 않는다. 레퍼런스 원본 이미지는 저장소에 커밋하지 않는다.
@@ -75,8 +75,8 @@
 - Produces: 나머지 덱 Task가 따를 기준 구조. Master 하나(`kr_class_master`), 페이지마다 Layout 하나, 표준 placeholder 이름(`title`, `subtitle`, `body`, `footer`, `picture` 등)을 쓴다.
 
 - [ ] **Step 1:** `ppt-making/workflows/create-template/create-deck.md`, `ppt-making/references/pptx-structure-interface.md` §2, 견본 `ppt-making/templates/decks/中汽研/templates/`를 읽는다.
-- [ ] **Step 2:** `design_spec.md`를 쓴다. 프런트매터는 `deck_id: kr-class-presentation`, `kind: deck`, `category: scenario`, `primary_color: "#7B2A26"`, `canvas_format: ppt169`, `canvas_width: 1280`, `canvas_height: 720`, `canvas_viewbox: "0 0 1280 720"`, `replication_mode: standard`, `native_structure_mode: structured`, `page_count: 8`이다. §I~§V를 한국어로 쓰고, §V roster에는 8개 SVG를 모두 적는다.
-- [ ] **Step 3:** 장식 PNG를 만들고(`make_assets.py kr-class-presentation`) SVG 8장을 그린다. 디자인 방향은 시안 03(레퍼런스 4+5)이다. 배경 리넨 크림 `#E4DFD3`, 오른쪽 흐린 렌즈 블롭 PNG(브릭 러스트 `#7B2A26`·토프 `#A39384`·올리브 모스 `#525C44`), 제목 아래 2px 브릭 러스트 강조선, 둥근 카드(`rx` 12, 채움 `#F1EEE7`, 강조 카드 하나만 올리브 모스), 단계 번호 01~04.
+- [ ] **Step 2:** `design_spec.md`를 쓴다. 프런트매터는 `deck_id: kr-class-presentation`, `kind: deck`, `category: scenario`, `primary_color: "#1E3A6B"`, `canvas_format: ppt169`, `canvas_width: 1280`, `canvas_height: 720`, `canvas_viewbox: "0 0 1280 720"`, `replication_mode: standard`, `native_structure_mode: structured`, `page_count: 8`이다. §I~§V를 한국어로 쓰고, §V roster에는 8개 SVG를 모두 적는다.
+- [ ] **Step 3:** 장식 PNG를 만들고(`make_assets.py kr-class-presentation`) SVG 8장을 그린다. 디자인 방향은 시안 03(레퍼런스 4+5)이다. 배경 화이트그레이 `#F1F3F6`, 오른쪽 아주 옅은 네이비 렌즈 블롭 PNG(불투명도 약 0.3~0.5, 공식 발표 톤), 제목 아래 2px 딥 네이비 `#1E3A6B` 강조선, 흰 둥근 카드(`rx` 12, 채움 `#FFFFFF`, 강조 카드 하나만 딥 네이비), 단계 번호 01~04.
 - [ ] **Step 4: 구조 검증** — `$PY $PM/scripts/svg_quality_checker.py $PM/templates/local/decks/kr-class-presentation/templates --template-mode --canonical-authoring --format ppt169` → Expected: 오류 0.
 - [ ] **Step 5: 폰트 검증** — `grep -L "Malgun Gothic"`을 텍스트가 있는 모든 SVG에 실행한다. Expected: 출력 없음. `grep -c "feGaussianBlur"` → Expected: 모두 0.
 - [ ] **Step 6: 미리보기** — `template_preview_pptx.py`로 리뷰 PPTX를 만들고, Task 2 렌더러로 PNG를 만든다. Expected: 리뷰 PPTX 장수가 8장이다.
