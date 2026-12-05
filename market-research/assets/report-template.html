@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시장조사 보고서</title>
+<!--
+==================== 채우는 법 (Claude용) ====================
+1. 이 파일을 research/<브랜드>-<YYYYMMDD>/report.html 로 복사한다.
+2. <title>, 표지(.cover)의 제목·부제·기준일·작성자를 바꾼다.
+3. 각 <section>의 예시 내용을 실제 내용으로 바꾼다. 해당 없는 섹션은 통째로 지우고
+   목차(#toc)는 자동으로 다시 만들어진다(h2 기준).
+4. 근거 표시는 본문에 [원문], [요약], [추정], [판단] 을 글자 그대로 쓰면 색 배지로 바뀐다.
+   각주는 [1], [2] 처럼 쓰면 출처 목록(#sources)의 해당 항목으로 연결된다.
+5. 포지셔닝 맵: 아래 <script id="positioning-data"> 의 JSON만 채운다.
+   x, y 는 -5 ~ +5. target:true 인 브랜드가 강조된다. size(선택)는 원 크기(1~5).
+6. 예시 문구("브랜드 A", "예시")가 남지 않게 한다. 템플릿 안내 박스(.template-note)는 지운다.
+===============================================================
+-->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f1; --paper:#ffffff; --ink:#1f2328; --muted:#5f6670; --line:#dcdfe3;
+  --point:#2f5bea; --point-soft:#e8eefe;
+  --s:#2e8b57; --w:#c0392b; --o:#2f5bea; --t:#d68910;
+  --tag-orig:#1e7d4f; --tag-sum:#8a6d00; --tag-est:#6c3fb5; --tag-judge:#4a5560;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --paper:#1f2226; --ink:#e7e9ec; --muted:#a3aab3; --line:#353a40;
+    --point:#7c9cff; --point-soft:#262f4a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --paper:#1f2226; --ink:#e7e9ec; --muted:#a3aab3; --line:#353a40;
+  --point:#7c9cff; --point-soft:#262f4a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.7;word-break:keep-all}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line);font-size:14px}
+.toolbar button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.toolbar button.on{background:var(--point);border-color:var(--point);color:#fff}
+.toolbar .sp{flex:1}
+.toolbar .legend{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted)}
+main{max-width:960px;margin:24px auto;padding:0 16px}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:40px 44px;margin-bottom:24px}
+@media (max-width:640px){.page{padding:24px 18px}}
+.cover{min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.cover .kicker{color:var(--point);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:40px;line-height:1.25;margin:8px 0 12px;font-weight:900}
+.cover .meta{color:var(--muted)}
+h2{font-size:24px;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+.lead{font-weight:700;margin:12px 0 16px}
+.reading{background:var(--point-soft);border-left:4px solid var(--point);padding:10px 14px;border-radius:6px;margin:10px 0 18px;font-size:15px}
+.reading::before{content:"표에서 읽히는 것";display:block;font-weight:700;font-size:13px;color:var(--point);margin-bottom:2px}
+.summary{font-size:17px}
+.summary li{margin-bottom:6px}
+.table-wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:var(--point-soft);font-weight:700;white-space:nowrap}
+tr.target td{background:color-mix(in srgb,var(--point-soft) 55%,transparent);font-weight:500}
+caption{caption-side:top;text-align:left;font-weight:700;padding:4px 0;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border-radius:4px;color:#fff;vertical-align:1px;margin:0 1px;white-space:nowrap}
+.tag.orig{background:var(--tag-orig)}.tag.sum{background:var(--tag-sum)}.tag.est{background:var(--tag-est)}.tag.judge{background:var(--tag-judge)}
+a.fn{font-size:11px;vertical-align:super;text-decoration:none;color:var(--point);font-weight:700}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:640px){.swot{grid-template-columns:1fr}}
+.swot>div{border:1px solid var(--line);border-top:5px solid;border-radius:8px;padding:12px 14px}
+.swot .S{border-top-color:var(--s)}.swot .W{border-top-color:var(--w)}.swot .O{border-top-color:var(--o)}.swot .T{border-top-color:var(--t)}
+.swot h4{margin:0 0 6px;font-size:15px}
+.swot ol{margin:0;padding-left:20px;font-size:14px}
+.map-box{display:flex;flex-direction:column;align-items:center;margin:10px 0}
+#posmap{width:100%;max-width:620px;height:auto}
+#posmap text{fill:var(--ink);font-family:'Noto Sans KR',sans-serif}
+.map-note{font-size:13px;color:var(--muted);max-width:620px}
+.template-note{border:2px dashed var(--t);border-radius:8px;padding:10px 14px;color:var(--muted);font-size:13px;margin-bottom:16px}
+ol.sources{font-size:13px;padding-left:28px}
+ol.sources li{margin-bottom:4px;scroll-margin-top:70px}
+ol.sources li:target{background:var(--point-soft)}
+#toc ol{padding-left:20px}
+#toc a{color:var(--ink)}
+body.editing [contenteditable="true"]{outline:1px dashed var(--line)}
+body.editing [contenteditable="true"]:focus{outline:2px solid var(--point)}
+@media print{
+  :root{--bg:#fff;--paper:#fff;--ink:#000;--line:#bbb;--point-soft:#eef2fd}
+  .toolbar,.template-note{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .page{border:none;border-radius:0;padding:0 0 12mm;margin:0;break-after:page}
+  .page:last-child{break-after:auto}
+  table,.swot>div,.map-box{break-inside:avoid}
+  a{color:inherit}
+  @page{size:A4;margin:16mm 14mm}
+  .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,tr.target td,.reading{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button id="btn-edit" type="button">✏️ 편집 모드</button>
+  <button id="btn-print" type="button">🖨️ PDF로 저장</button>
+  <button id="btn-theme" type="button">🌓 테마</button>
+  <span class="sp"></span>
+  <span class="legend">근거: [원문] [요약] [추정] [판단]</span>
+</div>
+
+<main id="report">
+
+<section class="page cover">
+  <div class="kicker">시장조사 보고서</div>
+  <h1>브랜드 A 경쟁사·시장 분석</h1>
+  <div class="meta">기준일 2026-00-00 · 작성 ○○조 · 목적: 표준 · 깊이: 표준</div>
+</section>
+
+<section class="page" id="toc-page">
+  <div class="template-note">템플릿 안내: 이 점선 박스와 모든 예시 문구를 지우고 실제 내용으로 바꾸세요. 해당 없는 섹션은 통째로 삭제하면 목차가 자동으로 바뀝니다.</div>
+  <h2 data-notoc>목차</h2>
+  <nav id="toc"></nav>
+</section>
+
+<section class="page">
+  <h2>3줄 요약</h2>
+  <ol class="summary">
+    <li>(결론 1 — 숫자 포함) [원문][1]</li>
+    <li>(결론 2)</li>
+    <li>(제언 핵심)</li>
+  </ol>
+</section>
+
+<section class="page">
+  <h2>조사 개요</h2>
+  <table><tbody>
+    <tr><th>목적</th><td></td></tr>
+    <tr><th>분석 대상</th><td>브랜드 A (운영사 ○○, 분석 단위: 브랜드 전체)</td></tr>
+    <tr><th>범위</th><td>지역: 한국 / 기준일: 2026-00-00 / 경쟁사 ○개</td></tr>
+    <tr><th>방법</th><td>공시·통계·공식 채널·광고 라이브러리·기사 조사</td></tr>
+    <tr><th>조사 범위</th><td>웹 검색 ○회, 원문 확인 ○건, 로그인 벽: ○○</td></tr>
+    <tr><th>가정</th><td>(“알아서” 진행했으면 무엇을 어떻게 정했는지)</td></tr>
+  </tbody></table>
+</section>
+
+<section class="page">
+  <h2>시장 현황</h2>
+  <p class="lead">(이 장의 결론 한 문장)</p>
+  <h3>시장 정의와 규모</h3>
+  <p>시장 정의: (어떤 제품을, 어느 지역에서, 누구에게)</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>지표</th><th>값</th><th>기준</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>시장 규모</td><td></td><td>(연도, 단위·기준)</td><td>[원문][1]</td></tr>
+      <tr><td>성장률</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <h3>주요 트렌드</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>트렌드</th><th>근거</th><th>브랜드에 주는 의미</th></tr></thead>
+    <tbody><tr><td></td><td></td><td>[판단]</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="page">
+  <h2>대상 브랜드 프로필</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>회사 / 설립 / 본사</td><td></td><td></td></tr>
+      <tr><td>카테고리 / 대표 제품</td><td></td><td></td></tr>
+      <tr><td>가격대</td><td></td><td></td></tr>
+      <tr><td>유통 채널</td><td></td><td></td></tr>
+      <tr><td>매출·영업이익</td><td></td><td></td></tr>
+      <tr><td>슬로건·핵심 메시지</td><td></td><td></td></tr>
+      <tr><td>최근 1년 주요 이슈</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="page">
+  <h2>경쟁 환경</h2>
+  <p class="lead">(이 장의 결론 한 문장)</p>
+  <h3>경쟁사 선정</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>구분</th><th>브랜드</th><th>선정 이유</th></tr></thead>
+    <tbody><tr><td>직접 경쟁</td><td></td><td></td></tr></tbody>
+  </table></div>
+
+  <h3>제품·가격·유통 비교</h3>
+  <div class="table-wrap"><table>
+    <caption>표 A. 제품·가격·유통</caption>
+    <thead><tr><th>구분</th><th>브랜드</th><th>회사</th><th>대표 제품</th><th>정가(용량)</th><th>용량당 가격</th><th>주 유통 채널</th><th>핵심 차별점</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr class="target"><td>대상</td><td>브랜드 A</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>직접</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="reading">(2~3줄) [판단]</p>
+
+  <h3>SNS 운영 비교</h3>
+  <div class="table-wrap"><table>
+    <caption>표 B. SNS 운영</caption>
+    <thead><tr><th>브랜드</th><th>채널(계정)</th><th>팔로워(확인일)</th><th>최근 게시 빈도</th><th>콘텐츠 축</th><th>형식 비중</th><th>톤앤매너</th><th>눈에 띄는 캠페인</th></tr></thead>
+    <tbody>
+      <tr class="target"><td>브랜드 A</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="reading">(2~3줄) [판단]</p>
+
+  <h3>광고 카피 비교</h3>
+  <div class="table-wrap"><table>
+    <caption>표 C. 광고 카피</caption>
+    <thead><tr><th>브랜드</th><th>카피(원문)</th><th>매체·형식</th><th>집행 시기</th><th>소구 유형</th><th>타깃</th><th>핵심 혜택</th><th>CTA</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr class="target"><td>브랜드 A</td><td>“ ”</td><td></td><td></td><td>[판단]</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="reading">(2~3줄) [판단]</p>
+</section>
+
+<section class="page">
+  <h2>포지셔닝 분석</h2>
+  <p class="lead">(이 장의 결론 한 문장)</p>
+  <div class="map-box">
+    <svg id="posmap" viewBox="0 0 620 560" role="img" aria-label="포지셔닝 맵"></svg>
+    <p class="map-note" id="map-note"></p>
+  </div>
+  <h3>축 선정 근거</h3>
+  <ul><li>가로축: </li><li>세로축: </li></ul>
+  <h3>좌표 근거와 포지셔닝 문장</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>브랜드</th><th>좌표 (x, y)</th><th>좌표 근거</th><th>포지셔닝 문장</th></tr></thead>
+    <tbody><tr class="target"><td>브랜드 A</td><td></td><td>[판단]</td><td></td></tr></tbody>
+  </table></div>
+  <h3>빈 자리</h3>
+  <p></p>
+</section>
+
+<section class="page">
+  <h2>3C 분석과 핵심 성공 요인</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>C</th><th>핵심 사실</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>Customer (고객·시장)</td><td><ul><li></li></ul></td><td></td></tr>
+      <tr><td>Competitor (경쟁사)</td><td><ul><li></li></ul></td><td></td></tr>
+      <tr><td>Company (자사)</td><td><ul><li></li></ul></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <h3>KSF (핵심 성공 요인)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>고객이 중시</th><th>경쟁사 현황</th><th>자사 역량</th><th>KSF</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="page">
+  <h2>STP</h2>
+  <p class="lead">(현재 STP 추론인지, 새 제안인지 밝힌다)</p>
+  <h3>세분화</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>세그먼트</th><th>특징</th><th>규모</th><th>성장성</th><th>경쟁 강도</th><th>자사 적합도</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table></div>
+  <h3>표적 선정</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>세그먼트</th><th>규모 (×0.3)</th><th>성장성 (×0.2)</th><th>경쟁 강도 낮음 (×0.2)</th><th>자사 적합도 (×0.3)</th><th>합계</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table></div>
+  <p>표적화 전략: </p>
+  <h3>페르소나 (가상 인물)</h3>
+  <div class="table-wrap"><table><tbody>
+    <tr><th>이름·나이·상황</th><td></td></tr>
+    <tr><th>구매 동기</th><td></td></tr>
+    <tr><th>불만</th><td></td></tr>
+    <tr><th>정보·구매 채널</th><td></td></tr>
+    <tr><th>근거</th><td></td></tr>
+  </tbody></table></div>
+  <h3>포지셔닝</h3>
+  <p>현재: <br>권장: </p>
+</section>
+
+<section class="page">
+  <h2>SWOT과 TOWS 전략</h2>
+  <div class="swot">
+    <div class="S"><h4>S 강점 (내부)</h4><ol><li></li></ol></div>
+    <div class="W"><h4>W 약점 (내부)</h4><ol><li></li></ol></div>
+    <div class="O"><h4>O 기회 (외부)</h4><ol><li></li></ol></div>
+    <div class="T"><h4>T 위협 (외부)</h4><ol><li></li></ol></div>
+  </div>
+  <h3>TOWS 전략</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>구분</th><th>전략</th><th>조합</th></tr></thead>
+    <tbody>
+      <tr><td>SO</td><td></td><td>S? × O?</td></tr>
+      <tr><td>ST</td><td></td><td></td></tr>
+      <tr><td>WO</td><td></td><td></td></tr>
+      <tr><td>WT</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="page">
+  <h2>시사점과 제언</h2>
+  <h3>핵심 발견</h3>
+  <ol><li></li></ol>
+  <h3>제언</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>제언</th><th>대상·채널</th><th>성과 지표</th><th>근거 분석</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="page">
+  <h2>한계와 추가 조사 제안</h2>
+  <ul><li></li></ul>
+</section>
+
+<section class="page" id="sources-page">
+  <h2>출처</h2>
+  <ol class="sources" id="sources">
+    <li>기관명. (연도). <i>제목</i>. URL — 확인일 2026-00-00, 원문</li>
+  </ol>
+</section>
+
+</main>
+
+<!-- 포지셔닝 맵 데이터: 이것만 채우면 맵이 그려진다 -->
+<script type="application/json" id="positioning-data">
+{
+  "xAxis": {"left": "저가 (1만 원대)", "right": "고가 (4만 원대)"},
+  "yAxis": {"bottom": "기능·성분 중심", "top": "감성·무드 중심"},
+  "sizeLabel": "",
+  "note": "좌표는 분석자 판단([판단]). 가로축은 용량당 가격 구간으로 환산.",
+  "brands": [
+    {"name": "브랜드 A", "x": 1.5, "y": 2.5, "target": true},
+    {"name": "예시 경쟁 B", "x": -2, "y": -1.5},
+    {"name": "예시 경쟁 C", "x": 3.5, "y": -3}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  // ---- 근거 배지와 각주 링크 ----
+  var TAGS = {"원문":"orig","요약":"sum","추정":"est","판단":"judge"};
+  function decorate(root){
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var p = n.parentNode;
+        if(!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest('.tag,.fn')) return NodeFilter.FILTER_REJECT;
+        return /\[(원문|요약|추정|판단|\d{1,3})\]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var frag = document.createDocumentFragment();
+      var parts = n.nodeValue.split(/(\[(?:원문|요약|추정|판단|\d{1,3})\])/);
+      parts.forEach(function(s){
+        var m = /^\[(.+)\]$/.exec(s);
+        if(m && TAGS[m[1]]){
+          var sp = document.createElement('span'); sp.className = 'tag ' + TAGS[m[1]]; sp.textContent = m[1];
+          sp.contentEditable = 'false'; frag.appendChild(sp);
+        } else if(m && /^\d+$/.test(m[1]) && !n.parentNode.closest('#sources-page')){
+          var a = document.createElement('a'); a.className = 'fn'; a.href = '#src-' + m[1]; a.textContent = '[' + m[1] + ']';
+          frag.appendChild(a);
+        } else if(s){ frag.appendChild(document.createTextNode(s)); }
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+    document.querySelectorAll('#sources > li').forEach(function(li, i){ li.id = 'src-' + (i + 1); });
+  }
+
+  // ---- 목차 ----
+  function buildToc(){
+    var toc = document.getElementById('toc'); if(!toc) return;
+    var ol = document.createElement('ol');
+    document.querySelectorAll('#report h2:not([data-notoc])').forEach(function(h, i){
+      h.id = h.id || 'sec-' + (i + 1);
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li);
+    });
+    toc.innerHTML = ''; toc.appendChild(ol);
+  }
+
+  // ---- 포지셔닝 맵 ----
+  function drawMap(){
+    var svg = document.getElementById('posmap'); if(!svg) return;
+    var data;
+    try { data = JSON.parse(document.getElementById('positioning-data').textContent); }
+    catch(e){ svg.outerHTML = '<p style="color:var(--w)">포지셔닝 맵 데이터(JSON) 형식 오류: ' + e.message + '</p>'; return; }
+    var NS = 'http://www.w3.org/2000/svg', W = 620, H = 560, pad = 70, cx = W/2, cy = H/2 - 10;
+    var R = (Math.min(W, H) - pad * 2) / 2;
+    function el(tag, attrs, text){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; svg.appendChild(e); return e; }
+    function px(v){ return cx + Math.max(-5, Math.min(5, v)) / 5 * R; }
+    function py(v){ return cy - Math.max(-5, Math.min(5, v)) / 5 * R; }
+    svg.innerHTML = '';
+    var cs = getComputedStyle(document.documentElement);
+    var line = cs.getPropertyValue('--line').trim(), ink = cs.getPropertyValue('--ink').trim(),
+        muted = cs.getPropertyValue('--muted').trim(), point = cs.getPropertyValue('--point').trim();
+    el('rect', {x: cx - R, y: cy - R, width: R * 2, height: R * 2, fill: 'none', stroke: line});
+    el('line', {x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: muted, 'stroke-width': 1.5});
+    el('line', {x1: cx, y1: cy - R, x2: cx, y2: cy + R, stroke: muted, 'stroke-width': 1.5});
+    el('text', {x: cx - R, y: cy + R + 22, 'font-size': 13}, '◀ ' + data.xAxis.left);
+    el('text', {x: cx + R, y: cy + R + 22, 'font-size': 13, 'text-anchor': 'end'}, data.xAxis.right + ' ▶');
+    el('text', {x: cx, y: cy - R - 10, 'font-size': 13, 'text-anchor': 'middle'}, '▲ ' + data.yAxis.top);
+    el('text', {x: cx, y: cy + R + 44, 'font-size': 13, 'text-anchor': 'middle'}, '▼ ' + data.yAxis.bottom);
+    (data.brands || []).forEach(function(b){
+      var r = 7 + (b.size ? Math.max(1, Math.min(5, b.size)) * 4 : 4);
+      var x = px(b.x), y = py(b.y);
+      el('circle', {cx: x, cy: y, r: r, fill: b.target ? point : muted, 'fill-opacity': b.target ? .9 : .45, stroke: b.target ? point : 'none', 'stroke-width': 2});
+      var t = el('text', {x: x, y: y - r - 6, 'font-size': b.target ? 15 : 13, 'font-weight': b.target ? 700 : 500, 'text-anchor': 'middle'}, b.name);
+      t.setAttribute('fill', ink);
+    });
+    var note = document.getElementById('map-note');
+    if(note){ note.textContent = (data.note || '') + (data.sizeLabel ? ' 원 크기: ' + data.sizeLabel + '.' : ''); decorate(note); }
+  }
+
+  // ---- 도구 막대 ----
+  var editing = false;
+  document.getElementById('btn-edit').addEventListener('click', function(){
+    editing = !editing; this.classList.toggle('on', editing);
+    document.body.classList.toggle('editing', editing);
+    document.querySelectorAll('#report h1,#report h2,#report h3,#report h4,#report p,#report li,#report td,#report th,#report .meta,#report .kicker')
+      .forEach(function(n){ if(n.closest('#toc')) return; n.contentEditable = editing ? 'true' : 'false'; });
+    if(!editing){ buildToc(); }
+  });
+  document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('btn-theme').addEventListener('click', function(){
+    var r = document.documentElement, cur = r.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-theme', dark ? 'light' : 'dark'); drawMap();
+  });
+  window.addEventListener('beforeprint', function(){ document.documentElement.setAttribute('data-theme','light'); drawMap(); });
+
+  decorate(document.getElementById('report'));
+  buildToc();
+  drawMap();
+})();
+</script>
+</body>
+</html>
