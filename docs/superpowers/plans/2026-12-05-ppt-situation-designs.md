@@ -18,7 +18,7 @@
 - 캔버스: 1~5번 `ppt169` 1280×720, `kr-cardnews`는 `moments` 1080×1080.
 - 주색: 성과 `#3B6FE0`, 공모전 `#F2685B`, 수업 `#4A6CF7`, 동아리 `#8FA8D8`(텍스트 `#1E1E28`), 포트폴리오 `#1846C7`, 카드뉴스 `#6C8EF5`.
 - 한글 폰트 스택: `Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif`. 동아리 제목은 `'Playfair Display', 'Nanum Myeongjo', Georgia, serif`, 포트폴리오 영문 제목은 `Montserrat, Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`.
-- 장식: 실시간 블러 금지. 흐린 블롭은 바깥 `stop-opacity` 0인 `radialGradient`, 유리 카드는 반투명 흰 패널 + 밝은 테두리 + 옅은 그림자(`svg-effects.md` §6.5). 글자·숫자는 편집 가능한 텍스트로 둔다.
+- 장식: 표지 시안 `docs/superpowers/specs/situation-designs-preview.png`(소스: `situation-designs-preview.html`)의 모습을 그대로 재현한다. 흐린 블롭·그레인·3D 도형은 Pillow로 미리 렌더링한 투명 PNG(`images/`, 덱별 `templates/local/tools/make_assets.py`로 재생성 가능)로, 유리 카드·선·별·아이콘은 SVG 도형으로, 글자·숫자는 편집 가능한 텍스트로 둔다. SVG에 `feGaussianBlur` 등 실시간 블러를 쓰지 않는다.
 - 레퍼런스 이미지의 문구, 이름, 연락처, 로고, 사진, 일러스트는 넣지 않는다. 레퍼런스 원본 이미지는 저장소에 커밋하지 않는다.
 - 덱당 페이지 7~8장 이하. 스펙 본문은 한국어로 쓴다.
 
@@ -74,7 +74,7 @@
 
 - [ ] **Step 1:** `ppt-making/workflows/create-template/create-deck.md`, `ppt-making/references/pptx-structure-interface.md` §2, 견본 `ppt-making/templates/decks/中汽研/templates/`를 읽는다.
 - [ ] **Step 2:** `design_spec.md`를 쓴다. 프런트매터는 `deck_id: kr-class-presentation`, `kind: deck`, `category: scenario`, `primary_color: "#4A6CF7"`, `canvas_format: ppt169`, `canvas_width: 1280`, `canvas_height: 720`, `canvas_viewbox: "0 0 1280 720"`, `replication_mode: standard`, `native_structure_mode: structured`, `page_count: 8`이다. §I~§V를 한국어로 쓰고, §V roster에는 8개 SVG를 모두 적는다.
-- [ ] **Step 3:** SVG 8장을 그린다. 디자인 방향(레퍼런스 4+5): 배경 `#E9ECF3`, 오른쪽 흐린 블루 `radialGradient` 블롭, 제목 아래 2px 강조선, 둥근 카드(`rx` 12, 채움 `#F4F6FA`), 단계 번호 01~04.
+- [ ] **Step 3:** 장식 PNG를 만들고(`make_assets.py kr-class-presentation`) SVG 8장을 그린다. 디자인 방향은 시안 03(레퍼런스 4+5)이다. 배경 `#E7E9F0`, 오른쪽 흐린 블루 렌즈 블롭 PNG, 제목 아래 2px 강조선, 둥근 카드(`rx` 12, 채움 `#F4F6FA`), 단계 번호 01~04.
 - [ ] **Step 4: 구조 검증** — `$PY $PM/scripts/svg_quality_checker.py $PM/templates/local/decks/kr-class-presentation/templates --template-mode --canonical-authoring --format ppt169` → Expected: 오류 0.
 - [ ] **Step 5: 폰트 검증** — `grep -L "Malgun Gothic"`을 텍스트가 있는 모든 SVG에 실행한다. Expected: 출력 없음. `grep -c "feGaussianBlur"` → Expected: 모두 0.
 - [ ] **Step 6: 미리보기** — `template_preview_pptx.py`로 리뷰 PPTX를 만들고, Task 2 렌더러로 PNG를 만든다. Expected: 리뷰 PPTX 장수가 8장이다.
