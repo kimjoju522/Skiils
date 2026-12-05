@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상황별 PPT 디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Cinzel:wght@600;700&display=swap">
+<style>
+:root{--page:#ECEEF2;--ink:#1B1E26;--muted:#7A7F8C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);padding:40px 16px 48px}
+.wrap{max-width:1480px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+header h1{font-size:28px;font-weight:800;letter-spacing:-.03em}
+header p{font-size:13px;color:var(--muted)}
+.deck{margin-bottom:34px}
+.lab{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.lab i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#1B1E26;border-radius:20px;padding:2px 8px}
+.lab b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.lab span{font-size:12.5px;color:var(--muted)}
+.lab .new{background:#F2462E}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cap{font-size:11.5px;color:var(--muted);margin-top:6px}
+.s{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;container-type:inline-size;box-shadow:0 1px 2px rgba(20,30,60,.06),0 8px 22px rgba(20,30,60,.08)}
+.sq{aspect-ratio:1/1}
+.s>*{position:absolute}
+.bl{filter:blur(5cqw)}
+.rnd{border-radius:50%}
+
+/* ====== 01 성과 (blue glass) ====== */
+.A{background:linear-gradient(180deg,#EDF2FB,#E2E9F7)}
+.A .g1{width:60cqw;height:40cqw;left:-10cqw;top:-12cqw;border-radius:50%;background:#fff;filter:blur(6cqw)}
+.A .g2{width:50cqw;height:36cqw;right:-12cqw;bottom:-14cqw;border-radius:50%;background:#CFDDFB;filter:blur(6cqw)}
+.A .logo{left:4.2cqw;top:3.4cqw;display:flex;align-items:center;gap:.8cqw;font-weight:800;font-size:1.7cqw;color:#2C3340}
+.A .logo::before{content:"";width:2.2cqw;height:2.2cqw;border-radius:.5cqw;background:linear-gradient(135deg,#7FA6FF,#2F6BF2)}
+.A .date{right:4.2cqw;top:3.4cqw;font-size:1.7cqw;font-weight:700;color:#2C3340}
+.A .panel{border-radius:2.6cqw;background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(255,255,255,.58));border:.22cqw solid rgba(255,255,255,.95);box-shadow:0 2cqw 5cqw rgba(70,100,170,.13)}
+.A .cube{border-radius:1.6cqw;background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(205,222,255,.78));border:.2cqw solid #fff;box-shadow:0 1.6cqw 3.2cqw rgba(60,110,230,.22)}
+.A .cube i{position:absolute;background:linear-gradient(180deg,#6E9BFF,#2F66EE);border-radius:.4cqw}
+.A .tabs{right:4.2cqw;top:3cqw;display:flex;gap:.6cqw}
+.A .tabs span{font-size:1.3cqw;font-weight:600;color:#7E8AA3;background:rgba(255,255,255,.7);border:.15cqw solid #fff;border-radius:3cqw;padding:.4cqw 1.2cqw}
+.A .tabs span.on{background:#3C7AF5;color:#fff;border-color:#3C7AF5}
+.A .eyebrow{font-size:1.5cqw;font-weight:700;color:#3C7AF5;background:#E3ECFF;border-radius:3cqw;padding:.4cqw 1.2cqw}
+.A .h{font-size:3.4cqw;font-weight:800;letter-spacing:-.04em;color:#2B2F38;line-height:1.3}
+.A .k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw}
+.A .k b{font-size:5.6cqw;font-weight:800;color:#3C7AF5;letter-spacing:-.04em;line-height:1}
+.A .k b small{font-size:2.6cqw}
+.A .k span{font-size:1.45cqw;color:#5D6473;font-weight:600}
+.A .k em{font-style:normal;font-size:1.2cqw;color:#fff;background:#3C7AF5;border-radius:2cqw;padding:.25cqw .9cqw;font-weight:700}
+
+/* ====== 02 공모전 (mono + red/lime) ====== */
+.B{background:#F7F7F5;color:#111}
+.B.dark{background:#0E0E0F;color:#fff}
+.ff{display:flex;gap:.45cqw}
+.ff i{width:0;height:0;border-top:1.15cqw solid transparent;border-bottom:1.15cqw solid transparent;border-left:1.6cqw solid #F2462E;display:block}
+.lime{width:3.4cqw;height:3.4cqw;border-radius:50%;background:#D8F24A;display:flex;align-items:center;justify-content:center;font-size:1.9cqw;font-weight:900;color:#111;line-height:1}
+.B .ph{border-radius:2.2cqw;overflow:hidden}
+.B .foot{left:3.4cqw;right:3.4cqw;bottom:2.4cqw;display:flex;justify-content:space-between;font-size:1cqw;color:#8B8D93;letter-spacing:.06em}
+.B.dark .foot{color:#6C6E74}
+.B .big{font-weight:500;letter-spacing:-.06em;line-height:1}
+.pill{font-size:1.25cqw;border-radius:3cqw;padding:.4cqw 1.2cqw;font-weight:600}
+.B .rowk{display:flex;align-items:center;border-radius:1.6cqw;padding:0 2cqw}
+.B .rowk b{font-weight:500;font-size:3.6cqw;letter-spacing:-.05em;width:15cqw}
+.B .rowk span{font-size:1.3cqw;color:#76787E;width:10cqw}
+.B .rowk p{font-size:1.1cqw;color:#8B8D93;flex:1;line-height:1.5}
+
+/* ====== 03 수업 (soft lens) ====== */
+.C{background:#E7E9F0;color:#1D2640}
+.C .lens>div{position:absolute;border-radius:50%;filter:blur(3.4cqw)}
+.C .t{font-size:3.4cqw;font-weight:600;letter-spacing:-.04em}
+.C .bar{width:5cqw;height:.3cqw;background:#3F63F2}
+.C .card{background:#F3F5F9;border-radius:1.8cqw;padding:2.2cqw}
+.C .card h4{font-size:1.75cqw;font-weight:700;margin-bottom:1cqw;letter-spacing:-.03em}
+.C .card p{font-size:1.2cqw;color:#5B6274;line-height:1.6}
+.C .num{color:#3F63F2;font-weight:700}
+
+/* ====== 04 동아리 (pastel serif) ====== */
+.D{background:#F6F7FB;color:#17171F}
+.D .hz{border-radius:50%;filter:blur(7cqw)}
+.D .serif{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.02em;line-height:1}
+.D .ocard{border:.18cqw solid #17171F;border-radius:3cqw;padding:2.6cqw;font-size:1.3cqw;line-height:1.65;color:#3A3D49;background:rgba(255,255,255,.35)}
+.D .ocard b{display:block;font-size:1.8cqw;color:#17171F;margin-bottom:.8cqw;letter-spacing:-.02em}
+.D .arch{border-radius:10cqw 10cqw 1.2cqw 1.2cqw;border:.18cqw solid #17171F;overflow:hidden}
+
+/* ====== 05 포트폴리오 (cobalt) ====== */
+.E{background:#E7E7E8;color:#121318}
+.E .mont{font-family:Montserrat,sans-serif}
+.E .blk{background:#1846C7;color:#fff}
+.E .tile{border-radius:.4cqw;overflow:hidden}
+
+/* ====== 06 카드뉴스 ====== */
+.F{background:#F4F5FB}
+.F .g{border-radius:50%;filter:blur(6cqw)}
+.F .pillb{font-size:2.6cqw;font-weight:700;color:#fff;background:#6C8EF5;border-radius:4cqw;padding:.8cqw 2.4cqw}
+.F .glass{border-radius:3cqw;background:rgba(255,255,255,.72);border:.3cqw solid #fff;box-shadow:0 2cqw 4cqw rgba(90,110,180,.12)}
+.F .foot{left:7cqw;right:7cqw;bottom:6cqw;display:flex;justify-content:space-between;font-size:2.4cqw;color:#6A7080;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>상황별 PPT 디자인 시안 · 표지와 본문</h1>
+  <p>공모전은 흑백 미니멀로 교체(A) · 큰 숫자·카드·사진 카드 본문 구성을 전 덱에 응용(D) · 실제 덱은 7~8장</p>
+</header>
+
+<!-- ================= 01 ================= -->
+<section class="deck">
+  <div class="lab"><i>01</i><b>대외활동 성과 발표</b><span>운영진 · 기업 담당자 앞 · 연블루 유리</span></div>
+  <div class="row">
+    <div><div class="s A">
+      <div class="g1"></div><div class="g2"></div>
+      <div class="logo">TEAM NAME</div><div class="date">2026.12.05</div>
+      <div class="panel" style="left:6cqw;right:6cqw;top:9cqw;bottom:5.5cqw"></div>
+      <div class="cube" style="left:9cqw;top:31cqw;width:9cqw;height:9cqw"><i style="left:2cqw;bottom:2.4cqw;width:1.4cqw;height:2.4cqw"></i><i style="left:3.8cqw;bottom:2.4cqw;width:1.4cqw;height:3.8cqw"></i><i style="left:5.6cqw;bottom:2.4cqw;width:1.4cqw;height:5.2cqw"></i></div>
+      <div class="cube" style="right:9cqw;top:14cqw;width:10cqw;height:8.5cqw"><i style="left:4.1cqw;top:1.6cqw;width:1.9cqw;height:1.9cqw;border-radius:50%"></i><i style="left:3.2cqw;top:4cqw;width:3.7cqw;height:2.4cqw;border-radius:2cqw 2cqw .5cqw .5cqw"></i></div>
+      <div style="left:0;right:0;top:17.5cqw;text-align:center;font-size:3.2cqw;font-weight:700;color:#3C7AF5;letter-spacing:-.03em">서포터즈 12기 최종 보고회</div>
+      <div style="left:0;right:0;top:22.5cqw;text-align:center;font-size:6.4cqw;font-weight:800;color:#2B2F38;letter-spacing:-.05em">활동 성과 보고서</div>
+      <div style="left:0;right:0;top:33cqw;text-align:center;font-size:1.9cqw;color:#5D6473">6개월간의 활동 결과와 핵심 성과, 다음 계획을 정리했습니다.</div>
+      <div style="left:0;right:0;top:39.5cqw;display:flex;justify-content:center;align-items:center;gap:1.2cqw;font-size:1.8cqw;font-weight:600;color:#3A404C"><span style="background:#3C7AF5;color:#fff;border-radius:3cqw;padding:.5cqw 1.6cqw;font-weight:700">Presenter.</span>콘텐츠팀 김OO</div>
+    </div><div class="cap">표지</div></div>
+
+    <div><div class="s A">
+      <div class="g1"></div><div class="g2"></div>
+      <div style="left:0;right:0;top:7cqw;text-align:center;font-size:5.4cqw;font-weight:800;letter-spacing:-.04em;background:linear-gradient(90deg,#2F66EE,#7FA6FF);-webkit-background-clip:text;color:transparent">Contents</div>
+      <div style="left:0;right:0;top:15cqw;text-align:center;font-size:1.5cqw;color:#7E8AA3">발표 순서</div>
+      <div style="left:6cqw;right:6cqw;top:21cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw">
+        <div class="panel" style="position:relative;padding:2.4cqw 2cqw;height:24cqw"><div style="font-size:3.4cqw;font-weight:800;color:#3C7AF5">01</div><div style="font-size:1.8cqw;font-weight:800;margin:1cqw 0 .8cqw">활동 개요</div><div style="font-size:1.2cqw;color:#6B7385;line-height:1.6">목표와 기간,<br>팀 구성</div></div>
+        <div class="panel" style="position:relative;padding:2.4cqw 2cqw;height:24cqw;background:linear-gradient(160deg,#3C7AF5,#6E9BFF);border-color:#8DB0FF"><div style="font-size:3.4cqw;font-weight:800;color:#fff">02</div><div style="font-size:1.8cqw;font-weight:800;margin:1cqw 0 .8cqw;color:#fff">핵심 성과</div><div style="font-size:1.2cqw;color:#E5EEFF;line-height:1.6">KPI 달성률과<br>대표 콘텐츠</div></div>
+        <div class="panel" style="position:relative;padding:2.4cqw 2cqw;height:24cqw"><div style="font-size:3.4cqw;font-weight:800;color:#3C7AF5">03</div><div style="font-size:1.8cqw;font-weight:800;margin:1cqw 0 .8cqw">인사이트</div><div style="font-size:1.2cqw;color:#6B7385;line-height:1.6">잘된 점과<br>아쉬운 점</div></div>
+        <div class="panel" style="position:relative;padding:2.4cqw 2cqw;height:24cqw"><div style="font-size:3.4cqw;font-weight:800;color:#3C7AF5">04</div><div style="font-size:1.8cqw;font-weight:800;margin:1cqw 0 .8cqw">다음 계획</div><div style="font-size:1.2cqw;color:#6B7385;line-height:1.6">개선 방향과<br>제안</div></div>
+      </div>
+    </div><div class="cap">목차</div></div>
+
+    <div><div class="s A">
+      <div class="g1"></div><div class="g2"></div>
+      <div class="logo">TEAM NAME</div>
+      <div class="tabs"><span>개요</span><span class="on">성과</span><span>인사이트</span><span>계획</span></div>
+      <div style="left:0;right:0;top:9.5cqw;display:flex;justify-content:center"><span class="eyebrow">02 핵심 성과</span></div>
+      <div class="h" style="left:0;right:0;top:13.5cqw;text-align:center">목표 대비 <span style="color:#3C7AF5">127%</span> 달성했습니다</div>
+      <div style="left:6cqw;right:6cqw;top:22.5cqw;bottom:6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw">
+        <div class="panel k" style="position:relative"><em>목표 2.9만</em><b>3.7<small>만</small></b><span>콘텐츠 총 도달</span></div>
+        <div class="panel k" style="position:relative;background:linear-gradient(160deg,#3C7AF5,#6E9BFF);border-color:#8DB0FF"><em style="background:#fff;color:#3C7AF5">최고 기록</em><b style="color:#fff">8.2<small>%</small></b><span style="color:#E5EEFF">평균 참여율</span></div>
+        <div class="panel k" style="position:relative"><em>목표 30건</em><b>45<small>건</small></b><span>발행 콘텐츠</span></div>
+      </div>
+    </div><div class="cap">본문 · KPI 숫자 카드</div></div>
+
+    <div><div class="s A">
+      <div class="g1"></div><div class="g2"></div>
+      <div class="logo">TEAM NAME</div>
+      <div class="tabs"><span>개요</span><span class="on">성과</span><span>인사이트</span><span>계획</span></div>
+      <div class="h" style="left:6cqw;top:9.5cqw;font-size:2.8cqw">월별 도달 추이</div>
+      <div class="panel" style="left:6cqw;width:52cqw;top:15.5cqw;bottom:6cqw">
+        <div style="position:absolute;left:4cqw;right:4cqw;bottom:4cqw;top:5cqw;display:flex;align-items:flex-end;gap:2.2cqw">
+          <div style="flex:1;height:30%;border-radius:.8cqw .8cqw 0 0;background:#D5E2FF"></div><div style="flex:1;height:44%;border-radius:.8cqw .8cqw 0 0;background:#BBD0FF"></div><div style="flex:1;height:52%;border-radius:.8cqw .8cqw 0 0;background:#9CBAFF"></div><div style="flex:1;height:66%;border-radius:.8cqw .8cqw 0 0;background:#7AA1FF"></div><div style="flex:1;height:78%;border-radius:.8cqw .8cqw 0 0;background:#5687FA"></div><div style="flex:1;height:100%;border-radius:.8cqw .8cqw 0 0;background:linear-gradient(180deg,#3C7AF5,#2F5FE0);position:relative"><span style="position:absolute;top:-3.4cqw;left:50%;transform:translateX(-50%);font-size:1.3cqw;font-weight:800;color:#fff;background:#2B2F38;border-radius:1cqw;padding:.2cqw .8cqw;white-space:nowrap">1.1만</span></div>
+        </div>
+      </div>
+      <div style="left:61cqw;right:6cqw;top:15.5cqw;display:flex;flex-direction:column;gap:1.4cqw">
+        <div class="panel" style="position:relative;padding:1.8cqw"><div style="font-size:1.2cqw;font-weight:800;color:#3C7AF5">INSIGHT 01</div><div style="font-size:1.6cqw;font-weight:700;margin-top:.5cqw;letter-spacing:-.03em">릴스 전환 후 도달 2배</div></div>
+        <div class="panel" style="position:relative;padding:1.8cqw"><div style="font-size:1.2cqw;font-weight:800;color:#3C7AF5">INSIGHT 02</div><div style="font-size:1.6cqw;font-weight:700;margin-top:.5cqw;letter-spacing:-.03em">주말 저녁 게시 반응 ↑</div></div>
+        <div class="panel" style="position:relative;padding:1.8cqw"><div style="font-size:1.2cqw;font-weight:800;color:#3C7AF5">INSIGHT 03</div><div style="font-size:1.6cqw;font-weight:700;margin-top:.5cqw;letter-spacing:-.03em">협업 콘텐츠 저장률 최고</div></div>
+      </div>
+    </div><div class="cap">본문 · 차트 + 해설</div></div>
+  </div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section class="deck">
+  <div class="lab"><i class="new">02 NEW</i><b>공모전 · 제안 발표</b><span>심사위원 앞 · 흑백 미니멀 + 빨강 ▶▶ · 라임 포인트 (새 레퍼런스)</span></div>
+  <div class="row">
+    <div><div class="s B">
+      <div style="left:4.5cqw;top:5cqw;font-size:1.2cqw;line-height:1.6;color:#55575D"><b style="color:#111">2026 청년 아이디어 공모전</b><br>본선 발표 자료 · 팀 로컬리스트</div>
+      <div class="big" style="left:4.2cqw;top:20cqw;font-size:8.6cqw">로컬 브랜딩<br>제안.</div>
+      <div style="left:4.5cqw;top:44cqw;display:flex;gap:.8cqw"><span class="pill" style="background:#E6E6E3">By. 팀 로컬리스트</span><span class="pill" style="background:#D8F24A">본선 진출</span></div>
+      <div class="ph" style="right:4cqw;top:4cqw;width:29cqw;bottom:4cqw;background:#0E0E0F"><svg viewBox="0 0 300 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width=".7" opacity=".55"><path d="M-20,120 C60,60 120,200 200,140 S320,80 340,120"/><path d="M-20,140 C60,80 120,220 200,160 S320,100 340,140"/><path d="M-20,160 C60,100 120,240 200,180 S320,120 340,160"/><path d="M-20,180 C60,120 120,260 200,200 S320,140 340,180"/><path d="M-20,200 C60,140 120,280 200,220 S320,160 340,200"/><path d="M-20,220 C60,160 120,300 200,240 S320,180 340,220"/><path d="M-20,240 C60,180 120,320 200,260 S320,200 340,240"/><path d="M-20,260 C60,200 120,340 200,280 S320,220 340,260"/><path d="M-20,280 C60,220 120,360 200,300 S320,240 340,280"/><path d="M-20,300 C60,240 120,380 200,320 S320,260 340,300"/></g></svg></div>
+      <div class="lime" style="right:30cqw;top:9cqw;background:#fff;border:.15cqw solid #ddd">↘</div>
+      <div class="ff" style="right:5.5cqw;bottom:8cqw"><i></i><i></i></div>
+      <div class="foot" style="right:36cqw"><span>PAGE 1</span><span>LOCALIST</span></div>
+    </div><div class="cap">표지</div></div>
+
+    <div><div class="s B dark">
+      <div class="ff" style="left:4cqw;top:4.5cqw"><i></i><i></i></div>
+      <div class="big" style="right:4.5cqw;top:4cqw;font-size:4.4cqw;font-weight:400">목차</div>
+      <div class="ph" style="left:4cqw;top:17cqw;width:18cqw;height:23cqw;background:repeating-radial-gradient(circle at 20% 110%,#e9e9e9 0 1.1cqw,#2a2a2a 1.1cqw 2.2cqw)"></div>
+      <div class="ph" style="left:23.5cqw;top:17cqw;width:18cqw;height:23cqw;background:linear-gradient(160deg,#d9d9d9,#6f6f6f 60%,#2a2a2a)"><svg viewBox="0 0 100 100" width="100%" height="100%" preserveAspectRatio="none"><path d="M10,100 L45,20 L60,55 L75,35 L100,100Z" fill="#1a1a1a" opacity=".55"/></svg></div>
+      <div class="lime" style="left:2.6cqw;top:33cqw">↘</div>
+      <div style="left:50cqw;right:4.5cqw;top:16cqw;display:flex;flex-direction:column">
+        <div style="font-size:1.6cqw;padding:1.3cqw 0;border-bottom:.12cqw solid #333">01. 문제 정의</div>
+        <div style="font-size:1.6cqw;padding:1.3cqw 0;border-bottom:.12cqw solid #333">02. 해결 아이디어</div>
+        <div style="font-size:1.6cqw;padding:1.3cqw 0;border-bottom:.12cqw solid #333">03. 실행 로드맵</div>
+        <div style="font-size:1.6cqw;padding:1.3cqw 0;border-bottom:.12cqw solid #333">04. 기대 효과</div>
+      </div>
+      <div class="foot"><span>PAGE 2</span><span>LOCALIST</span></div>
+    </div><div class="cap">목차</div></div>
+
+    <div><div class="s B">
+      <div class="big" style="left:4.5cqw;top:5cqw;font-size:3.4cqw;font-weight:500;line-height:1.2">숫자로 보는<br>지역 상권의 문제</div>
+      <div style="left:4.5cqw;right:24cqw;top:20cqw;display:flex;flex-direction:column;gap:1.2cqw">
+        <div class="rowk" style="height:6cqw"><b>38%</b><span>공실률</span><p>구도심 상가 10곳 중 4곳이 비어 있음</p></div>
+        <div class="rowk" style="height:6.6cqw;background:#0E0E0F;color:#fff"><b>2.1배</b><span style="color:#9A9CA2">청년 유출</span><p style="color:#9A9CA2">5년간 청년 인구 감소 속도</p><div class="lime" style="position:relative;width:2.6cqw;height:2.6cqw;font-size:1.4cqw">↙</div></div>
+        <div class="rowk" style="height:6cqw"><b>12개</b><span>로컬 브랜드</span><p>온라인에서 검색되는 지역 브랜드 수</p></div>
+      </div>
+      <div class="ph" style="right:4cqw;top:5cqw;width:17cqw;bottom:5cqw;background:linear-gradient(180deg,#ECECEA,#BDBDBA)"><svg viewBox="0 0 100 200" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="120" r="14" fill="#2b2b2b"/><path d="M22,200 C22,160 35,140 50,140 C65,140 78,160 78,200Z" fill="#3a3a3a"/></svg></div>
+      <div class="ff" style="right:2cqw;top:7cqw"><i></i><i></i></div>
+      <div class="foot"><span>PAGE 4</span><span>LOCALIST</span></div>
+    </div><div class="cap">본문 · 큰 숫자 행 + 사진 카드</div></div>
+
+    <div><div class="s B dark">
+      <div class="big" style="left:5cqw;top:13cqw;font-size:7.2cqw;font-weight:500;line-height:1.1">감사합니다</div>
+      <div style="left:5cqw;top:26cqw;font-size:1.3cqw;line-height:1.8;color:#A3A5AB">팀 로컬리스트 · 대표 김OO<br>localist.team@email.com</div>
+      <div class="pill" style="left:5cqw;top:36cqw;background:#D8F24A;color:#111">Q&amp;A</div>
+      <div class="ph" style="right:5cqw;top:5cqw;width:22cqw;height:20cqw;background:repeating-linear-gradient(115deg,#f2f2f2 0 .6cqw,#1b1b1b .6cqw 2.6cqw)"></div>
+      <div class="ph" style="right:5cqw;top:27cqw;width:22cqw;height:20cqw;background:conic-gradient(from 200deg at 30% 120%,#fafafa,#777,#1b1b1b,#cfcfcf,#fafafa)"></div>
+      <div class="ff" style="right:28.5cqw;top:24cqw"><i></i><i></i></div>
+      <div class="foot"><span>PAGE 12</span><span>LOCALIST</span></div>
+    </div><div class="cap">마무리</div></div>
+  </div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section class="deck">
+  <div class="lab"><i>03</i><b>학교 수업 발표</b><span>교수님 · 학우 앞 · 회보라 + 흐린 블루 렌즈</span></div>
+  <div class="row">
+    <div><div class="s C">
+      <div class="lens" style="right:2cqw;top:-3cqw;width:40cqw;height:40cqw"><div style="left:3cqw;top:5cqw;width:32cqw;height:13cqw;background:#4664FF;opacity:.75"></div><div style="left:10cqw;top:11cqw;width:20cqw;height:6cqw;background:#fff;opacity:.8"></div><div style="left:6cqw;top:13cqw;width:28cqw;height:10cqw;background:#C9D0FF;opacity:.9"></div><div style="left:2cqw;top:19cqw;width:34cqw;height:13cqw;background:#6A7DFF;opacity:.7"></div><div style="left:9cqw;top:24cqw;width:22cqw;height:5cqw;background:#F1F2FF;opacity:.75"></div></div>
+      <div class="t" style="left:7cqw;top:10.5cqw;font-size:5cqw;line-height:1.25">SNS 사용 시간과<br>대학생 수면의 관계</div>
+      <div class="bar" style="left:7cqw;top:25cqw;width:7cqw;height:.35cqw"></div>
+      <div style="left:7cqw;bottom:6cqw;font-size:1.45cqw;line-height:1.75;color:#545B6B">과목 · 미디어와 사회<br>담당 교수 · 김OO 교수님<br>발표 · 3조 이OO, 박OO, 최OO</div>
+    </div><div class="cap">표지</div></div>
+
+    <div><div class="s C">
+      <div class="lens" style="right:-8cqw;top:-12cqw;width:34cqw;height:30cqw"><div style="left:2cqw;top:6cqw;width:28cqw;height:10cqw;background:#7A8CFF;opacity:.55"></div><div style="left:6cqw;top:14cqw;width:22cqw;height:8cqw;background:#D7DCFF;opacity:.8"></div></div>
+      <div class="t" style="left:7cqw;top:7cqw">발표 순서</div>
+      <div class="bar" style="left:7cqw;top:13cqw"></div>
+      <div style="right:9cqw;top:14cqw;width:40cqw;display:flex;flex-direction:column;gap:1.5cqw;font-size:1.9cqw">
+        <div style="display:flex;justify-content:space-between"><span>연구 목적</span><span class="num">01</span></div>
+        <div style="display:flex;justify-content:space-between"><span>연구 질문과 가설</span><span class="num">02</span></div>
+        <div style="display:flex;justify-content:space-between"><span>연구 방법</span><span class="num">03</span></div>
+        <div style="display:flex;justify-content:space-between"><span>조사 과정</span><span class="num">04</span></div>
+        <div style="display:flex;justify-content:space-between"><span>결과</span><span class="num">05</span></div>
+        <div style="display:flex;justify-content:space-between"><span>결론과 느낀 점</span><span class="num">06</span></div>
+        <div style="display:flex;justify-content:space-between"><span>출처</span><span class="num">07</span></div>
+      </div>
+    </div><div class="cap">목차</div></div>
+
+    <div><div class="s C">
+      <div class="t" style="left:7cqw;top:6cqw">연구 방법</div>
+      <div class="bar" style="left:7cqw;top:12cqw"></div>
+      <div style="left:7cqw;right:7cqw;top:18cqw;bottom:7cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw">
+        <div class="card"><div class="num" style="font-size:1.3cqw;margin-bottom:1.4cqw">01</div><h4>설문 조사</h4><p>재학생 124명 대상<br>온라인 설문</p></div>
+        <div class="card"><div class="num" style="font-size:1.3cqw;margin-bottom:1.4cqw">02</div><h4>사용 기록</h4><p>스크린타임<br>일주일 기록 수집</p></div>
+        <div class="card"><div class="num" style="font-size:1.3cqw;margin-bottom:1.4cqw">03</div><h4>문헌 조사</h4><p>수면 관련 논문<br>5편 비교</p></div>
+        <div class="card" style="background:#3F63F2;color:#fff"><div style="font-size:1.3cqw;margin-bottom:1.4cqw;font-weight:700;color:#C9D3FF">04</div><h4>분석</h4><p style="color:#DDE3FF">사용 시간대별<br>수면 시간 비교</p></div>
+      </div>
+    </div><div class="cap">본문 · 4단 카드</div></div>
+
+    <div><div class="s C">
+      <div class="lens" style="right:-6cqw;bottom:-10cqw;width:40cqw;height:30cqw"><div style="left:4cqw;top:6cqw;width:30cqw;height:12cqw;background:#5A70FF;opacity:.55"></div><div style="left:10cqw;top:12cqw;width:22cqw;height:8cqw;background:#B6E1F7;opacity:.7"></div></div>
+      <div class="t" style="left:7cqw;top:6cqw">결과</div>
+      <div class="bar" style="left:7cqw;top:12cqw"></div>
+      <div style="left:7cqw;top:17cqw;font-size:8.4cqw;font-weight:700;letter-spacing:-.05em;color:#1D2640;line-height:1">73<span style="font-size:4.6cqw">%</span></div>
+      <div style="left:7cqw;top:28cqw;width:30cqw;font-size:1.75cqw;font-weight:700;line-height:1.45;letter-spacing:-.03em">자기 전 1시간 이상 SNS를 쓴<br>학생의 수면 시간이 짧았어요</div>
+      <div style="left:7cqw;top:37.5cqw;width:30cqw;font-size:1.2cqw;color:#5B6274;line-height:1.6">· 평균 수면 5.6시간 vs 6.9시간<br>· 가설 1을 지지하는 결과</div>
+      <div class="card" style="left:44cqw;right:7cqw;top:15cqw;bottom:8cqw"><h4 style="font-size:1.4cqw">취침 전 SNS 사용 시간별 평균 수면</h4>
+        <svg viewBox="0 0 300 140" style="position:absolute;left:2cqw;right:2cqw;bottom:2cqw;width:calc(100% - 4cqw);height:65%"><g stroke="#D6DAE6" stroke-width="1"><line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="60" x2="300" y2="60"/><line x1="0" y1="100" x2="300" y2="100"/></g><path d="M10,30 C70,36 110,52 150,70 S240,110 290,118" fill="none" stroke="#3F63F2" stroke-width="3"/><g fill="#3F63F2"><circle cx="10" cy="30" r="4"/><circle cx="150" cy="70" r="4"/><circle cx="290" cy="118" r="5"/></g></svg></div>
+    </div><div class="cap">본문 · 큰 숫자 결과 + 차트</div></div>
+  </div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section class="deck">
+  <div class="lab"><i>04</i><b>동아리 · 모임 소개</b><span>신입 회원 앞 · 파스텔 안개 + 세리프 + 반짝이</span></div>
+  <div class="row">
+    <div><div class="s D">
+      <div class="hz" style="width:60cqw;height:40cqw;left:-16cqw;top:-14cqw;background:#BFE0EE"></div><div class="hz" style="width:40cqw;height:30cqw;right:8cqw;top:-10cqw;background:#D8EFE6"></div><div class="hz" style="width:50cqw;height:34cqw;right:-14cqw;bottom:-14cqw;background:#F9D8E4"></div><div class="hz" style="width:36cqw;height:26cqw;left:20cqw;bottom:-12cqw;background:#E2DDF7"></div>
+      <svg viewBox="0 0 1280 720" style="inset:0;width:100%;height:100%"><defs><path id="sp" d="M0,-1 C0.12,-0.12 0.12,-0.12 1,0 C0.12,0.12 0.12,0.12 0,1 C-0.12,0.12 -0.12,0.12 -1,0 C-0.12,-0.12 -0.12,-0.12 0,-1Z"/></defs><path d="M70,300 C70,170 150,90 300,90 L420,90" fill="none" stroke="#17171F" stroke-width="1.6"/><use href="#sp" transform="translate(430,90) scale(14)"/><path d="M1210,420 C1210,560 1130,640 980,640 L860,640" fill="none" stroke="#17171F" stroke-width="1.6"/><use href="#sp" transform="translate(850,640) scale(14)"/><use href="#sp" transform="translate(1110,130) scale(22)"/><use href="#sp" transform="translate(1150,175) scale(9)"/><use href="#sp" transform="translate(160,560) scale(20)"/><use href="#sp" transform="translate(200,610) scale(8)"/></svg>
+      <div class="serif" style="left:0;right:0;top:15.5cqw;text-align:center;font-size:8.4cqw;line-height:.98">OUR<br>CLUB</div>
+      <div style="left:0;right:0;top:36.5cqw;text-align:center;font-size:2cqw;font-weight:600;color:#3A3D49">사진 동아리 ‘빛담’ 신입 회원 모집</div>
+      <div style="left:0;right:0;top:40.5cqw;text-align:center;font-size:1.45cqw;color:#7A7F8C;letter-spacing:.06em">2026 SPRING RECRUITING</div>
+    </div><div class="cap">표지</div></div>
+
+    <div><div class="s D">
+      <div class="hz" style="width:46cqw;height:34cqw;left:30cqw;top:-8cqw;background:#F3D6E6"></div><div class="hz" style="width:40cqw;height:30cqw;left:10cqw;bottom:-14cqw;background:#CFE6F3"></div><div class="hz" style="width:36cqw;height:28cqw;right:-6cqw;bottom:-4cqw;background:#DCF0E7"></div>
+      <div class="serif" style="left:5cqw;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left top;font-size:3.6cqw;left:7cqw;top:39cqw">OUR TEAM</div>
+      <svg viewBox="0 0 1280 720" style="inset:0;width:100%;height:100%"><defs><path id="sp2" d="M0,-1 C0.12,-0.12 0.12,-0.12 1,0 C0.12,0.12 0.12,0.12 0,1 C-0.12,0.12 -0.12,0.12 -1,0 C-0.12,-0.12 -0.12,-0.12 0,-1Z"/></defs><use href="#sp2" transform="translate(1180,90) scale(16)"/><use href="#sp2" transform="translate(1210,130) scale(6)"/><path d="M1240,60 L1240,300" stroke="#17171F" stroke-width="1.4"/><use href="#sp2" transform="translate(110,640) scale(12)"/></svg>
+      <div style="left:22cqw;right:8cqw;top:11cqw;display:grid;grid-template-columns:repeat(2,1fr);gap:2.4cqw 3cqw">
+        <div><div style="font-size:1.1cqw;letter-spacing:.12em;color:#7A7F8C">PRESIDENT</div><div style="font-size:2.4cqw;font-weight:700;margin-top:.4cqw">회장 김OO</div><div style="font-size:1.2cqw;color:#5A5D69;margin-top:.4cqw">전체 운영 · 출사 기획</div></div>
+        <div><div style="font-size:1.1cqw;letter-spacing:.12em;color:#7A7F8C">VICE</div><div style="font-size:2.4cqw;font-weight:700;margin-top:.4cqw">부회장 이OO</div><div style="font-size:1.2cqw;color:#5A5D69;margin-top:.4cqw">신입 교육 · 장비 관리</div></div>
+        <div><div style="font-size:1.1cqw;letter-spacing:.12em;color:#7A7F8C">CONTENTS</div><div style="font-size:2.4cqw;font-weight:700;margin-top:.4cqw">콘텐츠 박OO</div><div style="font-size:1.2cqw;color:#5A5D69;margin-top:.4cqw">인스타 · 전시 홍보</div></div>
+        <div><div style="font-size:1.1cqw;letter-spacing:.12em;color:#7A7F8C">FINANCE</div><div style="font-size:2.4cqw;font-weight:700;margin-top:.4cqw">총무 최OO</div><div style="font-size:1.2cqw;color:#5A5D69;margin-top:.4cqw">회비 · 행사 예산</div></div>
+      </div>
+    </div><div class="cap">운영진 소개</div></div>
+
+    <div><div class="s D">
+      <div class="hz" style="width:50cqw;height:36cqw;left:-14cqw;top:-12cqw;background:#CFE6F3"></div><div class="hz" style="width:44cqw;height:30cqw;right:-10cqw;bottom:-10cqw;background:#F6D9E5"></div>
+      <div class="serif" style="left:0;right:0;top:6.5cqw;text-align:center;font-size:4cqw">WHAT WE DO</div>
+      <div style="left:0;right:0;top:13cqw;text-align:center;font-size:1.4cqw;color:#5A5D69">빛담이 한 학기 동안 하는 일</div>
+      <div style="left:8cqw;right:8cqw;top:19cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw">
+        <div class="ocard" style="position:relative"><b>정기 출사</b>매달 한 번, 서울 곳곳으로 함께 사진 찍으러 가요.</div>
+        <div class="ocard" style="position:relative"><b>사진 스터디</b>구도·보정 기초부터 필름까지 같이 배워요.</div>
+        <div class="ocard" style="position:relative"><b>연말 전시</b>한 해 동안 찍은 사진으로 작은 전시를 열어요.</div>
+      </div>
+      <svg viewBox="0 0 1280 720" style="inset:0;width:100%;height:100%;pointer-events:none"><defs><path id="sp3" d="M0,-1 C0.12,-0.12 0.12,-0.12 1,0 C0.12,0.12 0.12,0.12 0,1 C-0.12,0.12 -0.12,0.12 -1,0 C-0.12,-0.12 -0.12,-0.12 0,-1Z"/></defs><use href="#sp3" transform="translate(98,200) scale(18)"/><use href="#sp3" transform="translate(1185,560) scale(18)"/><use href="#sp3" transform="translate(1215,600) scale(7)"/></svg>
+    </div><div class="cap">본문 · 활동 카드</div></div>
+
+    <div><div class="s D">
+      <div class="hz" style="width:46cqw;height:34cqw;right:-10cqw;top:-12cqw;background:#E6DDF6"></div><div class="hz" style="width:46cqw;height:32cqw;left:-14cqw;bottom:-12cqw;background:#D3ECE8"></div>
+      <div class="serif" style="left:6cqw;top:12cqw;font-size:4.2cqw;line-height:1.05">OUR<br>MOMENTS</div>
+      <div style="left:6cqw;top:24cqw;font-size:1.35cqw;line-height:1.7;color:#5A5D69;width:22cqw">2025 가을 출사<br>‘서촌의 오후’에서 찍은 사진들</div>
+      <div class="arch" style="left:33cqw;top:9cqw;width:18cqw;height:38cqw;background:linear-gradient(180deg,#B9CBE6,#E9D6E3)"></div>
+      <div class="arch" style="left:53.5cqw;top:9cqw;width:18cqw;height:38cqw;background:linear-gradient(180deg,#CFE3DC,#BCC8E8)"></div>
+      <div class="arch" style="left:74cqw;top:9cqw;width:18cqw;height:38cqw;background:linear-gradient(180deg,#EAD3DE,#C8D9EE)"></div>
+    </div><div class="cap">본문 · 아치형 사진 갤러리</div></div>
+  </div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section class="deck">
+  <div class="lab"><i>05</i><b>자기소개 · 포트폴리오</b><span>면접관 앞 · 라이트그레이 + 코발트 + 큰 영문 제목</span></div>
+  <div class="row">
+    <div><div class="s E">
+      <svg viewBox="0 0 400 400" style="left:-3cqw;top:3cqw;width:42cqw;height:42cqw"><defs><linearGradient id="cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F8CF0"/><stop offset=".55" stop-color="#2D52D6"/><stop offset="1" stop-color="#1B3FBE"/></linearGradient><radialGradient id="ci" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#F2F4FA"/><stop offset=".7" stop-color="#D3DBF2"/><stop offset="1" stop-color="#AFBEEB"/></radialGradient><radialGradient id="cs" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#C9D3F6"/><stop offset="1" stop-color="#2346C9"/></radialGradient></defs><g transform="rotate(-28 200 200)"><path d="M60,180 Q200,20 360,120 L250,250 Z" fill="url(#cb)"/><ellipse cx="300" cy="130" rx="92" ry="58" fill="url(#cb)"/><ellipse cx="305" cy="128" rx="74" ry="44" fill="url(#ci)"/></g><path d="M30,250 Q60,190 120,215 L140,330 Q60,350 30,300Z" fill="url(#cb)"/><circle cx="205" cy="268" r="42" fill="url(#cs)"/></svg>
+      <div style="right:6cqw;top:11cqw;text-align:right;font-family:Montserrat;font-weight:800;font-size:1.9cqw;line-height:1.9">2024<br><span style="font-weight:400;color:#777">／</span><br>2026</div>
+      <div class="mont" style="right:5.6cqw;top:25.5cqw;font-weight:900;font-size:8.8cqw;line-height:1">PORTFOLIO</div>
+      <div style="right:6cqw;top:36.8cqw;width:52cqw;height:.12cqw;background:#55585F"></div>
+      <div style="left:42cqw;top:38.6cqw;font-size:1.35cqw;line-height:1.7;color:#4C505A">연락처 · 010-0000-0000<br>이메일 · name@email.com</div>
+      <div style="right:6cqw;top:38.6cqw;font-size:1.35cqw;line-height:1.7;color:#4C505A;text-align:right">지원 직무 · 브랜드 마케터<br>대외활동 6회 · 공모전 수상 2회</div>
+    </div><div class="cap">표지</div></div>
+
+    <div><div class="s E">
+      <div class="mont" style="left:6cqw;top:7cqw;font-weight:800;font-size:5.4cqw">Contents</div>
+      <div style="left:36cqw;top:10.4cqw;font-size:1.5cqw;color:#55585F">／ 목차</div>
+      <div style="left:0;right:0;top:20cqw;height:.12cqw;background:#B5B6BA"></div>
+      <div class="blk" style="left:24cqw;top:17cqw;width:17cqw;height:31cqw;padding:2.2cqw"><div class="mont" style="font-size:4cqw;font-weight:900">01</div><div style="font-size:1.8cqw;font-weight:800;margin-top:2.4cqw">브랜드 마케팅</div><div style="font-size:1.05cqw;opacity:.7;font-style:italic;font-family:Montserrat">/ marketing</div><div style="font-size:1.1cqw;margin-top:2cqw;line-height:1.7;opacity:.9">SNS 캠페인 기획<br>콘텐츠 제작</div></div>
+      <div style="left:46cqw;top:22cqw;width:17cqw"><div class="mont" style="font-size:4cqw;font-weight:900">02</div><div style="font-size:1.8cqw;font-weight:800;margin-top:2.4cqw">공모전·대외활동</div><div style="font-size:1.05cqw;color:#6E7079;font-style:italic;font-family:Montserrat">/ activities</div><div style="font-size:1.1cqw;margin-top:2cqw;line-height:1.7;color:#6E7079">수상작 2건<br>서포터즈 3기</div></div>
+      <div style="left:70cqw;top:22cqw;width:17cqw"><div class="mont" style="font-size:4cqw;font-weight:900">03</div><div style="font-size:1.8cqw;font-weight:800;margin-top:2.4cqw">역량과 툴</div><div style="font-size:1.05cqw;color:#6E7079;font-style:italic;font-family:Montserrat">/ skills</div><div style="font-size:1.1cqw;margin-top:2cqw;line-height:1.7;color:#6E7079">데이터 분석<br>디자인 툴</div></div>
+      <div class="rnd" style="right:-10cqw;bottom:-14cqw;width:34cqw;height:34cqw;background:radial-gradient(circle,#F3F3F5,#E7E7E8 70%)"></div>
+    </div><div class="cap">목차</div></div>
+
+    <div><div class="s E">
+      <div class="tile" style="left:6cqw;top:7cqw;width:44cqw;bottom:7cqw;background:radial-gradient(circle at 30% 30%,#9FB4F5,#1846C7 55%,#0F2E8C)"><div class="rnd" style="position:absolute;left:52%;top:40%;width:26cqw;height:26cqw;background:radial-gradient(circle at 35% 30%,#FFD6B0,#F27A5B 50%,#C9423A)"></div><div style="position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(15,30,90,.55),transparent)"></div></div>
+      <div class="mont" style="left:55cqw;top:7cqw;font-weight:800;font-size:1.4cqw;color:#1846C7;letter-spacing:.08em">PROJECT 01</div>
+      <div style="left:55cqw;top:10.5cqw;font-size:3.1cqw;font-weight:800;letter-spacing:-.04em;line-height:1.25">로컬 카페 리브랜딩<br>SNS 캠페인</div>
+      <div style="left:55cqw;right:6cqw;top:22cqw;font-size:1.25cqw;color:#55585F;display:flex;flex-direction:column">
+        <div style="display:flex;padding:1cqw 0;border-top:.12cqw solid #B5B6BA"><b style="width:9cqw;color:#121318">역할</b>기획 · 카피 · 성과 분석</div>
+        <div style="display:flex;padding:1cqw 0;border-top:.12cqw solid #B5B6BA"><b style="width:9cqw;color:#121318">기간</b>2025.03 – 2025.06</div>
+        <div style="display:flex;padding:1cqw 0;border-top:.12cqw solid #B5B6BA;border-bottom:.12cqw solid #B5B6BA"><b style="width:9cqw;color:#121318">도구</b>Figma · Canva · GA4</div>
+      </div>
+      <div class="mont" style="left:55cqw;bottom:10.5cqw;font-weight:900;font-size:5.4cqw;color:#1846C7;line-height:1">+240%</div>
+      <div style="left:55cqw;bottom:7cqw;font-size:1.2cqw;color:#55585F">3개월 팔로워 증가율</div>
+    </div><div class="cap">본문 · 프로젝트 상세</div></div>
+
+    <div><div class="s E">
+      <div class="mont" style="left:6cqw;top:7cqw;font-weight:800;font-size:4.4cqw">Projects</div>
+      <div style="left:30cqw;top:10cqw;font-size:1.4cqw;color:#55585F">／ 주요 작업</div>
+      <div style="left:0;right:0;top:17cqw;height:.12cqw;background:#B5B6BA"></div>
+      <div style="left:6cqw;right:6cqw;top:20.5cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw">
+        <div><div class="mont" style="font-size:2cqw">·01</div><div style="font-size:1.5cqw;font-weight:800;margin:.6cqw 0 .2cqw">카페 리브랜딩</div><div style="font-size:1cqw;font-family:Montserrat;font-style:italic;color:#1846C7">branding</div><div class="tile" style="height:16cqw;margin-top:1.2cqw;background:radial-gradient(circle at 60% 40%,#E8ECFF,#93A7F2 45%,#1846C7)"></div></div>
+        <div><div class="mont" style="font-size:2cqw">·02</div><div style="font-size:1.5cqw;font-weight:800;margin:.6cqw 0 .2cqw">공모전 수상작</div><div style="font-size:1cqw;font-family:Montserrat;font-style:italic;color:#1846C7">contest</div><div class="tile" style="height:16cqw;margin-top:1.2cqw;background:linear-gradient(135deg,#1846C7,#1846C7 45%,#F2A65B 46%,#F25B7A)"></div></div>
+        <div><div class="mont" style="font-size:2cqw">·03</div><div style="font-size:1.5cqw;font-weight:800;margin:.6cqw 0 .2cqw">서포터즈 콘텐츠</div><div style="font-size:1cqw;font-family:Montserrat;font-style:italic;color:#1846C7">contents</div><div class="tile" style="height:16cqw;margin-top:1.2cqw;background:conic-gradient(from 90deg at 40% 60%,#1846C7,#7E9BF2,#F7D8A8,#C24B3A,#1846C7)"></div></div>
+      </div>
+    </div><div class="cap">본문 · 프로젝트 모음</div></div>
+  </div>
+</section>
+
+<!-- ================= 06 ================= -->
+<section class="deck">
+  <div class="lab"><i>06</i><b>정보 전달형 카드뉴스</b><span>인스타 팔로워 · 1:1 · 파스텔 유리 카드</span></div>
+  <div class="row">
+    <div><div class="s sq F">
+      <div class="g" style="width:70cqw;height:56cqw;left:-20cqw;top:-20cqw;background:#B9C8FF"></div><div class="g" style="width:50cqw;height:44cqw;right:-14cqw;top:-12cqw;background:#CDEEE3"></div><div class="g" style="width:64cqw;height:56cqw;right:-20cqw;bottom:-20cqw;background:#F7D3E6"></div>
+      <div class="pillb" style="left:7cqw;top:8cqw">대외활동 꿀팁</div>
+      <div style="left:7cqw;top:22cqw;font-size:11cqw;font-weight:800;line-height:1.2;letter-spacing:-.05em;color:#191C26">서류 합격률<br><span style="color:#5B7EF2">확 올리는</span><br>3가지 방법</div>
+      <div class="foot"><span>@your.account</span><span>밀어서 보기 →</span></div>
+    </div><div class="cap">1장 · 훅 표지</div></div>
+
+    <div><div class="s sq F">
+      <div class="g" style="width:60cqw;height:50cqw;left:-20cqw;top:-16cqw;background:#B9C8FF"></div><div class="g" style="width:60cqw;height:56cqw;right:-20cqw;bottom:-20cqw;background:#F7D3E6"></div>
+      <div style="left:7cqw;top:7.5cqw;font-size:2.8cqw;font-weight:700;color:#6C8EF5">대외활동 꿀팁 · 02</div>
+      <div class="glass" style="left:7cqw;right:7cqw;top:17cqw;bottom:16cqw"></div>
+      <div style="left:13cqw;top:23cqw;font-family:Montserrat;font-weight:900;font-size:9cqw;color:#6C8EF5">01</div>
+      <div style="left:13cqw;top:37cqw;font-size:6cqw;font-weight:800;letter-spacing:-.04em">활동 목적부터 쓰기</div>
+      <div style="left:13cqw;right:13cqw;top:49cqw;font-size:3.3cqw;line-height:1.7;color:#4E5463">지원 동기보다 ‘이 활동으로 무엇을 만들고 싶은지’를 먼저 적으면 서류에서 훨씬 눈에 띄어요.</div>
+      <div class="foot"><span>@your.account</span><span>2 / 6</span></div>
+    </div><div class="cap">2~N장 · 정보 카드</div></div>
+
+    <div><div class="s sq F">
+      <div class="g" style="width:60cqw;height:50cqw;right:-20cqw;top:-16cqw;background:#CDEEE3"></div><div class="g" style="width:60cqw;height:56cqw;left:-20cqw;bottom:-20cqw;background:#D9D2F7"></div>
+      <div style="left:7cqw;top:7.5cqw;font-size:2.8cqw;font-weight:700;color:#6C8EF5">대외활동 꿀팁 · 05</div>
+      <div style="left:7cqw;top:15cqw;font-size:6.4cqw;font-weight:800;letter-spacing:-.04em;line-height:1.25">한눈에 정리</div>
+      <div style="left:7cqw;right:7cqw;top:29cqw;display:flex;flex-direction:column;gap:2.4cqw">
+        <div class="glass" style="position:relative;display:flex;align-items:center;gap:3cqw;padding:3.2cqw 4cqw"><span style="font-family:Montserrat;font-weight:900;font-size:5cqw;color:#6C8EF5">01</span><span style="font-size:3.8cqw;font-weight:700;letter-spacing:-.03em">활동 목적부터 쓰기</span></div>
+        <div class="glass" style="position:relative;display:flex;align-items:center;gap:3cqw;padding:3.2cqw 4cqw"><span style="font-family:Montserrat;font-weight:900;font-size:5cqw;color:#6C8EF5">02</span><span style="font-size:3.8cqw;font-weight:700;letter-spacing:-.03em">숫자로 경험 증명하기</span></div>
+        <div class="glass" style="position:relative;display:flex;align-items:center;gap:3cqw;padding:3.2cqw 4cqw;background:#6C8EF5;border-color:#8EA8F7"><span style="font-family:Montserrat;font-weight:900;font-size:5cqw;color:#fff">03</span><span style="font-size:3.8cqw;font-weight:700;letter-spacing:-.03em;color:#fff">활동 후 계획 보여주기</span></div>
+      </div>
+      <div class="foot"><span>@your.account</span><span>5 / 6</span></div>
+    </div><div class="cap">요약 리스트</div></div>
+
+    <div><div class="s sq F">
+      <div class="g" style="width:70cqw;height:56cqw;left:-20cqw;bottom:-20cqw;background:#B9C8FF"></div><div class="g" style="width:64cqw;height:56cqw;right:-20cqw;top:-20cqw;background:#F7D3E6"></div>
+      <div style="left:0;right:0;top:24cqw;text-align:center;font-size:7.6cqw;font-weight:800;letter-spacing:-.05em;line-height:1.3">도움이 됐다면<br><span style="color:#5B7EF2">저장</span>해 두세요</div>
+      <div style="left:0;right:0;top:52cqw;display:flex;justify-content:center;gap:2.4cqw">
+        <span class="glass" style="position:relative;font-size:3.2cqw;font-weight:700;padding:2cqw 4cqw">🔖 저장</span>
+        <span class="glass" style="position:relative;font-size:3.2cqw;font-weight:700;padding:2cqw 4cqw;background:#6C8EF5;color:#fff;border-color:#8EA8F7">＋ 팔로우</span>
+      </div>
+      <div class="foot"><span>@your.account</span><span>6 / 6</span></div>
+    </div><div class="cap">마지막장 · 저장·팔로우 유도</div></div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

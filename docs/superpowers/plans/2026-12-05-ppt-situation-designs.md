@@ -16,9 +16,9 @@
 - 원본 파일(`ppt-making/templates/{styles,decks,layouts,brands}/`, 기존 workflows·references·scripts)은 수정하지 않는다. 바꾸는 원본 파일은 `ppt-making/SKILL.md`의 표시된 단락 하나뿐이다.
 - ID: `kr-activity-report`, `kr-contest-pitch`, `kr-class-presentation`, `kr-club-intro`, `kr-portfolio`, `kr-cardnews` (스타일과 덱이 같은 ID를 쓴다).
 - 캔버스: 1~5번 `ppt169` 1280×720, `kr-cardnews`는 `moments` 1080×1080.
-- 주색: 성과 `#3B6FE0`, 공모전 `#F2685B`, 수업 `#4A6CF7`, 동아리 `#8FA8D8`(텍스트 `#1E1E28`), 포트폴리오 `#1846C7`, 카드뉴스 `#6C8EF5`.
+- 주색: 성과 `#3B6FE0`, 공모전 `#0E0E0F`(포인트 `#F2462E`·`#D8F24A`), 수업 `#4A6CF7`, 동아리 `#8FA8D8`(텍스트 `#1E1E28`), 포트폴리오 `#1846C7`, 카드뉴스 `#6C8EF5`.
 - 한글 폰트 스택: `Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif`. 동아리 제목은 `'Playfair Display', 'Nanum Myeongjo', Georgia, serif`, 포트폴리오 영문 제목은 `Montserrat, Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`.
-- 장식: 표지 시안 `docs/superpowers/specs/situation-designs-preview.png`(소스: `situation-designs-preview.html`)의 모습을 그대로 재현한다. 흐린 블롭·그레인·3D 도형은 Pillow로 미리 렌더링한 투명 PNG(`images/`, 덱별 `templates/local/tools/make_assets.py`로 재생성 가능)로, 유리 카드·선·별·아이콘은 SVG 도형으로, 글자·숫자는 편집 가능한 텍스트로 둔다. SVG에 `feGaussianBlur` 등 실시간 블러를 쓰지 않는다.
+- 장식과 구성: 덱별 시안 `docs/superpowers/specs/situation-designs-pages.png`(소스 `situation-designs-pages.html`)의 표지·목차·본문을 그대로 재현하고, 나머지 페이지도 같은 언어로 만든다. 설계서 5.3.1의 본문 공통 구성을 쓴다. 흐린 블롭·그레인·3D 도형은 Pillow로 미리 렌더링한 투명 PNG(`images/`, 덱별 `templates/local/tools/make_assets.py`로 재생성 가능)로, 유리 카드·선·별·아이콘은 SVG 도형으로, 글자·숫자는 편집 가능한 텍스트로 둔다. SVG에 `feGaussianBlur` 등 실시간 블러를 쓰지 않는다.
 - 레퍼런스 이미지의 문구, 이름, 연락처, 로고, 사진, 일러스트는 넣지 않는다. 레퍼런스 원본 이미지는 저장소에 커밋하지 않는다.
 - 덱당 페이지 7~8장 이하. 스펙 본문은 한국어로 쓴다.
 
@@ -92,7 +92,7 @@
 | ID | 주색 | 페이지 (공통 표지·목차·챕터·본문·마무리 + 아래) | 디자인 방향 |
 |---|---|---|---|
 | `kr-activity-report` | `#3B6FE0` | KPI 숫자 카드, 차트+해설 | 연블루 그라데이션 배경, 반투명 흰 유리 카드, 상단 섹션 탭, 둥근 사각 아이콘 블록 |
-| `kr-contest-pitch` | `#F2685B` | 문제/해결 분할(사진 슬롯 반쪽), 로드맵 Q1~Q4 카드 | 흰 배경, 오른쪽 코랄 블롭, 제목 밑 짧은 코랄 막대, 로드맵 카드 농도 단계 |
+| `kr-contest-pitch` | `#0E0E0F` | 숫자 행 + 사진 카드, 3단 카드(가운데 검정), 로드맵, 반원 차트 | 시안 02(레퍼런스 9): 오프화이트·블랙 페이지 교대, 빨강 ▶▶, 라임 원형 화살표, 흑백 추상 사진 카드 PNG |
 | `kr-club-intro` | `#8FA8D8` | 팀 소개, 아치형 사진 갤러리 | 파스텔 3색 그라데이션 배경, 세리프 대문자 제목, ✦ 별 path, 가는 곡선, 아치 사진 틀 |
 | `kr-portfolio` | `#1846C7` | 프로젝트 소개(큰 이미지 슬롯 + 역할·과정·성과) | 배경 `#E9E9EB`, 코발트 구체 그라데이션 도형, 굵은 영문 제목, 가는 구분선, 코발트 직사각 블록 |
 
