@@ -4,3 +4,4 @@ profile.md
 .DS_Store
 .claude/
 workspace/
+*.app
