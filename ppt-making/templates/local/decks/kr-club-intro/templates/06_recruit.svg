@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_club_master" data-pptx-master-name="KR Club"
+  data-pptx-layout="recruit" data-pptx-layout-name="Recruit and QR">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F4"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="meta-rule" x1="64" y1="76" x2="1216" y2="76" stroke="#141414" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="rec-top" x1="64" y1="358" x2="653" y2="358" stroke="#141414" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="rec-rule-1" x1="64" y1="416" x2="653" y2="416" stroke="#DADAD5" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="rec-rule-2" x1="64" y1="474" x2="653" y2="474" stroke="#DADAD5" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="rec-qr-card" x="934" y="128" width="282" height="282" rx="18" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="rec-qr" x="985" y="179" width="180" height="180" href="../images/qr_sample.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="rec-btn" x="934" y="446" width="282" height="90" rx="45" fill="#141414"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="rec-btn-dot" cx="1006" cy="491" r="8" fill="#E03A2F"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="meta-club-slot" data-pptx-placeholder="footer" data-pptx-idx="1"
+    data-pptx-bounds="64 42 560 29.12">
+    <text id="meta-club-carrier" data-pptx-carrier="true" x="64" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">PHOTO CLUB 빛담</text>
+  </g>
+  <g id="meta-page-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="656 42 560 29.12">
+    <text id="meta-page-carrier" data-pptx-carrier="true" x="1216" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.5">05 — 모집 안내</text>
+  </g>
+  <g id="rec-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="60 124 620 179.76">
+    <text id="rec-title-carrier" data-pptx-carrier="true" x="64" y="196" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-3"><tspan x="64" dy="0">지금 바로</tspan><tspan x="64" fill="#E03A2F" dy="82">지원하세요.</tspan></text>
+  </g>
+  <g id="rec-lab-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="64 371 200 34.4">
+    <text id="rec-lab-1-carrier" data-pptx-carrier="true" x="64" y="395" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="400">모집 기간</text>
+  </g>
+  <g id="rec-val-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="300 371 353 34.4">
+    <text id="rec-val-1-carrier" data-pptx-carrier="true" x="653" y="395" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">3.02 – 3.15</text>
+  </g>
+  <g id="rec-lab-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="64 429 200 34.4">
+    <text id="rec-lab-2-carrier" data-pptx-carrier="true" x="64" y="453" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="400">대상</text>
+  </g>
+  <g id="rec-val-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="300 429 353 34.4">
+    <text id="rec-val-2-carrier" data-pptx-carrier="true" x="653" y="453" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">사진에 관심 있는 누구나</text>
+  </g>
+  <g id="rec-lab-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="64 487 200 34.4">
+    <text id="rec-lab-3-carrier" data-pptx-carrier="true" x="64" y="511" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="400">회비</text>
+  </g>
+  <g id="rec-val-3-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="300 487 353 34.4">
+    <text id="rec-val-3-carrier" data-pptx-carrier="true" x="653" y="511" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">학기당 2만 원</text>
+  </g>
+  <g id="rec-btn-text-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="1024 472 170 40">
+    <text id="rec-btn-text-carrier" data-pptx-carrier="true" x="1026" y="500" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="24" font-weight="700">지원하기 →</text>
+  </g>
+  <g id="rec-note-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="934 552 282 28.48">
+    <text id="rec-note-carrier" data-pptx-carrier="true" x="1075" y="572" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">QR을 찍으면 지원서로 이동해요</text>
+  </g>
+</svg>

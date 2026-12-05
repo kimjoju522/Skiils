@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_club_master" data-pptx-master-name="KR Club"
+  data-pptx-layout="photos" data-pptx-layout-name="Photo Gallery">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F4"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="meta-rule" x1="64" y1="76" x2="1216" y2="76" stroke="#141414" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="photo-1" x="64" y="236" width="368" height="360" href="../images/photo_1.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="photo-dot-1" cx="70" cy="627" r="5" fill="#E03A2F"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="photo-2" x="456" y="236" width="368" height="360" href="../images/photo_2.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="photo-dot-2" cx="462" cy="627" r="5" fill="#141414"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="photo-3" x="848" y="236" width="368" height="360" href="../images/photo_3.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="photo-dot-3" cx="854" cy="627" r="5" fill="#141414"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="meta-club-slot" data-pptx-placeholder="footer" data-pptx-idx="1"
+    data-pptx-bounds="64 42 560 29.12">
+    <text id="meta-club-carrier" data-pptx-carrier="true" x="64" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">PHOTO CLUB 빛담</text>
+  </g>
+  <g id="meta-page-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="656 42 560 29.12">
+    <text id="meta-page-carrier" data-pptx-carrier="true" x="1216" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.5">04 — 기록</text>
+  </g>
+  <g id="photo-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="60 126 900 82">
+    <text id="photo-title-carrier" data-pptx-carrier="true" x="64" y="186" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-2.5">지난 학기의 기록</text>
+  </g>
+  <g id="photo-cap-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="82 612 340 30.44">
+    <text id="photo-cap-1-carrier" data-pptx-carrier="true" x="84" y="633" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="700">3월 · 성수동 출사</text>
+  </g>
+  <g id="photo-cap-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="474 612 340 30.44">
+    <text id="photo-cap-2-carrier" data-pptx-carrier="true" x="476" y="633" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="700">6월 · 필름 스터디</text>
+  </g>
+  <g id="photo-cap-3-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="866 612 340 30.44">
+    <text id="photo-cap-3-carrier" data-pptx-carrier="true" x="868" y="633" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="700">12월 · 연말 전시</text>
+  </g>
+</svg>

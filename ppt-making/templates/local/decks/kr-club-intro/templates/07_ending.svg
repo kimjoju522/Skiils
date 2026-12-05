@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_club_master" data-pptx-master-name="KR Club"
+  data-pptx-layout="closing" data-pptx-layout-name="Closing">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F4"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="layout-background" x="0" y="0" width="1280" height="720" fill="#141414"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="meta-rule" x1="64" y1="76" x2="1216" y2="76" stroke="#F7F7F4" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="end-rule" x1="64" y1="492" x2="1216" y2="492" stroke="#3A3A38" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="end-dot" cx="1204" cy="640" r="12" fill="#E03A2F"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="meta-club-slot" data-pptx-placeholder="footer" data-pptx-idx="1"
+    data-pptx-bounds="64 42 560 29.12">
+    <text id="meta-club-carrier" data-pptx-carrier="true" x="64" y="62" fill="#F7F7F4" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">PHOTO CLUB 빛담</text>
+  </g>
+  <g id="meta-page-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="656 42 560 29.12">
+    <text id="meta-page-carrier" data-pptx-carrier="true" x="1216" y="62" fill="#F7F7F4" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.5">THANK YOU</text>
+  </g>
+  <g id="end-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="60 170 800 255.44">
+    <text id="end-title-carrier" data-pptx-carrier="true" x="64" y="282" fill="#F7F7F4" font-family="'Malgun Gothic', Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-4"><tspan x="64" dy="0">같이 찍어요,</tspan><tspan x="64" fill="#E03A2F" dy="110">우리 빛담에서.</tspan></text>
+  </g>
+  <g id="end-lab-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="64 520 360 26.48">
+    <text id="end-lab-1-carrier" data-pptx-carrier="true" x="64" y="538" fill="#9A9A92" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">INSTAGRAM</text>
+  </g>
+  <g id="end-val-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="64 552 380 36.4">
+    <text id="end-val-1-carrier" data-pptx-carrier="true" x="64" y="578" fill="#F7F7F4" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="700">@photo.bitdam</text>
+  </g>
+  <g id="end-lab-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="464 520 360 26.48">
+    <text id="end-lab-2-carrier" data-pptx-carrier="true" x="464" y="538" fill="#9A9A92" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">CONTACT</text>
+  </g>
+  <g id="end-val-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="464 552 380 36.4">
+    <text id="end-val-2-carrier" data-pptx-carrier="true" x="464" y="578" fill="#F7F7F4" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="700">회장 김OO · 010-0000-0000</text>
+  </g>
+  <g id="end-lab-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="864 520 360 26.48">
+    <text id="end-lab-3-carrier" data-pptx-carrier="true" x="864" y="538" fill="#9A9A92" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">ROOM</text>
+  </g>
+  <g id="end-val-3-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="864 552 380 36.4">
+    <text id="end-val-3-carrier" data-pptx-carrier="true" x="864" y="578" fill="#F7F7F4" font-family="'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="700">학생회관 3층 312호</text>
+  </g>
+</svg>
