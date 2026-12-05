@@ -16,8 +16,8 @@
 - 원본 파일(`ppt-making/templates/{styles,decks,layouts,brands}/`, 기존 workflows·references·scripts)은 수정하지 않는다. 바꾸는 원본 파일은 `ppt-making/SKILL.md`의 표시된 단락 하나뿐이다.
 - ID: `kr-activity-report`, `kr-contest-pitch`, `kr-class-presentation`, `kr-club-intro`, `kr-portfolio`, `kr-cardnews` (스타일과 덱이 같은 ID를 쓴다).
 - 캔버스: 1~5번 `ppt169` 1280×720, `kr-cardnews`는 `moments` 1080×1080.
-- 주색: 성과 `#3B6FE0`, 공모전 `#0E0E0F`(포인트 `#F2462E`·`#D8F24A`), 수업 `#4A6CF7`, 동아리 `#8FA8D8`(텍스트 `#1E1E28`), 포트폴리오 `#1846C7`, 카드뉴스 `#6C8EF5`.
-- 한글 폰트 스택: `Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif`. 동아리 제목은 `'Playfair Display', 'Nanum Myeongjo', Georgia, serif`, 포트폴리오 영문 제목은 `Montserrat, Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`.
+- 주색: 성과 `#3B6FE0`, 공모전 `#0E0E0F`(포인트 `#F2462E`·`#D8F24A`), 수업 `#4A6CF7`, 동아리 `#D7EFFF`(강조 `#C8DC3C`·`#FF5C34`, 테두리 `#1A1420`), 포트폴리오 `#1846C7`, 카드뉴스 `#FF5C34`(바탕 `#F3EFE6`, 잉크 `#141414`).
+- 한글 폰트 스택: `Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif`. 동아리 제목은 Pretendard 900, 포트폴리오 영문 제목은 `Montserrat, Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`.
 - 장식과 구성: 덱별 시안 `docs/superpowers/specs/situation-designs-pages.png`(소스 `situation-designs-pages.html`)의 표지·목차·본문을 그대로 재현하고, 나머지 페이지도 같은 언어로 만든다. 설계서 5.3.1의 본문 공통 구성을 쓴다. 흐린 블롭·그레인·3D 도형은 Pillow로 미리 렌더링한 투명 PNG(`images/`, 덱별 `templates/local/tools/make_assets.py`로 재생성 가능)로, 유리 카드·선·별·아이콘은 SVG 도형으로, 글자·숫자는 편집 가능한 텍스트로 둔다. SVG에 `feGaussianBlur` 등 실시간 블러를 쓰지 않는다.
 - 레퍼런스 이미지의 문구, 이름, 연락처, 로고, 사진, 일러스트는 넣지 않는다. 레퍼런스 원본 이미지는 저장소에 커밋하지 않는다.
 - 덱당 페이지 7~8장 이하. 스펙 본문은 한국어로 쓴다.
@@ -93,7 +93,7 @@
 |---|---|---|---|
 | `kr-activity-report` | `#3B6FE0` | KPI 숫자 카드, 차트+해설 | 연블루 그라데이션 배경, 반투명 흰 유리 카드, 상단 섹션 탭, 둥근 사각 아이콘 블록 |
 | `kr-contest-pitch` | `#0E0E0F` | 숫자 행 + 사진 카드, 3단 카드(가운데 검정), 로드맵, 반원 차트 | 시안 02(레퍼런스 9): 오프화이트·블랙 페이지 교대, 빨강 ▶▶, 라임 원형 화살표, 흑백 추상 사진 카드 PNG |
-| `kr-club-intro` | `#8FA8D8` | 팀 소개, 아치형 사진 갤러리 | 파스텔 3색 그라데이션 배경, 세리프 대문자 제목, ✦ 별 path, 가는 곡선, 아치 사진 틀 |
+| `kr-club-intro` | `#D7EFFF` | 운영진 스티커 카드, 활동 카드(색 교대·살짝 기울임), 모집 안내 티켓 + QR + 지원 버튼 | 시안 04 NEW: 네오 브루탈(굵은 테두리·딱딱한 그림자), 폴라로이드·테이프·별 버스트 |
 | `kr-portfolio` | `#1846C7` | 프로젝트 소개(큰 이미지 슬롯 + 역할·과정·성과) | 배경 `#E9E9EB`, 코발트 구체 그라데이션 도형, 굵은 영문 제목, 가는 구분선, 코발트 직사각 블록 |
 
 - [ ] 덱마다 Task 3 Step 2~6과 Step 8을 실행한다. 캔버스는 `ppt169`이고, 폰트 검증과 블러 검사도 똑같이 한다.
@@ -103,8 +103,8 @@
 
 **Files:** `ppt-making/templates/local/decks/kr-cardnews/templates/design_spec.md`, `01_hook_cover.svg`, `02_info_card.svg`, `03_info_card_numbered.svg`, `04_summary_cta.svg`
 
-- [ ] Task 3 Step 2~6, 8을 따른다. 프런트매터는 `canvas_format: moments`, `canvas_width: 1080`, `canvas_height: 1080`, `canvas_viewbox: "0 0 1080 1080"`, `primary_color: "#6C8EF5"`, `page_count: 4`이다. 검증 명령은 `--format moments`로 실행한다.
-- [ ] 디자인: 파스텔 그라데이션 배경, 중앙 유리 카드, 큰 훅 문구 슬롯(강조색 줄 하나), 우하단 쪽번호 슬롯, 본문 슬롯 3줄 용량.
+- [ ] Task 3 Step 2~6, 8을 따른다. 프런트매터는 `canvas_format: moments`, `canvas_width: 1080`, `canvas_height: 1080`, `canvas_viewbox: "0 0 1080 1080"`, `primary_color: "#FF5C34"`, `page_count: 4`이다. 검증 명령은 `--format moments`로 실행한다.
+- [ ] 디자인: 시안 06 NEW(에디토리얼 진). 크림 종이 + 그레인 PNG, 상단 VOL·주제·계정 머리줄, 큰 훅 문구 슬롯(형광펜 밑줄 한 단어), 큰 번호, 스티커, 체크리스트, 검정 반전 마지막 장. 본문 슬롯 3줄 용량.
 - [ ] 미리보기를 사용자에게 보내고 확인을 받는다.
 
 ### Task 6: 상황 선택 단계
