@@ -50,13 +50,15 @@
 - [ ] **Step 4: 등록** — `$PY $PM/scripts/register_template.py <id> --kind style` (6회). Expected: `styles_index.json`에 6개 항목이 생긴다.
 - [ ] **Step 5: 커밋** — `git add ppt-making/templates/local/styles && git commit -m "Add six Korean situation styles to ppt-making"`
 
-### Task 2: 미리보기 렌더러
+### Task 2: 미리보기 렌더러와 장식 생성기
 
 **Files:**
 - Create: `ppt-making/templates/local/tools/render_deck_preview.py`
+- Create: `ppt-making/templates/local/tools/make_assets.py`
 
 **Interfaces:**
 - Produces: `render_deck_preview.py <deck_root> <out_png>` — `<deck_root>/templates/*.svg`를 파일명 순서로 PyMuPDF로 렌더링하고, Pillow로 한 장의 격자 이미지(가로 3장, 장당 너비 480px)로 저장한다. 파일 하나를 렌더링할 때마다 SVG 파일명을 stdout에 출력한다. SVG가 0개이면 종료 코드 1을 반환한다.
+- Produces: `make_assets.py <deck_id>` — 덱별 장식 PNG(투명 배경, 1280×720 또는 1080×1080 기준 크기)를 Pillow `GaussianBlur`와 노이즈로 생성해 `templates/local/decks/<deck_id>/images/`에 쓴다. 덱별 장식 목록(파일명, 색, 위치, 흐림 반경)은 스크립트 안의 딕셔너리 하나로 관리하고, 수치는 시안 HTML(`docs/superpowers/specs/situation-designs-preview.html`)의 값을 옮긴다. 각 덱 Task가 자기 항목을 추가한다.
 
 - [ ] **Step 1:** 기존 덱으로 실행한다. `$PY $PM/templates/local/tools/render_deck_preview.py $PM/templates/decks/中汽研 /tmp/x.png` → Expected: SVG 파일명 5줄이 출력되고, PNG가 생성된다.
 - [ ] **Step 2:** 빈 폴더로 실행하면 종료 코드 1이 나오는지 확인한다.
