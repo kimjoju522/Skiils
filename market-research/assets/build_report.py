@@ -52,7 +52,9 @@ def is_sep(line: str) -> bool:
 
 def render_table(rows, target_names):
     head, body = rows[0], rows[1:]
-    h = ["<div class=\"table-wrap\"><table>", "<thead><tr>"]
+    # 열이 8개 이상이면(광고홍보 심화의 표 C·D 등) 글자를 줄이는 class를 단다
+    tcls = ' class="wide"' if len(head) >= 8 else ""
+    h = [f"<div class=\"table-wrap\"><table{tcls}>", "<thead><tr>"]
     h += [f"<th>{inline(c)}</th>" for c in head]
     h.append("</tr></thead><tbody>")
     for r in body:
