@@ -1,8 +1,32 @@
 {
+  "kr-activity-report": {
+    "summary": "대외활동·서포터즈·캠페인 결과를 운영진과 기업 담당자에게 숫자와 근거로 보고하는 한국어 성과 발표 덱. 화이트 유리 카드와 로열 블루, 라임 포인트.",
+    "canvas_format": "ppt169",
+    "page_count": 7,
+    "primary_color": "#2F5BFF"
+  },
   "kr-class-presentation": {
     "summary": "학교 수업·조별과제·연구 발표를 교수님과 학우 앞에서 연구질문→방법→결과→결론으로 단정하게 전달하는 한국어 발표 덱. 화이트그레이와 딥 네이비의 공적인 톤.",
     "canvas_format": "ppt169",
     "page_count": 8,
     "primary_color": "#1E3A6B"
+  },
+  "kr-club-intro": {
+    "summary": "동아리·모임을 신입 회원 앞에서 소개하는 한국어 덱. 오프화이트와 블랙의 클린 미니멀, 포인트는 체리 레드 하나. 소개→운영진→활동→기록→모집 안내→마무리.",
+    "canvas_format": "ppt169",
+    "page_count": 7,
+    "primary_color": "#E03A2F"
+  },
+  "kr-contest-pitch": {
+    "summary": "공모전·아이디어 제안을 심사위원 앞에서 문제→해결→실행→효과로 설득하는 한국어 발표 덱. 오프화이트·블랙 페이지 교대, 빨강 ▶▶와 라임 포인트의 흑백 미니멀.",
+    "canvas_format": "ppt169",
+    "page_count": 7,
+    "primary_color": "#0E0E0F"
+  },
+  "kr-portfolio": {
+    "summary": "취업·인턴·대외활동 지원용 자기소개 포트폴리오 한국어 덱. 라이트그레이 바탕, 코발트 블루 포인트, 큰 영문 제목과 광택 3D 도형.",
+    "canvas_format": "ppt169",
+    "page_count": 6,
+    "primary_color": "#1846C7"
   }
 }
