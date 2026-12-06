@@ -66,6 +66,7 @@ th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align
 th{background:var(--point-soft);font-weight:700;white-space:nowrap}
 tr.target td{background:color-mix(in srgb,var(--point-soft) 55%,transparent);font-weight:500}
 caption{caption-side:top;text-align:left;font-weight:700;padding:4px 0;color:var(--muted);font-size:13px}
+body.hide-tags .tag{display:none!important}
 .tag{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border-radius:4px;color:#fff;vertical-align:1px;margin:0 1px;white-space:nowrap}
 .tag.orig{background:var(--tag-orig)}.tag.sum{background:var(--tag-sum)}.tag.est{background:var(--tag-est)}.tag.judge{background:var(--tag-judge)}
 a.fn{font-size:11px;vertical-align:super;text-decoration:none;color:var(--point);font-weight:700}
@@ -111,6 +112,7 @@ body.editing [contenteditable="true"]:focus{outline:2px solid var(--point)}
   <button id="btn-edit" type="button">✏️ 편집 모드</button>
   <button id="btn-print" type="button">🖨️ PDF로 저장</button>
   <button id="btn-theme" type="button">🌓 테마</button>
+  <button id="btn-tags" type="button" title="제출용: [원문]·[판단] 같은 근거 배지를 숨깁니다(각주 번호는 남음)">🏷️ 근거 배지 숨기기</button>
   <span class="sp"></span>
   <span class="legend">근거: [원문] [요약] [추정] [판단]</span>
 </div>
@@ -433,6 +435,11 @@ body.editing [contenteditable="true"]:focus{outline:2px solid var(--point)}
     if(!editing){ buildToc(); }
   });
   document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('btn-tags').addEventListener('click', function(){
+    var on = document.body.classList.toggle('hide-tags');
+    this.classList.toggle('on', on);
+    this.textContent = on ? '🏷️ 근거 배지 보이기' : '🏷️ 근거 배지 숨기기';
+  });
   document.getElementById('btn-theme').addEventListener('click', function(){
     var r = document.documentElement, cur = r.getAttribute('data-theme');
     var dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;

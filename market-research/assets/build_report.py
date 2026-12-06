@@ -193,6 +193,7 @@ def build(md_path: Path, sources_path, out_path: Path):
 
     positioning = None
     sections, cur = [], None
+    cover_pre = None
     k = 0
     while k < len(blocks):
         kind, val = blocks[k]
@@ -201,9 +202,9 @@ def build(md_path: Path, sources_path, out_path: Path):
             sections.append(cur)
             k += 1
             continue
-        if cur is None:  # 표지와 첫 장 사이의 내용(범례 등)
-            cur = {"title": None, "html": []}
-            sections.append(cur)
+        if cur is None:  # 첫 장 앞의 내용(학교용 표지 정보 표, 범례 등)은 표지에 붙인다
+            cur = {"title": None, "html": [], "cover": True}
+            cover_pre = cur
         if kind == "h3":
             cur["html"].append(f"<h3>{inline(val)}</h3>")
         elif kind == "h4":
@@ -247,7 +248,14 @@ def build(md_path: Path, sources_path, out_path: Path):
         sources_html = f'<section class="page" id="sources-page">\n<h2>출처</h2>\n{render_sources(rows)}\n</section>'
         sections = [s for s in sections if s["title"] != "출처"]
 
-    parts = [f'<section class="page cover">\n<div class="kicker">시장조사 보고서</div>\n<h1>{inline(title)}</h1>\n<div class="meta">{inline(cover_meta)}</div>\n</section>',
+    # 표지 위 작은 제목: 목적에 맞춘다
+    kicker = "시장조사 보고서"
+    if "목적: 학교" in cover_meta or "목적: 과제" in cover_meta:
+        kicker = "과제 보고서"
+    elif "목적: 실무" in cover_meta:
+        kicker = "경쟁사 분석 보고"
+    cover_extra = "\n".join(cover_pre["html"]) if cover_pre else ""
+    parts = [f'<section class="page cover">\n<div class="kicker">{kicker}</div>\n<h1>{inline(title)}</h1>\n<div class="meta">{inline(cover_meta)}</div>\n{cover_extra}\n</section>',
              '<section class="page" id="toc-page">\n<h2 data-notoc>목차</h2>\n<nav id="toc"></nav>\n</section>']
     for s in sections:
         head = f"<h2>{inline(s['title'])}</h2>\n" if s["title"] else ""
