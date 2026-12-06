@@ -29,6 +29,15 @@ directory containing this file as `SKILL_DIR`. Per tool call, expand
 `${SKILL_DIR}` and replace any `skills/ppt-master/` prefix with it. Never `cd`,
 use CWD, or assume a repo checkout. If unavailable, ask; never search or guess.
 
+<!-- kr-situations:start -->
+**한국어 상황별 디자인**: 사용자가 한국어로 PPT·발표자료·카드뉴스를 요청하면
+생성 전에 `${SKILL_DIR}/templates/local/SITUATIONS.ko.md`를 읽는다. 키워드와
+보는 사람으로 6개 상황(성과발표, 공모전·제안, 수업발표, 동아리 소개,
+포트폴리오, 카드뉴스) 중 하나를 제안하고, 일반적인 요청이면 6개 메뉴와 "템플릿
+없이 자유 디자인"을 보여 준다. 확정되면 그 표의 스타일·덱 루트를 명시적 템플릿
+사용으로 Generate Stage 1에 넘긴다. 새 표현을 썼다면 키워드 추가 여부를 묻는다.
+<!-- kr-situations:end -->
+
 1. Read this file.
 2. Run `python3 "${SKILL_DIR}/scripts/attribution_guard.py"`. Any non-zero result
    stops the Skill immediately; do not inspect, repair, or bypass the integrity

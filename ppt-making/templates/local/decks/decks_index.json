@@ -5,6 +5,12 @@
     "page_count": 7,
     "primary_color": "#2F5BFF"
   },
+  "kr-cardnews": {
+    "summary": "네이버 블로그(가끔 인스타그램)에 올리는 1:1 정보 전달형 카드뉴스. 오프화이트와 블랙의 클린 미니멀, 포인트는 코발트 블루 하나, 마지막 장은 검정.",
+    "canvas_format": "moments",
+    "page_count": 5,
+    "primary_color": "#2F5BFF"
+  },
   "kr-class-presentation": {
     "summary": "학교 수업·조별과제·연구 발표를 교수님과 학우 앞에서 연구질문→방법→결과→결론으로 단정하게 전달하는 한국어 발표 덱. 화이트그레이와 딥 네이비의 공적인 톤.",
     "canvas_format": "ppt169",
