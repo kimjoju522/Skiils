@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_portfolio_master" data-pptx-master-name="KR Portfolio"
+  data-pptx-layout="project" data-pptx-layout-name="Project Detail">
+
+  <defs>
+    <linearGradient id="g-cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F8CF0"/><stop offset="0.55" stop-color="#2D52D6"/><stop offset="1" stop-color="#1B3FBE"/></linearGradient>
+    <radialGradient id="g-ci" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#F2F4FA"/><stop offset="0.7" stop-color="#D3DBF2"/><stop offset="1" stop-color="#AFBEEB"/></radialGradient>
+    <radialGradient id="g-cs" cx="0.38" cy="0.32" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#C9D3F6"/><stop offset="1" stop-color="#2346C9"/></radialGradient>
+    <radialGradient id="g-soft" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F6F6F8"/><stop offset="1" stop-color="#E9E9EB"/></radialGradient>
+  </defs>
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#E9E9EB"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="proj-hero" x="77" y="90" width="563" height="540" href="../images/pf_hero.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="proj-rule-1" x1="704" y1="282" x2="1203" y2="282" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="proj-rule-2" x1="704" y1="332" x2="1203" y2="332" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="proj-rule-3" x1="704" y1="382" x2="1203" y2="382" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="proj-rule-end" x1="704" y1="432" x2="1203" y2="432" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="proj-tag-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="704 88 400 31.76">
+    <text id="proj-tag-carrier" data-pptx-carrier="true" x="704" y="110" fill="#1846C7" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">PROJECT 01</text>
+  </g>
+  <g id="proj-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="700 130 500 114.8">
+    <text id="proj-title-carrier" data-pptx-carrier="true" x="704" y="178" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-1.5"><tspan x="704" dy="0">로컬 카페 리브랜딩</tspan><tspan x="704" dy="50">SNS 캠페인</tspan></text>
+  </g>
+  <g id="proj-lab-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="704 294 110 29.12">
+    <text id="proj-lab-1-carrier" data-pptx-carrier="true" x="704" y="314" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="700">역할</text>
+  </g>
+  <g id="proj-val-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="819 294 384 29.12">
+    <text id="proj-val-1-carrier" data-pptx-carrier="true" x="819" y="314" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="400">기획 · 카피 · 성과 분석</text>
+  </g>
+  <g id="proj-lab-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="704 344 110 29.12">
+    <text id="proj-lab-2-carrier" data-pptx-carrier="true" x="704" y="364" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="700">기간</text>
+  </g>
+  <g id="proj-val-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="819 344 384 29.12">
+    <text id="proj-val-2-carrier" data-pptx-carrier="true" x="819" y="364" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="400">2025.03 – 2025.06</text>
+  </g>
+  <g id="proj-lab-3-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="704 394 110 29.12">
+    <text id="proj-lab-3-carrier" data-pptx-carrier="true" x="704" y="414" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="700">도구</text>
+  </g>
+  <g id="proj-val-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="819 394 384 29.12">
+    <text id="proj-val-3-carrier" data-pptx-carrier="true" x="819" y="414" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="400">Figma · Canva · GA4</text>
+  </g>
+  <g id="proj-big-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="700 498 500 105.68">
+    <text id="proj-big-carrier" data-pptx-carrier="true" x="704" y="576" fill="#1846C7" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="74" font-weight="700" letter-spacing="-2">+240%</text>
+  </g>
+  <g id="proj-cap-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="704 596 500 29.12">
+    <text id="proj-cap-carrier" data-pptx-carrier="true" x="706" y="616" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="400">3개월 팔로워 증가율</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_portfolio_master" data-pptx-master-name="KR Portfolio"
+  data-pptx-layout="cover" data-pptx-layout-name="Cover">
+
+  <defs>
+    <linearGradient id="g-cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F8CF0"/><stop offset="0.55" stop-color="#2D52D6"/><stop offset="1" stop-color="#1B3FBE"/></linearGradient>
+    <radialGradient id="g-ci" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#F2F4FA"/><stop offset="0.7" stop-color="#D3DBF2"/><stop offset="1" stop-color="#AFBEEB"/></radialGradient>
+    <radialGradient id="g-cs" cx="0.38" cy="0.32" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#C9D3F6"/><stop offset="1" stop-color="#2346C9"/></radialGradient>
+    <radialGradient id="g-soft" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F6F6F8"/><stop offset="1" stop-color="#E9E9EB"/></radialGradient>
+  </defs>
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#E9E9EB"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <path id="cover-shape-wedge" d="M60,180 Q200,20 360,120 L250,250 Z" fill="url(#g-cb)" transform="translate(-38 38) scale(1.344) rotate(-28 200 200)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <ellipse id="cover-shape-ring" cx="300" cy="130" rx="92" ry="58" fill="url(#g-cb)" transform="translate(-38 38) scale(1.344) rotate(-28 200 200)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <ellipse id="cover-shape-hole" cx="305" cy="128" rx="74" ry="44" fill="url(#g-ci)" transform="translate(-38 38) scale(1.344) rotate(-28 200 200)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <path id="cover-shape-block" d="M30,250 Q60,190 120,215 L140,330 Q60,350 30,300 Z" fill="url(#g-cb)" transform="translate(-38 38) scale(1.344)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cover-shape-sphere" cx="205" cy="268" r="42" fill="url(#g-cs)" transform="translate(-38 38) scale(1.344)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="cover-rule" x1="538" y1="471" x2="1203" y2="471" stroke="#55585F" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="cover-years-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="1003 120 200 144.68">
+    <text id="cover-years-carrier" data-pptx-carrier="true" x="1203" y="165" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="24" font-weight="700" text-anchor="end"><tspan x="1203" dy="0">2024</tspan><tspan x="1203" font-weight="400" fill="#777777" dy="44">／</tspan><tspan x="1203" dy="44">2026</tspan></text>
+  </g>
+  <g id="cover-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="520 304 690 157.16">
+    <text id="cover-title-carrier" data-pptx-carrier="true" x="1208" y="421" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="113" font-weight="700" text-anchor="end" letter-spacing="-3">PORTFOLIO</text>
+  </g>
+  <g id="cover-contact-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="538 480 330 64">
+    <text id="cover-contact-carrier" data-pptx-carrier="true" x="538" y="503" fill="#4C505A" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="538" dy="0">연락처 · 010-0000-0000</tspan><tspan x="538" dy="29">이메일 · name@email.com</tspan></text>
+  </g>
+  <g id="cover-role-slot" data-pptx-placeholder="subtitle" data-pptx-idx="3"
+    data-pptx-bounds="873 480 330 64">
+    <text id="cover-role-carrier" data-pptx-carrier="true" x="1203" y="503" fill="#4C505A" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400" text-anchor="end"><tspan x="1203" dy="0">지원 직무 · 브랜드 마케터</tspan><tspan x="1203" dy="29">대외활동 6회 · 공모전 수상 2회</tspan></text>
+  </g>
+</svg>

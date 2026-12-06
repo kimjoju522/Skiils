@@ -156,6 +156,78 @@ ASSETS["kr-contest-pitch"] = [
 ]
 
 
+def _field(w, h, fn):
+    img = Image.new("RGB", (w, h))
+    px = img.load()
+    for y in range(h):
+        for x in range(w):
+            px[x, y] = fn(x / w, y / h)
+    return img
+
+
+def _ramp(t, stops):
+    t = min(max(t, 0.0), 1.0)
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        if t <= t1:
+            k = (t - t0) / ((t1 - t0) or 1)
+            return tuple(round(a + (b - a) * k) for a, b in zip(c0, c1))
+    return stops[-1][1]
+
+
+COB = [(0, (159, 180, 245)), (0.55, (24, 70, 199)), (1, (15, 46, 140))]
+
+
+def draw_pf_hero(w, h):
+    asp = w / h
+    sun = [(0, (255, 214, 176)), (0.5, (242, 122, 91)), (1, (201, 66, 58))]
+
+    def f(u, v):
+        d = math.hypot((u - 0.3) * asp, v - 0.3) / 0.9
+        c = _ramp(d, COB)
+        su, sv, sr = 0.75, 0.62, 0.26
+        ds = math.hypot((u - su) * asp, v - sv)
+        if ds < sr:
+            c = _ramp(math.hypot((u - su + 0.06) * asp, v - sv + 0.08) / (sr * 1.3), sun)
+        if v > 0.6:
+            k = (v - 0.6) / 0.4 * 0.55
+            c = tuple(round(a * (1 - k) + b * k) for a, b in zip(c, (15, 30, 90)))
+        return c
+    return _round(_field(w, h, f), 6)
+
+
+def draw_pf_tile1(w, h):
+    st = [(0, (232, 236, 255)), (0.45, (147, 167, 242)), (1, (24, 70, 199))]
+    return _round(_field(w, h, lambda u, v: _ramp(math.hypot((u - 0.6) * w / h, v - 0.4) / 1.1, st)), 6)
+
+
+def draw_pf_tile2(w, h):
+    warm = [(0, (242, 166, 91)), (1, (242, 91, 122))]
+    return _round(_field(w, h, lambda u, v: (24, 70, 199) if (u + v * h / w) < 0.9 else _ramp((u + v - 0.9) / 1.1, warm)), 6)
+
+
+def draw_pf_tile3(w, h):
+    st = [(0, (24, 70, 199)), (0.25, (126, 155, 242)), (0.5, (247, 216, 168)), (0.75, (194, 75, 58)), (1, (24, 70, 199))]
+    return _round(_field(w, h, lambda u, v: _ramp(((math.atan2(v - 0.6, (u - 0.4) * w / h) + math.pi) / (2 * math.pi)), st)), 6)
+
+
+def draw_pf_portrait(w, h):
+    img = _vgrad(w, h, [(0, (222, 226, 238)), (1, (150, 166, 214))])
+    d = ImageDraw.Draw(img)
+    cx = w / 2
+    d.ellipse((cx - w * 0.17, h * 0.3, cx + w * 0.17, h * 0.3 + w * 0.34), fill=(24, 70, 199))
+    d.rounded_rectangle((cx - w * 0.33, h * 0.62, cx + w * 0.33, h * 1.15), int(w * 0.3), fill=(24, 70, 199))
+    return _round(img, 6)
+
+
+ASSETS["kr-portfolio"] = [
+    dict(file="pf_hero.png", size=(563, 540), draw=draw_pf_hero),
+    dict(file="pf_tile1.png", size=(342, 205), draw=draw_pf_tile1),
+    dict(file="pf_tile2.png", size=(342, 205), draw=draw_pf_tile2),
+    dict(file="pf_tile3.png", size=(342, 205), draw=draw_pf_tile3),
+    dict(file="pf_portrait.png", size=(300, 400), draw=draw_pf_portrait),
+]
+
+
 def hex_rgb(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
