@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하루프로틴 라떼 카피 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f3f0; --paper:#ffffff; --ink:#1d2024; --muted:#626a73; --line:#dde0e4;
+  --point:#ff5a36; --best:#f2b705; --warn:#d6336c; --chip:#eef0f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --paper:#1f2226; --ink:#e8eaed; --muted:#a2a9b2; --line:#343940; --chip:#2a2e34;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --paper:#1f2226; --ink:#e8eaed; --muted:#a2a9b2; --line:#343940; --chip:#2a2e34;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.6;word-break:keep-all}
+button,select,input{font:inherit;color:inherit}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line);font-size:14px}
+.toolbar .group{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.toolbar button,.toolbar select{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer}
+.toolbar button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.toolbar label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.toolbar input[type=color]{width:30px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+.toolbar .sp{flex:1}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
+header.cover h1{font-size:32px;font-weight:900;margin:8px 0 4px;line-height:1.3}
+header.cover .meta{color:var(--muted)}
+.strategy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:20px 0 8px}
+.strategy div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.strategy b{display:block;font-size:12px;color:var(--point);letter-spacing:.04em;margin-bottom:2px}
+section.type{margin-top:40px}
+section.type>h2{font-size:22px;margin:0 0 12px;display:flex;gap:10px;align-items:baseline}
+section.type>h2 small{font-size:14px;color:var(--muted);font-weight:500}
+.bestbox{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--best);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.bestbox h3{margin:0 0 6px;font-size:15px}
+.bestbox ol{margin:0;padding-left:20px}
+.bestbox li{margin:6px 0}
+.bestbox .q{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
+.card.best{border-color:var(--best);box-shadow:0 0 0 1px var(--best) inset}
+.card .id{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.card .id .star{color:var(--best);font-size:13px}
+.card .text{font-size:20px;font-weight:700;line-height:1.4;outline:none;border-radius:6px;min-height:1.4em}
+.card .text:focus,.banner [contenteditable]:focus{box-shadow:0 0 0 2px var(--point)}
+.serif .card .text,.serif .banner .main,.serif .bestbox .q{font-family:'Noto Serif KR',serif}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.tone{color:#fff}
+.chip.warn{background:var(--warn);color:#fff}
+.card .tools{display:flex;justify-content:flex-end;gap:6px}
+.card .tools button{font-size:12px;border:1px solid var(--line);background:transparent;border-radius:6px;padding:2px 8px;cursor:pointer;color:var(--muted)}
+.reason{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+/* 배너 미리보기는 실제 광고의 축소 모형이다: 글자 크기를 화면 폭이 아니라 배너 폭(cqw)에 비례시켜
+   어떤 화면에서 봐도 같은 비율로 보이고, 넘침 표시가 실제 규격에서의 넘침을 뜻하게 한다. */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.bgrid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.bgrid.full{grid-template-columns:1fr}
+@media (max-width:480px){.bgrid.wide{grid-template-columns:1fr}}
+.bwrap{container-type:inline-size;width:100%}
+.banner{position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--point);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8% 9%;gap:4cqw}
+.banner.r1x1{aspect-ratio:1/1}.banner.r4x5{aspect-ratio:4/5}.banner.r9x16{aspect-ratio:9/16;padding:22% 9%}
+.banner .main{font-weight:900;font-size:8.6cqw;line-height:1.3;outline:none}
+.banner .sub{font-size:4.8cqw;opacity:.92;line-height:1.5;outline:none}
+.banner .cta{align-self:flex-start;background:#fff;color:#111;font-weight:700;font-size:4.4cqw;border-radius:999px;padding:.45em 1.1em;outline:none}
+.banner.r191{aspect-ratio:1.91/1;padding:5% 7%;gap:2cqw}
+.banner.r191 .main{font-size:5.4cqw}.banner.r191 .sub{font-size:2.9cqw}.banner.r191 .cta{font-size:2.6cqw}
+.banner.strip{aspect-ratio:6.4/1;flex-direction:row;align-items:center;justify-content:space-between;padding:0 4%;gap:3cqw}
+.banner.strip .main{font-size:3.3cqw}.banner.strip .sub{display:none}.banner.strip .cta{align-self:center;white-space:nowrap;font-size:2.2cqw}
+.banner.light{color:#111}.banner.light .cta{background:#111;color:#fff}
+.overflow-flag{position:absolute;top:6px;right:6px;background:var(--warn);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}
+.note{font-size:14px;color:var(--muted);margin:-4px 0 12px}
+.note p{margin:4px 0}
+.bestbox .more{font-size:13px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.bestbox .more p{margin:4px 0}
+.top section{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--point);border-radius:12px;padding:16px 20px;margin-top:20px}
+.top h2{margin:0 0 6px;font-size:18px}.top p{margin:4px 0}
+.extras section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-top:24px}
+.extras h2{margin-top:0;font-size:20px}
+.extras table,.top table,.note table,.snote table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
+.extras th,.extras td,.top th,.top td,.note th,.note td,.snote th,.snote td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.extras th,.top th,.note th,.snote th{background:var(--chip)}
+.snote{font-size:14px;color:var(--muted)}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:640px){header.cover h1{font-size:24px}.card .text{font-size:18px}}
+@media print{
+  .toolbar,.card .tools,.overflow-flag{display:none!important}
+  body{background:#fff}
+  .card,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section.type{break-before:page}
+}
+</style>
+</head>
+<body>
+<div class="toolbar" id="toolbar">
+  <div class="group" id="kindTabs"></div>
+  <div class="group" id="toneChips"></div>
+  <button id="bestOnly">★ 베스트만</button>
+  <span class="sp"></span>
+  <label>배너 <select id="ratio">
+    <option value="r1x1">피드 1:1</option>
+    <option value="r4x5">피드 4:5</option>
+    <option value="r9x16">스토리 9:16</option>
+    <option value="r191">가로형 1.91:1</option>
+    <option value="strip">띠 배너</option>
+  </select></label>
+  <label>색 <input type="color" id="pointColor" value="#ff5a36"></label>
+  <button id="fontBtn">명조</button>
+  <button id="themeBtn">다크</button>
+  <button id="printBtn">PDF로 저장</button>
+</div>
+<main id="app">
+  <header class="cover"><div class="meta" id="meta"></div><h1 id="title"></h1></header>
+  <div class="top" id="top"></div>
+  <div class="strategy" id="strategy"></div>
+  <div class="snote" id="snote"></div>
+  <div id="types"></div>
+  <div class="extras" id="extras"></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script id="board-data" type="application/json">
+{
+ "title": "하루프로틴 라떼 카피 시안",
+ "meta": "기준일 2026-12-06 · 목적 실무(팀장 보고용 광고 소재 시안) · 매체 인스타 피드 광고 + 모바일 배너",
+ "top": [
+  {
+   "title": "요약",
+   "html": "<p>■ 과제: 가상 신제품 '하루프로틴 라떼'를 운동할 시간 없는 20대 후반 직장인에게 인스타 피드 광고·모바일 배너로 알림<\/p>\n<p>■ 핵심 제안: 어차피 사는 라떼 한 병으로 단백질 20g까지 챙김<\/p>\n<p>■ 추천안: 헤드라인 H5 / 슬로건 S2 / 배너 B5 — 운동 대신이 아니라 '이미 하는 편의점·커피 습관'에 단백질을 얹는 구조라 타깃이 새로 할 일이 없음<\/p>\n<p>■ 테스트 제안: 같은 이미지·같은 CTA에서 헤드라인 H1(기능·USP형) vs H5(문제 해결형) 클릭률 비교<\/p>\n<p>■ 확인 필요: 카페인 함유 여부(커피 연상 카피 B3·B5·S2), 2,500원 표기 방식(권장소비자가·편의점별 차이), 모바일 배너 매체·규격, '고단백'·'저당' 표현을 쓰려면 영양성분 강조표시 기준 충족 여부<\/p>"
+  }
+ ],
+ "strategy": [
+  [
+   "타깃",
+   "운동은 하고 싶은데 야근·출퇴근에 시간을 다 쓰는 20대 후반 직장인. 몸 관리를 '따로 시간을 내야 하는 일'로 여겨 계속 미룬다"
+  ],
+  [
+   "인사이트",
+   "운동할 시간은 못 내도, 출근길에 커피 사러 편의점 들를 시간은 매일 있다. 그래서 몸 관리를 못 하는 게 아니라 '시간 낼 방법'만 찾고 있다 [판단] — 근거: 타깃 정의(운동 의지는 있으나 시간 없음)와 제품의 판매처(편의점)·형태(커피맛 라떼)에서 해석"
+  ],
+  [
+   "핵심 제안",
+   "어차피 사는 라떼 한 병으로 단백질 20g까지 챙긴다"
+  ],
+  [
+   "믿을 이유",
+   "한 병(350ml)에 단백질 20g · 당류 3g · 커피맛 · 편의점에서 2,500원"
+  ],
+  [
+   "차별점",
+   "단백질 음료 광고의 상투어(\"운동 후 한 병\", \"득근\", \"몸 만들기\")는 운동하는 사람을 전제로 한다. 이 안은 운동 못 하는 사람의 '커피 습관'에서 출발한다"
+  ],
+  [
+   "키워드 뱅크",
+   "제품: 하루프로틴, 라떼, 단백질 20g, 당류 3g, 2,500원 / 타깃의 말: 출근길, 야근, 작심삼일, 헬스장, 샷 추가 / 감각어: 딸깍(뚜껑), 한 손, 커피색"
+  ],
+  [
+   "톤",
+   "직설·혜택 / 위트·유머 / 따뜻·위로"
+  ],
+  [
+   "톤 고른 이유",
+   "직설·혜택: 피드 광고·배너는 퍼포먼스 매체라 숫자(20g·3g·2,500원)를 바로 보여 줄 안이 필요함 · 위트·유머: 식품·2030에 잘 맞고, 운동 못 하는 자기 모습을 웃으며 인정하게 해 차별화 · 따뜻·위로: 바쁜 직장인의 자책을 알아주는 안. 단백질 음료 광고에서 드문 톤이라 도전 안으로 씀"
+  ]
+ ],
+ "strategy_note": "",
+ "types": [
+  {
+   "kind": "headline",
+   "label": "헤드라인",
+   "items": [
+    {
+     "id": "H1",
+     "tone": "직설·혜택",
+     "appeal": "기능·USP형",
+     "technique": "숫자",
+     "text": "출근길 / 단백질 20g",
+     "len": 10,
+     "score": "29"
+    },
+    {
+     "id": "H2",
+     "tone": "직설·혜택",
+     "appeal": "문제 해결형",
+     "technique": "명령·제안",
+     "text": "커피 고를 때 / 단백질도 고르세요",
+     "len": 16,
+     "score": "26"
+    },
+    {
+     "id": "H3",
+     "tone": "직설·혜택",
+     "appeal": "가격·프로모션형",
+     "technique": "숫자",
+     "text": "2,500원으로 하는 / 오늘의 몸 관리",
+     "len": 19,
+     "score": "25"
+    },
+    {
+     "id": "H4",
+     "tone": "직설·혜택",
+     "appeal": "문제 해결형",
+     "technique": "상황 묘사",
+     "text": "회의와 회의 사이 / 단백질 한 병",
+     "len": 16,
+     "score": "27"
+    },
+    {
+     "id": "H5",
+     "tone": "위트·유머",
+     "appeal": "문제 해결형",
+     "technique": "반전",
+     "text": "헬스장은 못 가도 / 편의점은 가잖아요",
+     "len": 18,
+     "score": "31"
+    },
+    {
+     "id": "H6",
+     "tone": "위트·유머",
+     "appeal": "혜택·결과형",
+     "technique": "대비(대구)",
+     "text": "운동은 내일부터, / 단백질은 오늘부터",
+     "len": 18,
+     "score": "30"
+    },
+    {
+     "id": "H7",
+     "tone": "위트·유머",
+     "appeal": "감성·무드형",
+     "technique": "의인화",
+     "text": "내 몸 관리 담당: / 편의점 냉장고",
+     "len": 17,
+     "score": "24"
+    },
+    {
+     "id": "H8",
+     "tone": "따뜻·위로",
+     "appeal": "혜택·결과형",
+     "technique": "결과 약속",
+     "text": "운동 못 한 오늘도 / 몸은 챙긴 하루예요",
+     "len": 20,
+     "score": "25"
+    },
+    {
+     "id": "H9",
+     "tone": "따뜻·위로",
+     "appeal": "감성·무드형",
+     "technique": "타깃 호명",
+     "text": "바쁜 당신께 / 단백질 20g의 안부",
+     "len": 17,
+     "score": "27"
+    },
+    {
+     "id": "H10",
+     "tone": "따뜻·위로",
+     "appeal": "혜택·결과형",
+     "technique": "결과 약속",
+     "text": "날 챙길 시간, / 라떼 한 병이면 돼요",
+     "len": 19,
+     "score": "23"
+    }
+   ],
+   "best": [
+    {
+     "id": "H5",
+     "reason": "[타깃 공감] '못 가도'로 타깃이 이미 아는 자기 모습을 먼저 인정하고, '편의점은 가잖아요'로 대화하듯 받아쳐 \"내 얘기\"로 읽힌다. [차별성] 단백질 음료의 상투어(운동 후·득근) 없이 '헬스장 → 편의점'으로 장소를 바꿔 핵심 제안(이미 하는 습관으로 챙김)을 말한다. 보완: 제품이 안 나오므로 이미지에 병을 크게 넣고 서브에 '단백질 20g'을 둔다."
+    },
+    {
+     "id": "H1",
+     "reason": "[전략 적합성] 10자 안에 언제(출근길)와 무엇(단백질 20g)만 남겨 핵심 제안과 믿을 이유가 한 번에 읽힌다. [매체 적합성] 피드 이미지 위에서 1초 안에 읽히는 길이다. 보완: 아무 단백질 음료에나 붙는 말이 될 수 있어 '라떼'·브랜드명을 서브나 이미지로 반드시 보탠다."
+    },
+    {
+     "id": "H9",
+     "reason": "[차별성] 숫자(20g)를 '안부'라는 인사말과 붙인 의외의 조합이 스펙 나열과 다른 인상을 남긴다. [기억성] '20g의 안부'라는 짧은 명사구가 다시 떠올리기 쉽다. 보완: '바쁜 당신'은 타깃을 넓게 부르므로 집행 시 '야근한 당신께'처럼 상황을 좁혀 A/B로 본다."
+    }
+   ],
+   "note": "",
+   "best_note": "<p>아깝게 떨어진 안: H6 \"운동은 내일부터, / 단백질은 오늘부터\"는 합계 30점으로 H1(29점)보다 1점 높았지만 H5와 같은 위트 톤이라, 점수 차가 1점인 다른 톤(H1)을 골랐다. H9는 H6보다 3점 낮지만 베스트 3을 세 톤으로 나누기 위해 넣었다. H6는 B안 확장 소재로 쓸 수 있다.<\/p>"
+  },
+  {
+   "kind": "slogan",
+   "label": "슬로건",
+   "items": [
+    {
+     "id": "S1",
+     "tone": "직설·혜택",
+     "appeal": "기능·USP형",
+     "technique": "숫자",
+     "text": "한 병에 단백질 20g",
+     "len": 12,
+     "score": "29"
+    },
+    {
+     "id": "S2",
+     "tone": "직설·혜택",
+     "appeal": "문제 해결형",
+     "technique": "비유",
+     "text": "커피처럼 단백질",
+     "len": 8,
+     "score": "33"
+    },
+    {
+     "id": "S3",
+     "tone": "직설·혜택",
+     "appeal": "문제 해결형",
+     "technique": "선언",
+     "text": "바쁠수록 단백질",
+     "len": 8,
+     "score": "30"
+    },
+    {
+     "id": "S4",
+     "tone": "직설·혜택",
+     "appeal": "혜택·결과형",
+     "technique": "말장난(브랜드명 반복)",
+     "text": "하루 한 번, 하루프로틴",
+     "len": 13,
+     "score": "26"
+    },
+    {
+     "id": "S5",
+     "tone": "위트·유머",
+     "appeal": "문제 해결형",
+     "technique": "말장난",
+     "text": "작심삼일 말고 작심매일",
+     "len": 12,
+     "score": "28"
+    },
+    {
+     "id": "S6",
+     "tone": "위트·유머",
+     "appeal": "감성·무드형",
+     "technique": "의인화",
+     "text": "단백질, 이제 출근합니다",
+     "len": 13,
+     "score": "30"
+    },
+    {
+     "id": "S7",
+     "tone": "위트·유머",
+     "appeal": "감성·무드형",
+     "technique": "의외의 연결",
+     "text": "내 단백질은 편의점 출신",
+     "len": 13,
+     "score": "27"
+    },
+    {
+     "id": "S8",
+     "tone": "따뜻·위로",
+     "appeal": "감성·무드형",
+     "technique": "타깃 호명",
+     "text": "수고한 몸에 단백질 한 병",
+     "len": 14,
+     "score": "25"
+    },
+    {
+     "id": "S9",
+     "tone": "따뜻·위로",
+     "appeal": "감성·무드형",
+     "technique": "고백·독백",
+     "text": "오늘도 나를 챙겼다",
+     "len": 10,
+     "score": "26"
+    },
+    {
+     "id": "S10",
+     "tone": "따뜻·위로",
+     "appeal": "감성·무드형",
+     "technique": "숫자",
+     "text": "나를 위한 20g",
+     "len": 9,
+     "score": "30"
+    }
+   ],
+   "best": [
+    {
+     "id": "S2",
+     "reason": "[전략 적합성] '커피처럼' 한 단어로 '매일 습관처럼 산다'는 핵심 제안이 바로 읽힌다. [기억성] 4음절+3음절의 짧은 리듬이라 로고 옆에 붙이기 좋다. 보완: 카페인이 든 것처럼 읽힐 수 있으니 카페인 함유 여부를 확인하고, 없으면 서브에 '커피맛'을 명시한다."
+    },
+    {
+     "id": "S6",
+     "reason": "[차별성] 단백질을 직장인처럼 '출근'시키는 의인화가 운동·헬스장 중심의 카테고리 슬로건과 다르다. [타깃 공감] '출근'은 타깃의 하루 첫 장면이라 출근길 구매 장면과 바로 이어진다. 보완: 캠페인 슬로건으로는 좋지만 주말·퇴근길 소재로 넓히기 어렵다."
+    },
+    {
+     "id": "S10",
+     "reason": "[기억성] 9자 안에 '나를 위한'이라는 정서와 '20g'이라는 숫자를 함께 넣어 감성과 근거가 한 줄에 있다. [매체 적합성] 짧아서 띠 배너·병 라벨에도 들어간다. 보완: 무엇이 20g인지 단독으로는 모르니 '단백질'을 서브나 이미지에 둔다."
+    }
+   ],
+   "note": "",
+   "best_note": ""
+  },
+  {
+   "kind": "banner",
+   "label": "배너 카피",
+   "items": [
+    {
+     "id": "B1",
+     "tone": "직설·혜택",
+     "appeal": "기능·USP형",
+     "technique": "",
+     "main": "라떼 한 병에 / 단백질 20g",
+     "sub": "커피맛 350ml, 당류 3g. 편의점에서 2,500원",
+     "cta": "더 알아보기",
+     "len": "메인 14 / 서브 30",
+     "score": "29"
+    },
+    {
+     "id": "B2",
+     "tone": "직설·혜택",
+     "appeal": "문제 해결형",
+     "technique": "",
+     "main": "어차피 살 라떼라면 / 이걸로",
+     "sub": "늘 사던 커피맛 라떼를 단백질 20g 든 걸로",
+     "cta": "오늘 바꿔 보기",
+     "len": "메인 13 / 서브 25",
+     "score": "30"
+    },
+    {
+     "id": "B3",
+     "tone": "직설·혜택",
+     "appeal": "가격·프로모션형",
+     "technique": "",
+     "main": "커피값으로 / 단백질까지",
+     "sub": "편의점 2,500원, 커피맛 라떼에 단백질 20g",
+     "cta": "판매처 확인하기",
+     "len": "메인 10 / 서브 27",
+     "score": "30"
+    },
+    {
+     "id": "B4",
+     "tone": "직설·혜택",
+     "appeal": "기능·USP형",
+     "technique": "",
+     "main": "당류 3g, / 단백질 20g",
+     "sub": "출근길 커피 대신 집는 350ml 커피맛 프로틴 라떼",
+     "cta": "성분 자세히 보기",
+     "len": "메인 13 / 서브 29",
+     "score": "27"
+    },
+    {
+     "id": "B5",
+     "tone": "위트·유머",
+     "appeal": "문제 해결형",
+     "technique": "",
+     "main": "샷 추가 말고 / 단백질 추가",
+     "sub": "카페 대신 편의점에서, 커피맛 라떼에 단백질 20g",
+     "cta": "편의점에서 찾기",
+     "len": "메인 13 / 서브 28",
+     "score": "34"
+    },
+    {
+     "id": "B6",
+     "tone": "위트·유머",
+     "appeal": "감성·무드형",
+     "technique": "",
+     "main": "오늘의 운동: / 편의점까지 걷기",
+     "sub": "가는 김에 단백질 20g 라떼도 한 병 챙기기",
+     "cta": "한 병 사러 가기",
+     "len": "메인 15 / 서브 25",
+     "score": "27"
+    },
+    {
+     "id": "B7",
+     "tone": "위트·유머",
+     "appeal": "문제 해결형",
+     "technique": "",
+     "main": "지각 직전에도 / 단백질은 챙김",
+     "sub": "뛰어가는 출근길, 한 손에 드는 단백질 20g 라떼",
+     "cta": "한 병 집어 가기",
+     "len": "메인 14 / 서브 28",
+     "score": "29"
+    },
+    {
+     "id": "B8",
+     "tone": "따뜻·위로",
+     "appeal": "문제 해결형",
+     "technique": "",
+     "main": "바빴던 오늘, / 몸은 챙겼나요?",
+     "sub": "퇴근길 편의점에서 단백질 20g으로 하루 마무리해요",
+     "cta": "들러서 마시기",
+     "len": "메인 15 / 서브 28",
+     "score": "26"
+    },
+    {
+     "id": "B9",
+     "tone": "따뜻·위로",
+     "appeal": "감성·무드형",
+     "technique": "",
+     "main": "운동 못 한 날도 / 괜찮아요",
+     "sub": "바쁜 날엔 라떼 한 병으로 단백질 20g부터 챙겨요",
+     "cta": "가볍게 시작하기",
+     "len": "메인 13 / 서브 28",
+     "score": "27"
+    },
+    {
+     "id": "B10",
+     "tone": "따뜻·위로",
+     "appeal": "감성·무드형",
+     "technique": "",
+     "main": "수고한 나에게 / 라떼 한 병",
+     "sub": "오늘 고생한 몸에 주는 단백질 20g, 당류 3g",
+     "cta": "오늘 챙겨 가기",
+     "len": "메인 13 / 서브 27",
+     "score": "25"
+    }
+   ],
+   "best": [
+    {
+     "id": "B5",
+     "reason": "[차별성] 카페 주문 말투 '샷 추가'를 비틀어 '단백질 추가'로 바꾼 대구라, 커피 습관에 단백질을 얹는다는 핵심 제안을 이 제품만 할 수 있는 말로 전한다. [기억성] '추가'가 두 번 반복돼 한 번 보면 입에 붙는다. 보완: 카페인 함유 여부에 따라 '샷' 연상이 오해를 줄 수 있으니 서브의 '커피맛'을 지우지 않는다."
+    },
+    {
+     "id": "B2",
+     "reason": "[전략 적합성] '어차피 살'이 새 시간·새 지출 없이 바꾸기만 하면 된다는 핵심 제안을 그대로 말한다. [매체 적합성] 메인 13자·CTA '오늘 바꿔 보기'가 행동을 바로 이끌어 퍼널 아래쪽(편의점 근처·재방문) 소재에 맞다. 보완: '이걸로'는 제품 이미지가 없으면 뜻이 비니 병을 화면 중앙에 크게 둔다."
+    },
+    {
+     "id": "B9",
+     "reason": "[타깃 공감] 타깃이 스스로에게 하는 자책을 '괜찮아요'로 먼저 받아 주는 구조라 저장·공유를 부르기 쉽다. [차별성] 운동을 다그치는 카테고리 광고와 반대 방향이다. 보완: 메인만 보면 제품과 연결이 약해(전략 3점) 서브의 '단백질 20g부터'를 키우고, 운동 대체로 읽히지 않게 '부터'를 유지한다."
+    }
+   ],
+   "note": "",
+   "best_note": "<p>아깝게 떨어진 안: B3 \"커피값으로 / 단백질까지\"는 B2와 같은 30점이지만 같은 직설 톤이고 '커피값' 비교에 가격 확인이 필요해 제외했다. B7(29점, 위트)은 B5와 톤이 같아 제외.<\/p>"
+  }
+ ],
+ "extras": [
+  {
+   "title": "입력 정리",
+   "html": "<table><thead><tr><th>항목<\/th><th>내용<\/th><\/tr><\/thead><tbody><tr><td>제품·서비스<\/td><td>하루프로틴 라떼(가상 제품). 편의점 판매 단백질 음료, 350ml, 2,500원<\/td><\/tr><tr><td>핵심 특징<\/td><td>단백질 20g, 당류 3g, 커피맛(사용자 제공 사실만 사용)<\/td><\/tr><tr><td>타깃<\/td><td>운동은 하고 싶은데 시간이 없는 20대 후반 직장인. 출근길·점심·퇴근길에 편의점을 들르는 사람 (추론)<\/td><\/tr><tr><td>브랜드 톤<\/td><td>없음(가상 신제품이라 기존 브랜드 톤 없음). 피해야 할 말: 근육·체지방·다이어트 효과, 운동 대체로 읽히는 말 (추론)<\/td><\/tr><tr><td>매체·규격<\/td><td>인스타 피드 광고(1:1·4:5), 모바일 배너. 배너 매체(카카오·네이버·구글 등)와 픽셀 규격은 받지 못함 → 가로형·띠 배너 기준으로 작성 (추론)<\/td><\/tr><tr><td>제약<\/td><td>글자 수·필수 문구·금지어·마감 없음. 브랜드명은 일부 카피에만 넣음<\/td><\/tr><tr><td>목적<\/td><td>실무(\"시안\", \"소재\", \"팀장님\", \"보고\")<\/td><\/tr><tr><td>진행 방식<\/td><td>\"알아서 해줘\" → 질문 없이 진행. 모드는 전체(헤드라인·슬로건·배너 각 10개). 슬로건은 이번 출시 캠페인용 캠페인 슬로건으로 봄 (추론). 채점은 퍼포먼스 광고 가중치 적용 (추론)<\/td><\/tr><tr><td>조사<\/td><td>가상 제품이라 공식 페이지 확인 없음. 경쟁 단백질 음료 카피 조사가 필요하면 <code>market-research<\/code> 스킬로 따로 할 수 있음<\/td><\/tr><\/tbody><\/table>"
+  },
+  {
+   "title": "헤드라인 — 채점·참고",
+   "html": "<h3>채점표<\/h3>\n<p>점수는 작성자 판단. 퍼포먼스 광고라 전략 적합성 ×2, 매체 적합성 ×2를 합계에 반영함(35점 만점).<\/p>\n<table><thead><tr><th>#<\/th><th>전략<\/th><th>공감<\/th><th>차별<\/th><th>기억<\/th><th>매체<\/th><th>합계(가중)<\/th><\/tr><\/thead><tbody><tr><td>H1<\/td><td>5<\/td><td>3<\/td><td>3<\/td><td>3<\/td><td>5<\/td><td>29<\/td><\/tr><tr><td>H2<\/td><td>4<\/td><td>4<\/td><td>3<\/td><td>3<\/td><td>4<\/td><td>26<\/td><\/tr><tr><td>H3<\/td><td>4<\/td><td>3<\/td><td>3<\/td><td>3<\/td><td>4<\/td><td>25<\/td><\/tr><tr><td>H4<\/td><td>4<\/td><td>5<\/td><td>3<\/td><td>3<\/td><td>4<\/td><td>27<\/td><\/tr><tr><td>H5<\/td><td>4<\/td><td>5<\/td><td>5<\/td><td>5<\/td><td>4<\/td><td>31<\/td><\/tr><tr><td>H6<\/td><td>4<\/td><td>5<\/td><td>4<\/td><td>5<\/td><td>4<\/td><td>30<\/td><\/tr><tr><td>H7<\/td><td>3<\/td><td>3<\/td><td>4<\/td><td>3<\/td><td>4<\/td><td>24<\/td><\/tr><tr><td>H8<\/td><td>3<\/td><td>5<\/td><td>3<\/td><td>3<\/td><td>4<\/td><td>25<\/td><\/tr><tr><td>H9<\/td><td>4<\/td><td>3<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>27<\/td><\/tr><tr><td>H10<\/td><td>3<\/td><td>4<\/td><td>2<\/td><td>3<\/td><td>4<\/td><td>23<\/td><\/tr><\/tbody><\/table>"
+  },
+  {
+   "title": "슬로건 — 채점·참고",
+   "html": "<h3>채점표<\/h3>\n<p>점수는 작성자 판단. 퍼포먼스 가중치(전략 ×2, 매체 ×2) 적용, 35점 만점.<\/p>\n<table><thead><tr><th>#<\/th><th>전략<\/th><th>공감<\/th><th>차별<\/th><th>기억<\/th><th>매체<\/th><th>합계(가중)<\/th><\/tr><\/thead><tbody><tr><td>S1<\/td><td>5<\/td><td>3<\/td><td>3<\/td><td>3<\/td><td>5<\/td><td>29<\/td><\/tr><tr><td>S2<\/td><td>5<\/td><td>4<\/td><td>5<\/td><td>4<\/td><td>5<\/td><td>33<\/td><\/tr><tr><td>S3<\/td><td>4<\/td><td>5<\/td><td>3<\/td><td>4<\/td><td>5<\/td><td>30<\/td><\/tr><tr><td>S4<\/td><td>3<\/td><td>2<\/td><td>4<\/td><td>4<\/td><td>5<\/td><td>26<\/td><\/tr><tr><td>S5<\/td><td>3<\/td><td>5<\/td><td>4<\/td><td>5<\/td><td>4<\/td><td>28<\/td><\/tr><tr><td>S6<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>5<\/td><td>30<\/td><\/tr><tr><td>S7<\/td><td>4<\/td><td>3<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>27<\/td><\/tr><tr><td>S8<\/td><td>3<\/td><td>4<\/td><td>2<\/td><td>3<\/td><td>5<\/td><td>25<\/td><\/tr><tr><td>S9<\/td><td>3<\/td><td>4<\/td><td>3<\/td><td>3<\/td><td>5<\/td><td>26<\/td><\/tr><tr><td>S10<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>5<\/td><td>30<\/td><\/tr><\/tbody><\/table>"
+  },
+  {
+   "title": "배너 카피 — 채점·참고",
+   "html": "<h3>채점표<\/h3>\n<p>점수는 작성자 판단. 퍼포먼스 가중치(전략 ×2, 매체 ×2) 적용, 35점 만점.<\/p>\n<table><thead><tr><th>#<\/th><th>전략<\/th><th>공감<\/th><th>차별<\/th><th>기억<\/th><th>매체<\/th><th>합계(가중)<\/th><\/tr><\/thead><tbody><tr><td>B1<\/td><td>5<\/td><td>3<\/td><td>3<\/td><td>3<\/td><td>5<\/td><td>29<\/td><\/tr><tr><td>B2<\/td><td>5<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>30<\/td><\/tr><tr><td>B3<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>5<\/td><td>30<\/td><\/tr><tr><td>B4<\/td><td>4<\/td><td>3<\/td><td>3<\/td><td>3<\/td><td>5<\/td><td>27<\/td><\/tr><tr><td>B5<\/td><td>5<\/td><td>4<\/td><td>5<\/td><td>5<\/td><td>5<\/td><td>34<\/td><\/tr><tr><td>B6<\/td><td>3<\/td><td>5<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>27<\/td><\/tr><tr><td>B7<\/td><td>4<\/td><td>5<\/td><td>4<\/td><td>4<\/td><td>4<\/td><td>29<\/td><\/tr><tr><td>B8<\/td><td>4<\/td><td>4<\/td><td>3<\/td><td>3<\/td><td>4<\/td><td>26<\/td><\/tr><tr><td>B9<\/td><td>3<\/td><td>5<\/td><td>3<\/td><td>3<\/td><td>5<\/td><td>27<\/td><\/tr><tr><td>B10<\/td><td>3<\/td><td>4<\/td><td>2<\/td><td>3<\/td><td>5<\/td><td>25<\/td><\/tr><\/tbody><\/table>"
+  },
+  {
+   "title": "점검 메모",
+   "html": "<p>법률 자문이 아니라 점검 신호다. 집행 전 법무·심의 담당 확인을 권한다.<\/p>\n<ul><li>일반 식품 기능성 오인 표현 제외: 후보였던 \"마시는 PT\"(운동 효과 오인), \"든든한 한 병\"(포만감 근거 없음), \"근육\"·\"득근\"·\"다이어트\" 류는 쓰지 않음.<\/li><li>부당 비교 제외: 후보 서브 \"같은 값에 단백질이 더 들어 있어요\"는 일반 라떼와 비교하는 근거가 없어 B2 서브로 바꿈.<\/li><li>맛 주장 제외: \"라떼 맛 그대로\"는 확인되지 않은 맛 주장이라 뺌.<\/li><li>유행어 제외: \"라떼는 말이야\"(유행어 패러디)는 슬로건·위트 톤에 맞지 않아 뺌.<\/li><li>운동 대체로 읽히는 표현 점검: H8 \"몸은 챙긴 하루예요\", B9 \"괜찮아요\"는 운동을 대신한다는 뜻이 아니라 영양 섭취를 챙겼다는 뜻으로 서브에 '단백질 20g부터'를 두어 범위를 좁힘. [법무 확인 필요]<\/li><li>커피 연상: 제품은 '커피맛'이며 카페인 함유 여부는 받지 못함. S2·B3·B4·B5는 카페인이 든 것처럼 읽힐 수 있어 서브에 '커피맛'을 둠. [확인 필요]<\/li><li>가격: H3·B1·B3의 2,500원은 사용자 제공 값. 편의점별 판매가·행사 여부에 따라 달라질 수 있어 집행 시 표기 방식 확인. [확인 필요]<\/li><li>영양 강조 표현: \"고단백\"·\"저당\"은 영양성분 강조표시 기준 충족 여부를 확인하지 않아 쓰지 않고, '단백질 20g'·'당류 3g' 수치만 씀.<\/li><li>최상급·순위 표현 없음. 경쟁사 이름 없음.<\/li><li>보드 미리보기: 1:1에서 B2 서브가 넘쳐 줄임(30자 → 25자). 띠 배너는 서브 자리가 없어 매체 규격 맞춤표의 한 줄 버전을 씀.<\/li><\/ul>"
+  },
+  {
+   "title": "콘셉트별 시안 (A·B·C안)",
+   "html": "<table><thead><tr><th>안<\/th><th>콘셉트 이름<\/th><th>방향 한 줄<\/th><th>헤드라인<\/th><th>슬로건<\/th><th>배너(메인 / 서브 / CTA)<\/th><th>잘 맞는 매체·퍼널<\/th><\/tr><\/thead><tbody><tr><td>A안<\/td><td>출근길 단백질<\/td><td>안전한 안. 숫자와 습관 전환을 바로 말함<\/td><td>H1 출근길 / 단백질 20g<\/td><td>S2 커피처럼 단백질<\/td><td>B2 어차피 살 라떼라면 / 이걸로 · 늘 사던 커피맛 라떼를 단백질 20g 든 걸로 · 오늘 바꿔 보기<\/td><td>모바일 배너, 퍼널 아래(행동형 CTA)<\/td><\/tr><tr><td>B안<\/td><td>샷 추가 말고 단백질 추가<\/td><td>차별화 안. 운동 못 하는 자기 모습을 웃으며 인정<\/td><td>H5 헬스장은 못 가도 / 편의점은 가잖아요<\/td><td>S6 단백질, 이제 출근합니다<\/td><td>B5 샷 추가 말고 / 단백질 추가 · 카페 대신 편의점에서, 커피맛 라떼에 단백질 20g · 편의점에서 찾기<\/td><td>인스타 피드, 퍼널 위(인지·클릭)<\/td><\/tr><tr><td>C안<\/td><td>20g의 안부<\/td><td>도전적인 안. 단백질 음료에서 드문 위로 톤<\/td><td>H9 바쁜 당신께 / 단백질 20g의 안부<\/td><td>S10 나를 위한 20g<\/td><td>B9 운동 못 한 날도 / 괜찮아요 · 바쁜 날엔 라떼 한 병으로 단백질 20g부터 챙겨요 · 가볍게 시작하기<\/td><td>인스타 피드, 저장·공유(브랜딩)<\/td><\/tr><\/tbody><\/table>\n<p><b>추천: B안.<\/b> 운동을 다그치는 카테고리 광고와 반대로 타깃의 실제 하루(헬스장 대신 편의점)를 인정해 피드에서 멈추게 하고, '샷 추가'라는 타깃의 말로 커피 습관 → 단백질이라는 핵심 제안을 한 번에 전한다. 피드에서 B안으로 인지를 만들고, 모바일 배너는 A안 숫자형으로 받는 조합도 가능하다.<\/p>"
+  },
+  {
+   "title": "A/B 테스트 조합",
+   "html": "<table><thead><tr><th>테스트<\/th><th>고정<\/th><th>바꾸는 것<\/th><th>A<\/th><th>B<\/th><th>가설<\/th><th>주 지표<\/th><\/tr><\/thead><tbody><tr><td>T1<\/td><td>이미지·CTA·서브<\/td><td>헤드라인 소구<\/td><td>H1 출근길 / 단백질 20g (기능·USP형)<\/td><td>H5 헬스장은 못 가도 / 편의점은 가잖아요 (문제 해결형)<\/td><td>H5가 H1보다 클릭률이 높을 것이다. 근거: 타깃의 불편(운동 못 감)이 구체적이라 '내 얘기'로 읽힘 [판단]<\/td><td>CTR<\/td><\/tr><tr><td>T2<\/td><td>배너 메인·서브(B5)·이미지<\/td><td>CTA 유형<\/td><td>더 알아보기 (탐색형)<\/td><td>편의점에서 찾기 (행동형)<\/td><td>처음 보는 사람이 많은 피드에서는 탐색형 CTA의 클릭률이 높을 것이다 [판단]<\/td><td>CTR, CVR<\/td><\/tr><tr><td>T3<\/td><td>서브·CTA·이미지<\/td><td>배너 메인 소구<\/td><td>B2 어차피 살 라떼라면 / 이걸로 (문제 해결형)<\/td><td>B3 커피값으로 / 단백질까지 (가격·프로모션형)<\/td><td>2,500원이 편의점 커피 값과 비슷하게 느껴져 B3의 전환율이 높을 것이다 [판단]<\/td><td>CVR<\/td><\/tr><\/tbody><\/table>\n<p>판단 기준(기간, 최소 노출 수)은 집행 데이터 규모에 맞춰 정하세요.<\/p>"
+  },
+  {
+   "title": "매체 규격 맞춤표",
+   "html": "<table><thead><tr><th>매체·칸<\/th><th>제한(권장)<\/th><th>카피<\/th><th>글자 수<\/th><\/tr><\/thead><tbody><tr><td>Meta 피드 광고 — 기본 텍스트<\/td><td>앞부분 약 125자까지 보임<\/td><td>헬스장은 못 가도 편의점은 가잖아요. 출근길 라떼를 하루프로틴 라떼로 바꾸면 한 병(350ml)에 단백질 20g, 당류 3g. 편의점에서 2,500원.<\/td><td>84<\/td><\/tr><tr><td>Meta 피드 광고 — 헤드라인<\/td><td>약 40자 이내<\/td><td>샷 추가 말고 단백질 추가, 하루프로틴 라떼<\/td><td>24<\/td><\/tr><tr><td>인스타 피드 이미지 위 문구<\/td><td>메인 15자 안팎<\/td><td>샷 추가 말고 / 단백질 추가<\/td><td>13<\/td><\/tr><tr><td>모바일 띠 배너(320×50 등)<\/td><td>한 줄, 12자 안팎 (추론)<\/td><td>샷 추가 말고 단백질 추가<\/td><td>14<\/td><\/tr><tr><td>Google 반응형 — 짧은 광고 제목<\/td><td>30(한글 약 15자)<\/td><td>출근길 단백질 20g 라떼<\/td><td>14 (전각 환산 22/30)<\/td><\/tr><tr><td>Google 반응형 — 긴 광고 제목<\/td><td>90(한글 약 45자)<\/td><td>어차피 살 라떼라면 단백질 20g 든 하루프로틴 라떼로<\/td><td>30 (전각 환산 50/90)<\/td><\/tr><tr><td>Google 반응형 — 설명<\/td><td>90(한글 약 45자)<\/td><td>커피맛 350ml에 단백질 20g, 당류 3g. 편의점에서 2,500원<\/td><td>39 (전각 환산 54/90)<\/td><\/tr><tr><td>카카오·네이버 디스플레이<\/td><td>매체 가이드 확인 필요<\/td><td>B2 또는 B5 메인 + CTA<\/td><td>—<\/td><\/tr><\/tbody><\/table>\n<p>집행 전 매체 최신 가이드 확인. 모바일 배너 매체·픽셀 규격을 받지 못해 띠 배너 칸은 추론값이다.<\/p>"
+  }
+ ]
+}
+</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('board-data').textContent);
+  var TONE_COLORS = ['#e8590c','#1c7ed6','#2b8a3e','#7048e8','#c2255c','#0c8599','#5c940d','#862e9c','#d9480f','#364fc7','#a61e4d','#495057'];
+  var tones = [];
+  D.types.forEach(function(t){ t.items.forEach(function(it){ if(it.tone && tones.indexOf(it.tone)<0) tones.push(it.tone); }); });
+  var toneColor = {}; tones.forEach(function(t,i){ toneColor[t] = TONE_COLORS[i % TONE_COLORS.length]; });
+  var state = {kind:'all', tones:{}, best:false};
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function lines(node, s){ (s||'').split(' / ').forEach(function(p,i){ if(i) node.appendChild(document.createElement('br')); node.appendChild(document.createTextNode(p)); }); }
+  function plain(node){ return node.innerText.replace(/\n+/g,' / ').trim(); }
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},1200); }
+  function copy(text){ if(navigator.clipboard) navigator.clipboard.writeText(text).then(function(){toast('복사했어요');},function(){toast('복사 실패');}); }
+
+  document.title = D.title; document.getElementById('title').textContent = D.title; document.getElementById('meta').textContent = D.meta || '';
+  var st = document.getElementById('strategy');
+  (D.strategy||[]).forEach(function(r){ var d=el('div'); d.appendChild(el('b',null,r[0])); d.appendChild(el('span',null,r[1])); st.appendChild(d); });
+  if(D.strategy_note) document.getElementById('snote').innerHTML=D.strategy_note;
+  var topEl=document.getElementById('top');
+  (D.top||[]).forEach(function(x){ var s=el('section'); s.appendChild(el('h2',null,x.title)); var b=el('div'); b.innerHTML=x.html; s.appendChild(b); topEl.appendChild(s); });
+
+  // toolbar: kind tabs
+  var tabs = document.getElementById('kindTabs');
+  [['all','전체']].concat(D.types.map(function(t){return [t.kind,t.label];})).forEach(function(k){
+    var b=el('button',null,k[1]); b.dataset.kind=k[0]; if(k[0]==='all') b.classList.add('on');
+    b.onclick=function(){ state.kind=k[0]; [].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b);}); apply(); };
+    tabs.appendChild(b);
+  });
+  var tc = document.getElementById('toneChips');
+  tones.forEach(function(t){
+    var b=el('button',null,t); b.style.borderColor=toneColor[t];
+    b.onclick=function(){ state.tones[t]=!state.tones[t]; b.classList.toggle('on',state.tones[t]); if(state.tones[t]){b.style.background=toneColor[t];b.style.color='#fff';}else{b.style.background='';b.style.color='';} apply(); };
+    tc.appendChild(b);
+  });
+  document.getElementById('bestOnly').onclick=function(){ state.best=!state.best; this.classList.toggle('on',state.best); apply(); };
+
+  var typesEl = document.getElementById('types');
+  D.types.forEach(function(t){
+    var bestIds = {}; (t.best||[]).forEach(function(b,i){ bestIds[b.id]={rank:i+1,reason:b.reason}; });
+    var byId = {}; t.items.forEach(function(it){ byId[it.id]=it; });
+    var sec = el('section','type'); sec.dataset.kind=t.kind;
+    var h=el('h2',null,t.label); h.appendChild(el('small',null,t.items.length+'개')); sec.appendChild(h);
+    if(t.note){ var nt=el('div','note'); nt.innerHTML=t.note; sec.appendChild(nt); }
+    if((t.best||[]).length){
+      var bb=el('div','bestbox'); bb.appendChild(el('h3',null,'★ 베스트 '+t.best.length)); var ol=el('ol');
+      t.best.forEach(function(b){ var it=byId[b.id]||{}; var li=el('li'); var q=el('span','q');
+        q.textContent=b.id+'  '+(t.kind==='banner'?[it.main,it.sub,it.cta].filter(Boolean).join(' | '):(it.text||'').replace(/ \/ /g,' '));
+        li.appendChild(q); li.appendChild(el('div','reason',b.reason)); ol.appendChild(li); });
+      bb.appendChild(ol);
+      if(t.best_note){ var mo=el('div','more'); mo.innerHTML=t.best_note; bb.appendChild(mo); }
+      sec.appendChild(bb);
+    }
+    var grid = el('div', t.kind==='banner'?'bgrid':'grid');
+    t.items.forEach(function(it){
+      var c=el('div','card'); c.dataset.tone=it.tone||''; if(bestIds[it.id]){c.classList.add('best'); c.dataset.best='1';}
+      var idr=el('div','id'); idr.appendChild(el('span',null,it.id)); if(bestIds[it.id]) idr.appendChild(el('span','star','★ 베스트 '+bestIds[it.id].rank)); c.appendChild(idr);
+      if(t.kind==='banner'){
+        var bw=el('div','bwrap'); var bn=el('div','banner '+(store('cw-ratio')||'r1x1')); bw.appendChild(bn);
+        var m=el('div','main'); lines(m,it.main); m.contentEditable=true;
+        var s=el('div','sub'); lines(s,it.sub); s.contentEditable=true;
+        var a=el('div','cta',it.cta||''); a.contentEditable=true;
+        bn.appendChild(m); if(it.sub) bn.appendChild(s); if(it.cta) bn.appendChild(a); c.appendChild(bw);
+      } else {
+        var tx=el('div','text'); lines(tx,it.text); tx.contentEditable=true; c.appendChild(tx);
+      }
+      var ch=el('div','chips');
+      if(it.tone){ var tn=el('span','chip tone',it.tone); tn.style.background=toneColor[it.tone]; ch.appendChild(tn); }
+      [it.appeal,it.technique].forEach(function(v){ if(v) ch.appendChild(el('span','chip',v)); });
+      if(it.len!==undefined && it.len!=='') ch.appendChild(el('span','chip',typeof it.len==='number'?it.len+'자':it.len));
+      if(it.score) ch.appendChild(el('span','chip','점수 '+it.score));
+      (it.flags||[]).forEach(function(f){ ch.appendChild(el('span','chip warn',f)); });
+      c.appendChild(ch);
+      var tools=el('div','tools'); var cb=el('button',null,'복사');
+      cb.onclick=function(){ copy(t.kind==='banner'?[].map.call(c.querySelectorAll('.banner>div'),plain).join('\n'):plain(c.querySelector('.text'))); };
+      tools.appendChild(cb); c.appendChild(tools);
+      grid.appendChild(c);
+    });
+    sec.appendChild(grid); typesEl.appendChild(sec);
+  });
+
+  var ex=document.getElementById('extras');
+  (D.extras||[]).forEach(function(x){ var s=el('section'); s.appendChild(el('h2',null,x.title)); var b=el('div'); b.innerHTML=x.html; s.appendChild(b); ex.appendChild(s); });
+
+  function apply(){
+    var anyTone = Object.keys(state.tones).some(function(k){return state.tones[k];});
+    [].forEach.call(document.querySelectorAll('section.type'),function(s){ s.classList.toggle('hidden', state.kind!=='all' && s.dataset.kind!==state.kind); });
+    [].forEach.call(document.querySelectorAll('.card'),function(c){
+      var hide = (anyTone && !state.tones[c.dataset.tone]) || (state.best && !c.dataset.best);
+      c.classList.toggle('hidden', hide);
+    });
+    ex.classList.toggle('hidden', state.kind!=='all');
+    checkOverflow();
+  }
+  function checkOverflow(){
+    [].forEach.call(document.querySelectorAll('.banner'),function(b){
+      var f=b.querySelector('.overflow-flag'); if(f) f.remove();
+      if(b.scrollHeight>b.clientHeight+2 || b.scrollWidth>b.clientWidth+2){ b.appendChild(el('span','overflow-flag','글자 넘침')); }
+    });
+  }
+  // banner ratio
+  var ratio=document.getElementById('ratio'); ratio.value=store('cw-ratio')||'r1x1';
+  function gridWidth(){ [].forEach.call(document.querySelectorAll('.bgrid'),function(g){ g.classList.toggle('wide',ratio.value==='r191'); g.classList.toggle('full',ratio.value==='strip'); }); }
+  ratio.onchange=function(){ store('cw-ratio',ratio.value); [].forEach.call(document.querySelectorAll('.banner'),function(b){ b.className='banner '+ratio.value+(isLight(color.value)?' light':''); }); gridWidth(); checkOverflow(); };
+  gridWidth();
+  // point color
+  function isLight(hex){ var n=parseInt(hex.slice(1),16); var r=n>>16,g=(n>>8)&255,b=n&255; return (r*299+g*587+b*114)/1000>170; }
+  var color=document.getElementById('pointColor'); color.value=store('cw-color')||'#ff5a36';
+  function setColor(){ document.documentElement.style.setProperty('--point',color.value); [].forEach.call(document.querySelectorAll('.banner'),function(b){ b.classList.toggle('light',isLight(color.value)); }); store('cw-color',color.value); }
+  color.oninput=setColor; setColor();
+  var fontBtn=document.getElementById('fontBtn');
+  fontBtn.onclick=function(){ var on=document.body.classList.toggle('serif'); fontBtn.classList.toggle('on',on); setTimeout(checkOverflow,300); };
+  var themeBtn=document.getElementById('themeBtn');
+  themeBtn.onclick=function(){ var dark=document.documentElement.getAttribute('data-theme')!=='dark'; document.documentElement.setAttribute('data-theme',dark?'dark':'light'); themeBtn.classList.toggle('on',dark); };
+  document.getElementById('printBtn').onclick=function(){ window.print(); };
+  document.addEventListener('input',function(e){ if(e.target.closest('.banner')) checkOverflow(); });
+  window.addEventListener('resize',checkOverflow);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(checkOverflow);
+  apply();
+})();
+</script>
+</body>
+</html>
