@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_class_master" data-pptx-master-name="KR Class"
+  data-pptx-layout="agenda" data-pptx-layout-name="Agenda">
+  <rect id="class-master-background" x="0" y="0" width="1280" height="720" fill="#F1F3F6"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="toc-lens" x="920" y="-180" width="520" height="428" href="../images/lens_corner.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-bar" x="90" y="146" width="64" height="4" fill="#1E3A6B"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="toc-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="90 70 900 64">
+    <text id="toc-title-carrier" data-pptx-carrier="true" x="90" y="116" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-1">발표 순서</text>
+  </g>
+  <g id="toc-items-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="700 180 380 340">
+    <text id="toc-items-carrier" data-pptx-carrier="true" x="700" y="206" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="24" font-weight="400"><tspan x="700" dy="0">연구 목적</tspan><tspan x="700" dy="46">연구 질문과 가설</tspan><tspan x="700" dy="46">연구 방법</tspan><tspan x="700" dy="46">조사 과정</tspan><tspan x="700" dy="46">결과</tspan><tspan x="700" dy="46">결론과 느낀 점</tspan><tspan x="700" dy="46">출처</tspan></text>
+  </g>
+  <g id="toc-nums-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="1100 180 90 340">
+    <text id="toc-nums-carrier" data-pptx-carrier="true" x="1190" y="206" text-anchor="end" fill="#1E3A6B"
+      font-family="Arial, 'Malgun Gothic', sans-serif" font-size="22" font-weight="700"><tspan x="1190" dy="0">01</tspan><tspan x="1190" dy="46">02</tspan><tspan x="1190" dy="46">03</tspan><tspan x="1190" dy="46">04</tspan><tspan x="1190" dy="46">05</tspan><tspan x="1190" dy="46">06</tspan><tspan x="1190" dy="46">07</tspan></text>
+  </g>
+</svg>

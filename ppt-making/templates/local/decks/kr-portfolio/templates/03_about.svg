@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_portfolio_master" data-pptx-master-name="KR Portfolio"
+  data-pptx-layout="about" data-pptx-layout-name="About Me">
+
+  <defs>
+    <linearGradient id="g-cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F8CF0"/><stop offset="0.55" stop-color="#2D52D6"/><stop offset="1" stop-color="#1B3FBE"/></linearGradient>
+    <radialGradient id="g-ci" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#F2F4FA"/><stop offset="0.7" stop-color="#D3DBF2"/><stop offset="1" stop-color="#AFBEEB"/></radialGradient>
+    <radialGradient id="g-cs" cx="0.38" cy="0.32" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#C9D3F6"/><stop offset="1" stop-color="#2346C9"/></radialGradient>
+    <radialGradient id="g-soft" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F6F6F8"/><stop offset="1" stop-color="#E9E9EB"/></radialGradient>
+  </defs>
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#E9E9EB"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="head-rule" x1="0" y1="210" x2="1280" y2="210" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="about-photo" x="77" y="250" width="300" height="400" href="../images/pf_portrait.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="exp-rule-1" x1="840" y1="290" x2="1203" y2="290" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="exp-rule-2" x1="840" y1="354" x2="1203" y2="354" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="exp-rule-3" x1="840" y1="418" x2="1203" y2="418" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="exp-rule-4" x1="840" y1="482" x2="1203" y2="482" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="exp-rule-end" x1="840" y1="546" x2="1203" y2="546" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="head-en-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="70 70 700 106.08">
+    <text id="head-en-carrier" data-pptx-carrier="true" x="77" y="150" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="69" font-weight="700" letter-spacing="-2">About</text>
+  </g>
+  <g id="head-kr-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="294 127 300 33.08">
+    <text id="head-kr-carrier" data-pptx-carrier="true" x="294" y="150" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="400">／ 소개</text>
+  </g>
+  <g id="about-name-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="430 248 360 66.08">
+    <text id="about-name-carrier" data-pptx-carrier="true" x="430" y="296" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.5">김OO</text>
+  </g>
+  <g id="about-role-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="430 316 360 28.8">
+    <text id="about-role-carrier" data-pptx-carrier="true" x="432" y="336" fill="#1846C7" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">BRAND MARKETER</text>
+  </g>
+  <g id="about-intro-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="430 370 360 140">
+    <text id="about-intro-carrier" data-pptx-carrier="true" x="432" y="392" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="432" dy="0">숫자로 말하는 마케터가 되고 싶어요.</tspan><tspan x="432" dy="30">대외활동 6번 동안 콘텐츠를 만들고</tspan><tspan x="432" dy="30">반응을 기록하고, 다시 고쳐 왔어요.</tspan></text>
+  </g>
+  <g id="exp-label-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="840 250 363 26.48">
+    <text id="exp-label-carrier" data-pptx-carrier="true" x="840" y="268" fill="#1846C7" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">EXPERIENCE</text>
+  </g>
+  <g id="exp-year-1-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="840 306 80 32.44">
+    <text id="exp-year-1-carrier" data-pptx-carrier="true" x="840" y="329" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="17" font-weight="700">2026</text>
+  </g>
+  <g id="exp-text-1-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="920 306 283 32.44">
+    <text id="exp-text-1-carrier" data-pptx-carrier="true" x="920" y="329" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400">OO기업 대학생 서포터즈 12기</text>
+  </g>
+  <g id="exp-year-2-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="840 370 80 32.44">
+    <text id="exp-year-2-carrier" data-pptx-carrier="true" x="840" y="393" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="17" font-weight="700">2025</text>
+  </g>
+  <g id="exp-text-2-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="920 370 283 32.44">
+    <text id="exp-text-2-carrier" data-pptx-carrier="true" x="920" y="393" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400">청년 아이디어 공모전 최우수상</text>
+  </g>
+  <g id="exp-year-3-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="840 434 80 32.44">
+    <text id="exp-year-3-carrier" data-pptx-carrier="true" x="840" y="457" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="17" font-weight="700">2025</text>
+  </g>
+  <g id="exp-text-3-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="920 434 283 32.44">
+    <text id="exp-text-3-carrier" data-pptx-carrier="true" x="920" y="457" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400">교내 마케팅 학회 회장</text>
+  </g>
+  <g id="exp-year-4-slot" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="840 498 80 32.44">
+    <text id="exp-year-4-carrier" data-pptx-carrier="true" x="840" y="521" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="17" font-weight="700">2024</text>
+  </g>
+  <g id="exp-text-4-slot" data-pptx-placeholder="body" data-pptx-idx="13"
+    data-pptx-bounds="920 498 283 32.44">
+    <text id="exp-text-4-carrier" data-pptx-carrier="true" x="920" y="521" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400">브랜드 SNS 운영 인턴</text>
+  </g>
+  <g id="foot-name-slot" data-pptx-placeholder="footer" data-pptx-idx="14"
+    data-pptx-bounds="77 667 500 25.16">
+    <text id="foot-name-carrier" data-pptx-carrier="true" x="77" y="684" fill="#6E7079" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">KIM OO · PORTFOLIO</text>
+  </g>
+  <g id="foot-page-slot" data-pptx-placeholder="slide-number" data-pptx-idx="15"
+    data-pptx-bounds="1003 667 200 25.16">
+    <text id="foot-page-carrier" data-pptx-carrier="true" x="1203" y="684" fill="#6E7079" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" text-anchor="end" letter-spacing="1.5">03</text>
+  </g>
+</svg>

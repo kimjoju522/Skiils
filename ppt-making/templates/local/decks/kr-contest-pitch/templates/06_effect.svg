@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_contest_master" data-pptx-master-name="KR Contest"
+  data-pptx-layout="effect" data-pptx-layout-name="Big Number and Chart">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F5"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <g id="eff-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="58 61 900 64.76">
+    <text id="eff-title-carrier" data-pptx-carrier="true" x="58" y="108" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="43" font-weight="400" letter-spacing="-2">기대 효과</text>
+  </g>
+  <g id="eff-num-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="58 176 560 206">
+    <text id="eff-num-carrier" data-pptx-carrier="true" x="58" y="330" fill="#111111" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="150" font-weight="400" letter-spacing="-8">+30%</text>
+  </g>
+  <g id="eff-desc-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="62 380 520 120">
+    <text id="eff-desc-carrier" data-pptx-carrier="true" x="62" y="410" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="22" font-weight="400"><tspan x="62" dy="0">1년 안에 구도심 공실률을</tspan><tspan x="62" dy="34">30% 줄이는 것이 목표예요</tspan><tspan x="62" dy="44" font-size="14" fill="#8B8D93">* 비슷한 사업 3곳의 평균 감소율 기준</tspan></text>
+  </g>
+  <g id="eff-chart-slot" data-pptx-placeholder="object" data-pptx-idx="3" data-pptx-binding="proxy"
+    data-pptx-bounds="672 270 496 280">
+    <path id="eff-arc-bg" d="M700,520 A220,220 0 0 1 1140,520" fill="none" stroke="#E2E2DF" stroke-width="56"/>
+    <path id="eff-arc-val" d="M700,520 A220,220 0 0 1 988,311" fill="none" stroke="#111111" stroke-width="56"/>
+    <circle id="eff-arc-end" cx="988" cy="311" r="20" fill="#D8F24A"/>
+    <text id="eff-arc-label" x="920" y="490" text-anchor="middle" fill="#111111" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="64">60%</text>
+    <text id="eff-arc-sub" x="920" y="528" text-anchor="middle" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16">목표 달성 단계</text>
+  </g>
+  <g id="foot-page-slot" data-pptx-placeholder="slide-number" data-pptx-idx="4"
+    data-pptx-bounds="44 681 200 25.16">
+    <text id="foot-page-carrier" data-pptx-carrier="true" x="44" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" letter-spacing="1">PAGE 6</text>
+  </g>
+  <g id="foot-team-slot" data-pptx-placeholder="footer" data-pptx-idx="5"
+    data-pptx-bounds="936 681 300 25.16">
+    <text id="foot-team-carrier" data-pptx-carrier="true" x="1236" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" text-anchor="end" letter-spacing="1">LOCALIST</text>
+  </g>
+</svg>

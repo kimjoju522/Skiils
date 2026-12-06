@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_portfolio_master" data-pptx-master-name="KR Portfolio"
+  data-pptx-layout="projects" data-pptx-layout-name="Project Grid">
+
+  <defs>
+    <linearGradient id="g-cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F8CF0"/><stop offset="0.55" stop-color="#2D52D6"/><stop offset="1" stop-color="#1B3FBE"/></linearGradient>
+    <radialGradient id="g-ci" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#F2F4FA"/><stop offset="0.7" stop-color="#D3DBF2"/><stop offset="1" stop-color="#AFBEEB"/></radialGradient>
+    <radialGradient id="g-cs" cx="0.38" cy="0.32" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#C9D3F6"/><stop offset="1" stop-color="#2346C9"/></radialGradient>
+    <radialGradient id="g-soft" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F6F6F8"/><stop offset="1" stop-color="#E9E9EB"/></radialGradient>
+  </defs>
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#E9E9EB"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="head-rule" x1="0" y1="218" x2="1280" y2="218" stroke="#B5B6BA" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="grid-img-1" x="77" y="364" width="342" height="205" href="../images/pf_tile1.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="grid-img-2" x="450" y="364" width="342" height="205" href="../images/pf_tile2.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="grid-img-3" x="823" y="364" width="342" height="205" href="../images/pf_tile3.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="head-en-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="70 70 700 101.92">
+    <text id="head-en-carrier" data-pptx-carrier="true" x="77" y="150" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="56" font-weight="700" letter-spacing="-2">Projects</text>
+  </g>
+  <g id="head-kr-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="352 127 300 33.08">
+    <text id="head-kr-carrier" data-pptx-carrier="true" x="352" y="150" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="400">／ 주요 작업</text>
+  </g>
+  <g id="grid-num-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="77 254 120 42.32">
+    <text id="grid-num-1-carrier" data-pptx-carrier="true" x="77" y="284" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="400">·01</text>
+  </g>
+  <g id="grid-name-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="77 298 342 34.08">
+    <text id="grid-name-1-carrier" data-pptx-carrier="true" x="77" y="322" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="700">카페 리브랜딩</text>
+  </g>
+  <g id="grid-en-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="77 329 342 25.16">
+    <text id="grid-en-1-carrier" data-pptx-carrier="true" x="77" y="346" fill="#1846C7" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400">branding</text>
+  </g>
+  <g id="grid-desc-1-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="77 584 342 28.8">
+    <text id="grid-desc-1-carrier" data-pptx-carrier="true" x="77" y="604" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400">로고·메뉴판·인스타 피드 통일</text>
+  </g>
+  <g id="grid-num-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="450 254 120 42.32">
+    <text id="grid-num-2-carrier" data-pptx-carrier="true" x="450" y="284" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="400">·02</text>
+  </g>
+  <g id="grid-name-2-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="450 298 342 34.08">
+    <text id="grid-name-2-carrier" data-pptx-carrier="true" x="450" y="322" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="700">공모전 수상작</text>
+  </g>
+  <g id="grid-en-2-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="450 329 342 25.16">
+    <text id="grid-en-2-carrier" data-pptx-carrier="true" x="450" y="346" fill="#1846C7" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400">contest</text>
+  </g>
+  <g id="grid-desc-2-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="450 584 342 28.8">
+    <text id="grid-desc-2-carrier" data-pptx-carrier="true" x="450" y="604" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400">청년 아이디어 공모전 최우수상</text>
+  </g>
+  <g id="grid-num-3-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="823 254 120 42.32">
+    <text id="grid-num-3-carrier" data-pptx-carrier="true" x="823" y="284" fill="#121318" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="400">·03</text>
+  </g>
+  <g id="grid-name-3-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="823 298 342 34.08">
+    <text id="grid-name-3-carrier" data-pptx-carrier="true" x="823" y="322" fill="#121318" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="700">서포터즈 콘텐츠</text>
+  </g>
+  <g id="grid-en-3-slot" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="823 329 342 25.16">
+    <text id="grid-en-3-carrier" data-pptx-carrier="true" x="823" y="346" fill="#1846C7" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400">contents</text>
+  </g>
+  <g id="grid-desc-3-slot" data-pptx-placeholder="body" data-pptx-idx="13"
+    data-pptx-bounds="823 584 342 28.8">
+    <text id="grid-desc-3-carrier" data-pptx-carrier="true" x="823" y="604" fill="#55585F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400">카드뉴스 24편 · 릴스 8편</text>
+  </g>
+  <g id="foot-name-slot" data-pptx-placeholder="footer" data-pptx-idx="14"
+    data-pptx-bounds="77 667 500 25.16">
+    <text id="foot-name-carrier" data-pptx-carrier="true" x="77" y="684" fill="#6E7079" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">KIM OO · PORTFOLIO</text>
+  </g>
+  <g id="foot-page-slot" data-pptx-placeholder="slide-number" data-pptx-idx="15"
+    data-pptx-bounds="1003 667 200 25.16">
+    <text id="foot-page-carrier" data-pptx-carrier="true" x="1203" y="684" fill="#6E7079" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="700" text-anchor="end" letter-spacing="1.5">05</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_class_master" data-pptx-master-name="KR Class"
+  data-pptx-layout="question" data-pptx-layout-name="Research Question">
+  <rect id="class-master-background" x="0" y="0" width="1280" height="720" fill="#F1F3F6"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="rq-lens" x="940" y="-170" width="520" height="428" href="../images/lens_corner.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="rq-bar" x="90" y="146" width="64" height="4" fill="#1E3A6B"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="rq-card-1" x="90" y="350" width="535" height="270" rx="14" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="rq-card-2" x="655" y="350" width="535" height="270" rx="14" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="rq-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="90 70 900 64">
+    <text id="rq-title-carrier" data-pptx-carrier="true" x="90" y="116" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-1">연구 질문과 가설</text>
+  </g>
+  <g id="rq-question-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="90 196 1100 110">
+    <text id="rq-question-carrier" data-pptx-carrier="true" x="90" y="240" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1"><tspan x="90" dy="0">자기 전 SNS 사용 시간이 길수록</tspan><tspan x="90" dy="48">대학생의 수면 시간은 짧아질까?</tspan></text>
+  </g>
+  <g id="rq-h1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="122 380 470 220">
+    <text id="rq-h1-carrier" data-pptx-carrier="true" x="122" y="414" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="22" font-weight="400"><tspan x="122" dy="0" fill="#1E3A6B" font-weight="700" font-size="18">가설 1</tspan><tspan x="122" fill="#16202F" font-weight="700" font-size="24" dy="44">취침 전 1시간 이상 SNS를 쓰면</tspan><tspan x="122" dy="36" fill="#16202F" font-weight="700" font-size="24">평균 수면 시간이 1시간 이상 줄어든다.</tspan></text>
+  </g>
+  <g id="rq-h2-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="687 380 470 220">
+    <text id="rq-h2-carrier" data-pptx-carrier="true" x="687" y="414" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="22" font-weight="400"><tspan x="687" dy="0" fill="#1E3A6B" font-weight="700" font-size="18">가설 2</tspan><tspan x="687" fill="#16202F" font-weight="700" font-size="24" dy="44">짧은 영상 위주 사용이</tspan><tspan x="687" dy="36" fill="#16202F" font-weight="700" font-size="24">잠드는 시간을 더 늦춘다.</tspan></text>
+  </g>
+  <g id="rq-footer-slot" data-pptx-placeholder="footer" data-pptx-idx="18"
+    data-pptx-bounds="90 668 600 24">
+    <text id="rq-footer-carrier" data-pptx-carrier="true" x="90" y="686" fill="#5C6575"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="14" font-weight="400">미디어와 사회 · 3조</text>
+  </g>
+  <g id="rq-num-slot" data-pptx-placeholder="slide-number" data-pptx-idx="19"
+    data-pptx-bounds="1110 668 80 24">
+    <text id="rq-num-carrier" data-pptx-carrier="true" x="1190" y="686" text-anchor="end" fill="#5C6575"
+      font-family="Arial, 'Malgun Gothic', sans-serif" font-size="14" font-weight="400">05</text>
+  </g>
+</svg>

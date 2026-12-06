@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_contest_master" data-pptx-master-name="KR Contest"
+  data-pptx-layout="compare" data-pptx-layout-name="Three Cards">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F5"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="cmp-card-1" x="58.0" y="190" width="374.67" height="430" rx="28" fill="#EEEEEB"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cmp-card-2" x="452.67" y="190" width="374.67" height="430" rx="28" fill="#0E0E0F"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cmp-arrow" cx="777.34" cy="240" r="24" fill="#D8F24A"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cmp-arrow-a" x="777.34" y="249.12" fill="#0E0E0F" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="25" font-weight="700" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">↘</text>
+  <rect id="cmp-card-3" x="847.33" y="190" width="374.67" height="430" rx="28" fill="#EEEEEB"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="cmp-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="58 61 900 64.76">
+    <text id="cmp-title-carrier" data-pptx-carrier="true" x="58" y="108" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="43" font-weight="400" letter-spacing="-2">기존 방식과 무엇이 다른가</text>
+  </g>
+  <g id="cmp-tag-1-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="92 224 264.67 31.12">
+    <text id="cmp-tag-1-carrier" data-pptx-carrier="true" x="92.0" y="246" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="400">01  기존 방식</text>
+  </g>
+  <g id="cmp-head-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="92 430 306.67 50">
+    <text id="cmp-head-1-carrier" data-pptx-carrier="true" x="92.0" y="466" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1">오프라인 전단</text>
+  </g>
+  <g id="cmp-desc-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="92 494 306.67 80">
+    <text id="cmp-desc-1-carrier" data-pptx-carrier="true" x="92.0" y="522" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="92.0" dy="0">동네 안에서만 알려지고</tspan><tspan x="92.0" dy="28">기록이 남지 않아요</tspan></text>
+  </g>
+  <g id="cmp-tag-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="486.67 224 264.67 31.12">
+    <text id="cmp-tag-2-carrier" data-pptx-carrier="true" x="486.67" y="246" fill="#9A9CA2" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="400">02  우리 제안</text>
+  </g>
+  <g id="cmp-head-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="486.67 430 306.67 50">
+    <text id="cmp-head-2-carrier" data-pptx-carrier="true" x="486.67" y="466" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1">로컬 브랜드 아카이브</text>
+  </g>
+  <g id="cmp-desc-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="486.67 494 306.67 80">
+    <text id="cmp-desc-2-carrier" data-pptx-carrier="true" x="486.67" y="522" fill="#C9CACE" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="486.67" dy="0">가게마다 이야기를 기록하고</tspan><tspan x="486.67" dy="28">온라인에서 찾게 해요</tspan></text>
+  </g>
+  <g id="cmp-tag-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="881.33 224 264.67 31.12">
+    <text id="cmp-tag-3-carrier" data-pptx-carrier="true" x="881.33" y="246" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="400">03  기대 변화</text>
+  </g>
+  <g id="cmp-head-3-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="881.33 430 306.67 50">
+    <text id="cmp-head-3-carrier" data-pptx-carrier="true" x="881.33" y="466" fill="#111111" font-family="'Malgun Gothic', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1">청년 창업 연결</text>
+  </g>
+  <g id="cmp-desc-3-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="881.33 494 306.67 80">
+    <text id="cmp-desc-3-carrier" data-pptx-carrier="true" x="881.33" y="522" fill="#76787E" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="881.33" dy="0">빈 상가를 청년 창업자와</tspan><tspan x="881.33" dy="28">연결하는 창구가 돼요</tspan></text>
+  </g>
+  <g id="foot-page-slot" data-pptx-placeholder="slide-number" data-pptx-idx="10"
+    data-pptx-bounds="44 681 200 25.16">
+    <text id="foot-page-carrier" data-pptx-carrier="true" x="44" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" letter-spacing="1">PAGE 4</text>
+  </g>
+  <g id="foot-team-slot" data-pptx-placeholder="footer" data-pptx-idx="11"
+    data-pptx-bounds="936 681 300 25.16">
+    <text id="foot-team-carrier" data-pptx-carrier="true" x="1236" y="698" fill="#8B8D93" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" text-anchor="end" letter-spacing="1">LOCALIST</text>
+  </g>
+</svg>

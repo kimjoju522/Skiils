@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_activity_master" data-pptx-master-name="KR Activity"
+  data-pptx-layout="kpi" data-pptx-layout-name="KPI Cards">
+
+  <defs>
+    <linearGradient id="g-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#0B1A5C"/></linearGradient>
+    <linearGradient id="g-cube" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D0DAFF"/></linearGradient>
+    <linearGradient id="g-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F74FF"/><stop offset="1" stop-color="#1F3FCC"/></linearGradient>
+  </defs>
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#EEF0FC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="glow-tl" x="-260" y="-260" width="980" height="640" href="../images/glow_tl.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="glow-br" x="640" y="380" width="900" height="620" href="../images/glow_br.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="logo-mark" x="54" y="42" width="28" height="28" rx="7" fill="url(#g-fill)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="tab-3" x="1162" y="36" width="64" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.8"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="tab-3-t" x="1194.0" y="58" fill="#7E8AA3" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">계획</text>
+  <rect id="tab-2" x="1056" y="36" width="98" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.8"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="tab-2-t" x="1105.0" y="58" fill="#7E8AA3" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">인사이트</text>
+  <rect id="tab-1" x="984" y="36" width="64" height="34" rx="17" fill="#2F5BFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="tab-1-t" x="1016.0" y="58" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">성과</text>
+  <rect id="tab-0" x="912" y="36" width="64" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.8"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="tab-0-t" x="944.0" y="58" fill="#7E8AA3" font-family="'Malgun Gothic', Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">개요</text>
+  <rect id="kpi-eyebrow" x="568" y="118" width="144" height="34" rx="17" fill="#E1E7FF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="kpi-card-1" x="77.0" y="288" width="362.0" height="355" rx="24" fill="#FFFFFF" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="3"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="kpi-badge-1" x="196.0" y="352" width="124" height="30" rx="15" fill="#2F5BFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="kpi-card-2" x="459.0" y="288" width="362.0" height="355" rx="24" fill="url(#g-fill)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="kpi-badge-2" x="578.0" y="352" width="124" height="30" rx="15" fill="#D4F53C"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="kpi-card-3" x="841.0" y="288" width="362.0" height="355" rx="24" fill="#FFFFFF" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="3"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="kpi-badge-3" x="960.0" y="352" width="124" height="30" rx="15" fill="#2F5BFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="team-slot" data-pptx-placeholder="footer" data-pptx-idx="1"
+    data-pptx-bounds="92 39 360 34.4">
+    <text id="team-carrier" data-pptx-carrier="true" x="92" y="63" fill="#0B0F14" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="20" font-weight="700">TEAM NAME</text>
+  </g>
+  <g id="kpi-eyebrow-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="540 118 200 34">
+    <text id="kpi-eyebrow-carrier" data-pptx-carrier="true" x="640" y="141" fill="#2F5BFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">02 핵심 성과</text>
+  </g>
+  <g id="kpi-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="190 168 900 72.08">
+    <text id="kpi-title-carrier" data-pptx-carrier="true" x="640" y="222" fill="#0B0F14" font-family="'Malgun Gothic', Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle" letter-spacing="-1"><tspan x="640" dy="0">목표 대비 </tspan><tspan fill="#2F5BFF">127%</tspan><tspan> 달성했습니다</tspan></text>
+  </g>
+  <g id="kpi-badge-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="178 352 160 30">
+    <text id="kpi-badge-1-carrier" data-pptx-carrier="true" x="258.0" y="373" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">목표 2.9만</text>
+  </g>
+  <g id="kpi-value-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="97 398 322 113.6">
+    <text id="kpi-value-1-carrier" data-pptx-carrier="true" x="258.0" y="482" fill="#2F5BFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="80" font-weight="800" text-anchor="middle" letter-spacing="-3"><tspan x="258.0" dy="0">3.7</tspan><tspan font-size="34">만</tspan></text>
+  </g>
+  <g id="kpi-label-1-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="97 520 322 34.08">
+    <text id="kpi-label-1-carrier" data-pptx-carrier="true" x="258.0" y="544" fill="#4A5068" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle">콘텐츠 총 도달</text>
+  </g>
+  <g id="kpi-badge-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="560 352 160 30">
+    <text id="kpi-badge-2-carrier" data-pptx-carrier="true" x="640.0" y="373" fill="#0B0F14" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">최고 기록</text>
+  </g>
+  <g id="kpi-value-2-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="479 398 322 113.6">
+    <text id="kpi-value-2-carrier" data-pptx-carrier="true" x="640.0" y="482" fill="#FFFFFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="80" font-weight="800" text-anchor="middle" letter-spacing="-3"><tspan x="640.0" dy="0">8.2</tspan><tspan font-size="34">%</tspan></text>
+  </g>
+  <g id="kpi-label-2-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="479 520 322 34.08">
+    <text id="kpi-label-2-carrier" data-pptx-carrier="true" x="640.0" y="544" fill="#DCE3FF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle">평균 참여율</text>
+  </g>
+  <g id="kpi-badge-3-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="942 352 160 30">
+    <text id="kpi-badge-3-carrier" data-pptx-carrier="true" x="1022.0" y="373" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">목표 30건</text>
+  </g>
+  <g id="kpi-value-3-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="861 398 322 113.6">
+    <text id="kpi-value-3-carrier" data-pptx-carrier="true" x="1022.0" y="482" fill="#2F5BFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="80" font-weight="800" text-anchor="middle" letter-spacing="-3"><tspan x="1022.0" dy="0">45</tspan><tspan font-size="34">건</tspan></text>
+  </g>
+  <g id="kpi-label-3-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="861 520 322 34.08">
+    <text id="kpi-label-3-carrier" data-pptx-carrier="true" x="1022.0" y="544" fill="#4A5068" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle">발행 콘텐츠</text>
+  </g>
+</svg>

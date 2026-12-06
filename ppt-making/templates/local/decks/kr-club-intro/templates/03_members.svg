@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_club_master" data-pptx-master-name="KR Club"
+  data-pptx-layout="members" data-pptx-layout-name="Members">
+
+  <defs>
+    <linearGradient id="g-av" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#E4E4E0"/><stop offset="1" stop-color="#C9C9C4"/></linearGradient>
+  </defs>
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F4"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="meta-rule" x1="64" y1="76" x2="1216" y2="76" stroke="#141414" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="mem-card-1" x="64" y="256" width="273" height="320" rx="18" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="mem-av-1" cx="131" cy="323" r="41" fill="url(#g-av)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="mem-card-2" x="357" y="256" width="273" height="320" rx="18" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="mem-av-2" cx="424" cy="323" r="41" fill="url(#g-av)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="mem-card-3" x="650" y="256" width="273" height="320" rx="18" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="mem-av-3" cx="717" cy="323" r="41" fill="url(#g-av)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="mem-card-4" x="943" y="256" width="273" height="320" rx="18" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="mem-av-4" cx="1010" cy="323" r="41" fill="url(#g-av)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="meta-club-slot" data-pptx-placeholder="footer" data-pptx-idx="1"
+    data-pptx-bounds="64 42 560 29.12">
+    <text id="meta-club-carrier" data-pptx-carrier="true" x="64" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">PHOTO CLUB 빛담</text>
+  </g>
+  <g id="meta-page-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="656 42 560 29.12">
+    <text id="meta-page-carrier" data-pptx-carrier="true" x="1216" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.5">02 — 운영진</text>
+  </g>
+  <g id="mem-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="60 126 900 82">
+    <text id="mem-title-carrier" data-pptx-carrier="true" x="64" y="186" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-2.5">우리를 소개해요</text>
+  </g>
+  <g id="mem-role-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="90 392 220 28.8">
+    <text id="mem-role-1-carrier" data-pptx-carrier="true" x="90" y="412" fill="#E03A2F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.6">회장</text>
+  </g>
+  <g id="mem-name-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="90 424 220 44.96">
+    <text id="mem-name-1-carrier" data-pptx-carrier="true" x="90" y="456" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">김OO</text>
+  </g>
+  <g id="mem-desc-1-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="90 476 230 30.8">
+    <text id="mem-desc-1-carrier" data-pptx-carrier="true" x="90" y="498" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400">출사 기획 · 전체 운영</text>
+  </g>
+  <g id="mem-role-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="383 392 220 28.8">
+    <text id="mem-role-2-carrier" data-pptx-carrier="true" x="383" y="412" fill="#E03A2F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.6">부회장</text>
+  </g>
+  <g id="mem-name-2-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="383 424 220 44.96">
+    <text id="mem-name-2-carrier" data-pptx-carrier="true" x="383" y="456" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">이OO</text>
+  </g>
+  <g id="mem-desc-2-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="383 476 230 30.8">
+    <text id="mem-desc-2-carrier" data-pptx-carrier="true" x="383" y="498" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400">신입 교육 · 장비</text>
+  </g>
+  <g id="mem-role-3-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="676 392 220 28.8">
+    <text id="mem-role-3-carrier" data-pptx-carrier="true" x="676" y="412" fill="#E03A2F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.6">콘텐츠</text>
+  </g>
+  <g id="mem-name-3-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="676 424 220 44.96">
+    <text id="mem-name-3-carrier" data-pptx-carrier="true" x="676" y="456" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">박OO</text>
+  </g>
+  <g id="mem-desc-3-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="676 476 230 30.8">
+    <text id="mem-desc-3-carrier" data-pptx-carrier="true" x="676" y="498" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400">인스타 · 전시 홍보</text>
+  </g>
+  <g id="mem-role-4-slot" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="969 392 220 28.8">
+    <text id="mem-role-4-carrier" data-pptx-carrier="true" x="969" y="412" fill="#E03A2F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.6">총무</text>
+  </g>
+  <g id="mem-name-4-slot" data-pptx-placeholder="body" data-pptx-idx="13"
+    data-pptx-bounds="969 424 220 44.96">
+    <text id="mem-name-4-carrier" data-pptx-carrier="true" x="969" y="456" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">최OO</text>
+  </g>
+  <g id="mem-desc-4-slot" data-pptx-placeholder="body" data-pptx-idx="14"
+    data-pptx-bounds="969 476 230 30.8">
+    <text id="mem-desc-4-carrier" data-pptx-carrier="true" x="969" y="498" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="15" font-weight="400">회비 · 행사 예산</text>
+  </g>
+</svg>

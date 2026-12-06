@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_activity_master" data-pptx-master-name="KR Activity"
+  data-pptx-layout="agenda" data-pptx-layout-name="Agenda">
+
+  <defs>
+    <linearGradient id="g-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#0B1A5C"/></linearGradient>
+    <linearGradient id="g-cube" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D0DAFF"/></linearGradient>
+    <linearGradient id="g-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F74FF"/><stop offset="1" stop-color="#1F3FCC"/></linearGradient>
+  </defs>
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#EEF0FC"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="glow-tl" x="-260" y="-260" width="980" height="640" href="../images/glow_tl.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="glow-br" x="640" y="380" width="900" height="620" href="../images/glow_br.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-card-1" x="77.0" y="269" width="266.5" height="307" rx="24" fill="#FFFFFF" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="3"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-card-2" x="363.5" y="269" width="266.5" height="307" rx="24" fill="url(#g-fill)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-card-3" x="650.0" y="269" width="266.5" height="307" rx="24" fill="#FFFFFF" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="3"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-card-4" x="936.5" y="269" width="266.5" height="307" rx="24" fill="#FFFFFF" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="3"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="toc-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="340 68 600 97.76">
+    <text id="toc-title-carrier" data-pptx-carrier="true" x="640" y="140" fill="#2F5BFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="68" font-weight="800" text-anchor="middle" letter-spacing="-2">Contents</text>
+  </g>
+  <g id="toc-sub-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="340 168 600 34.08">
+    <text id="toc-sub-carrier" data-pptx-carrier="true" x="640" y="192" fill="#7E8AA3" font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle">발표 순서</text>
+  </g>
+  <g id="toc-num-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="107 292 206.5 66.08">
+    <text id="toc-num-1-carrier" data-pptx-carrier="true" x="107.0" y="340" fill="#2F5BFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="44" font-weight="800">01</text>
+  </g>
+  <g id="toc-item-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="107 372 206.5 150">
+    <text id="toc-item-1-carrier" data-pptx-carrier="true" x="107.0" y="400" fill="#6B7385" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="107.0" font-size="24" font-weight="800" fill="#0B0F14" dy="0">활동 개요</tspan><tspan x="107.0" dy="42" fill="#6B7385">목표와 기간,</tspan><tspan x="107.0" fill="#6B7385" dy="27">팀 구성</tspan></text>
+  </g>
+  <g id="toc-num-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="393.5 292 206.5 66.08">
+    <text id="toc-num-2-carrier" data-pptx-carrier="true" x="393.5" y="340" fill="#FFFFFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="44" font-weight="800">02</text>
+  </g>
+  <g id="toc-item-2-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="393.5 372 206.5 150">
+    <text id="toc-item-2-carrier" data-pptx-carrier="true" x="393.5" y="400" fill="#DCE3FF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="393.5" font-size="24" font-weight="800" fill="#FFFFFF" dy="0">핵심 성과</tspan><tspan x="393.5" dy="42" fill="#DCE3FF">KPI 달성률과</tspan><tspan x="393.5" fill="#DCE3FF" dy="27">대표 콘텐츠</tspan></text>
+  </g>
+  <g id="toc-num-3-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="680 292 206.5 66.08">
+    <text id="toc-num-3-carrier" data-pptx-carrier="true" x="680.0" y="340" fill="#2F5BFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="44" font-weight="800">03</text>
+  </g>
+  <g id="toc-item-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="680 372 206.5 150">
+    <text id="toc-item-3-carrier" data-pptx-carrier="true" x="680.0" y="400" fill="#6B7385" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="680.0" font-size="24" font-weight="800" fill="#0B0F14" dy="0">인사이트</tspan><tspan x="680.0" dy="42" fill="#6B7385">잘된 점과</tspan><tspan x="680.0" fill="#6B7385" dy="27">아쉬운 점</tspan></text>
+  </g>
+  <g id="toc-num-4-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="966.5 292 206.5 66.08">
+    <text id="toc-num-4-carrier" data-pptx-carrier="true" x="966.5" y="340" fill="#2F5BFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="44" font-weight="800">04</text>
+  </g>
+  <g id="toc-item-4-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="966.5 372 206.5 150">
+    <text id="toc-item-4-carrier" data-pptx-carrier="true" x="966.5" y="400" fill="#6B7385" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="966.5" font-size="24" font-weight="800" fill="#0B0F14" dy="0">다음 계획</tspan><tspan x="966.5" dy="42" fill="#6B7385">개선 방향과</tspan><tspan x="966.5" fill="#6B7385" dy="27">제안</tspan></text>
+  </g>
+</svg>

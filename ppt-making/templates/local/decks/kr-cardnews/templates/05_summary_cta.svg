@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1080" height="1080" viewBox="0 0 1080 1080"
+  data-pptx-master="kr_cardnews_master" data-pptx-master-name="KR Cardnews"
+  data-pptx-layout="cta" data-pptx-layout-name="Summary and CTA">
+
+  <rect id="master-background" x="0" y="0" width="1080" height="1080" fill="#F6F6F3"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="layout-background" x="0" y="0" width="1080" height="1080" fill="#121212"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cta-btn-1" x="76" y="648" width="194" height="92" rx="46" fill="none" stroke="#F6F6F3" stroke-width="3"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cta-btn-2" x="298" y="648" width="286" height="92" rx="46" fill="#2F5BFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="top-num-slot" data-pptx-placeholder="slide-number" data-pptx-idx="1"
+    data-pptx-bounds="76 66 300 42.32">
+    <text id="top-num-carrier" data-pptx-carrier="true" x="76" y="96" fill="#F6F6F3" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" letter-spacing="0.5">05 / 05</text>
+  </g>
+  <g id="top-topic-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="504 66 500 42.32">
+    <text id="top-topic-carrier" data-pptx-carrier="true" x="1004" y="96" fill="#F6F6F3" font-family="'Malgun Gothic', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end">대외활동 꿀팁</text>
+  </g>
+  <g id="cta-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="72 248 928 332">
+    <text id="cta-title-carrier" data-pptx-carrier="true" x="76" y="380" fill="#F6F6F3" font-family="'Malgun Gothic', Arial, sans-serif" font-size="128" font-weight="700" letter-spacing="-8"><tspan x="76" dy="0">다음 글도</tspan><tspan x="76" fill="#7F9BFF" dy="150">놓치지 마세요</tspan></text>
+  </g>
+  <g id="cta-btn-1-text-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="76 663 194 63.44">
+    <text id="cta-btn-1-text-carrier" data-pptx-carrier="true" x="173" y="709" fill="#F6F6F3" font-family="'Malgun Gothic', Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle">공감</text>
+  </g>
+  <g id="cta-btn-2-text-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="298 663 286 63.44">
+    <text id="cta-btn-2-text-carrier" data-pptx-carrier="true" x="441" y="709" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle">이웃 추가</text>
+  </g>
+  <g id="bottom-left-slot" data-pptx-placeholder="footer" data-pptx-idx="5"
+    data-pptx-bounds="76 972 520 44.96">
+    <text id="bottom-left-carrier" data-pptx-carrier="true" x="76" y="1004" fill="#8A8A84" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700">다음 글 · 면접 질문 모음</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_contest_master" data-pptx-master-name="KR Contest"
+  data-pptx-layout="agenda" data-pptx-layout-name="Agenda">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F5"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="layout-background" x="0" y="0" width="1280" height="720" fill="#0E0E0F"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <path id="toc-ff-0" d="M51,58 L67,67.0 L51,76 Z" fill="#F2462E"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <path id="toc-ff-1" d="M69,58 L85,67.0 L69,76 Z" fill="#F2462E"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="toc-card-1" x="51" y="218" width="230" height="294" href="../images/card_rings.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="toc-card-2" x="301" y="218" width="230" height="294" href="../images/card_mountain.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="toc-arrow" cx="57" cy="446" r="24" fill="#D8F24A"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="toc-arrow-a" x="57" y="455.12" fill="#0E0E0F" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="25" font-weight="700" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">↘</text>
+  <line id="toc-rule-0" x1="640" y1="262" x2="1222" y2="262" stroke="#333333" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="toc-rule-1" x1="640" y1="328" x2="1222" y2="328" stroke="#333333" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="toc-rule-2" x1="640" y1="394" x2="1222" y2="394" stroke="#333333" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="toc-rule-3" x1="640" y1="460" x2="1222" y2="460" stroke="#333333" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="toc-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="800 46 422 81.92">
+    <text id="toc-title-carrier" data-pptx-carrier="true" x="1222" y="106" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="56" font-weight="400" text-anchor="end" letter-spacing="-2">목차</text>
+  </g>
+  <g id="toc-item-1-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="640 214 582 40.72">
+    <text id="toc-item-1-carrier" data-pptx-carrier="true" x="640" y="244" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="21" font-weight="400">01. 문제 정의</text>
+  </g>
+  <g id="toc-item-2-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="640 280 582 40.72">
+    <text id="toc-item-2-carrier" data-pptx-carrier="true" x="640" y="310" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="21" font-weight="400">02. 해결 아이디어</text>
+  </g>
+  <g id="toc-item-3-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="640 346 582 40.72">
+    <text id="toc-item-3-carrier" data-pptx-carrier="true" x="640" y="376" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="21" font-weight="400">03. 실행 로드맵</text>
+  </g>
+  <g id="toc-item-4-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="640 412 582 40.72">
+    <text id="toc-item-4-carrier" data-pptx-carrier="true" x="640" y="442" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="21" font-weight="400">04. 기대 효과</text>
+  </g>
+  <g id="foot-page-slot" data-pptx-placeholder="slide-number" data-pptx-idx="5"
+    data-pptx-bounds="44 681 200 25.16">
+    <text id="foot-page-carrier" data-pptx-carrier="true" x="44" y="698" fill="#6C6E74" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" letter-spacing="1">PAGE 2</text>
+  </g>
+  <g id="foot-team-slot" data-pptx-placeholder="footer" data-pptx-idx="6"
+    data-pptx-bounds="936 681 300 25.16">
+    <text id="foot-team-carrier" data-pptx-carrier="true" x="1236" y="698" fill="#6C6E74" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="13" font-weight="400" text-anchor="end" letter-spacing="1">LOCALIST</text>
+  </g>
+</svg>

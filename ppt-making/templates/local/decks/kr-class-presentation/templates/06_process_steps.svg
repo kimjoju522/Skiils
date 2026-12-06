@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_class_master" data-pptx-master-name="KR Class"
+  data-pptx-layout="process" data-pptx-layout-name="Process Steps">
+  <rect id="class-master-background" x="0" y="0" width="1280" height="720" fill="#F1F3F6"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="proc-bar" x="90" y="146" width="64" height="4" fill="#1E3A6B"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="proc-card-1" x="90.0" y="200" width="261.5" height="340" rx="14" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="proc-card-2" x="369.5" y="200" width="261.5" height="340" rx="14" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="proc-card-3" x="649.0" y="200" width="261.5" height="340" rx="14" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="proc-card-4" x="928.5" y="200" width="261.5" height="340" rx="14" fill="#1E3A6B"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="proc-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="90 70 900 64">
+    <text id="proc-title-carrier" data-pptx-carrier="true" x="90" y="116" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-1">연구 방법</text>
+  </g>
+  <g id="proc-num-1-slot" data-pptx-placeholder="body" data-pptx-idx="1"
+    data-pptx-bounds="118.0 228 205.5 40">
+    <text id="proc-num-1-carrier" data-pptx-carrier="true" x="118.0" y="256" fill="#1E3A6B"
+      font-family="Arial, 'Malgun Gothic', sans-serif" font-size="22" font-weight="700">01</text>
+  </g>
+  <g id="proc-step-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="118.0 330 205.5 180">
+    <text id="proc-step-1-carrier" data-pptx-carrier="true" x="118.0" y="362" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="400"><tspan x="118.0" dy="0" fill="#16202F" font-weight="700" font-size="30">설문 조사</tspan><tspan x="118.0" fill="#5C6575" font-size="19" dy="46">재학생 124명 대상</tspan><tspan x="118.0" dy="30" fill="#5C6575" font-size="19">온라인 설문</tspan></text>
+  </g>
+  <g id="proc-num-2-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="397.5 228 205.5 40">
+    <text id="proc-num-2-carrier" data-pptx-carrier="true" x="397.5" y="256" fill="#1E3A6B"
+      font-family="Arial, 'Malgun Gothic', sans-serif" font-size="22" font-weight="700">02</text>
+  </g>
+  <g id="proc-step-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="397.5 330 205.5 180">
+    <text id="proc-step-2-carrier" data-pptx-carrier="true" x="397.5" y="362" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="400"><tspan x="397.5" dy="0" fill="#16202F" font-weight="700" font-size="30">사용 기록</tspan><tspan x="397.5" fill="#5C6575" font-size="19" dy="46">스크린타임</tspan><tspan x="397.5" dy="30" fill="#5C6575" font-size="19">일주일 기록 수집</tspan></text>
+  </g>
+  <g id="proc-num-3-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="677.0 228 205.5 40">
+    <text id="proc-num-3-carrier" data-pptx-carrier="true" x="677.0" y="256" fill="#1E3A6B"
+      font-family="Arial, 'Malgun Gothic', sans-serif" font-size="22" font-weight="700">03</text>
+  </g>
+  <g id="proc-step-3-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="677.0 330 205.5 180">
+    <text id="proc-step-3-carrier" data-pptx-carrier="true" x="677.0" y="362" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="400"><tspan x="677.0" dy="0" fill="#16202F" font-weight="700" font-size="30">문헌 조사</tspan><tspan x="677.0" fill="#5C6575" font-size="19" dy="46">수면 관련 논문</tspan><tspan x="677.0" dy="30" fill="#5C6575" font-size="19">5편 비교</tspan></text>
+  </g>
+  <g id="proc-num-4-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="956.5 228 205.5 40">
+    <text id="proc-num-4-carrier" data-pptx-carrier="true" x="956.5" y="256" fill="#AFC2E3"
+      font-family="Arial, 'Malgun Gothic', sans-serif" font-size="22" font-weight="700">04</text>
+  </g>
+  <g id="proc-step-4-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="956.5 330 205.5 180">
+    <text id="proc-step-4-carrier" data-pptx-carrier="true" x="956.5" y="362" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="19" font-weight="400"><tspan x="956.5" dy="0" fill="#FFFFFF" font-weight="700" font-size="30">분석</tspan><tspan x="956.5" fill="#D6DEEC" font-size="19" dy="46">사용 시간대별</tspan><tspan x="956.5" dy="30" fill="#D6DEEC" font-size="19">수면 시간 비교</tspan></text>
+  </g>
+  <g id="proc-footer-slot" data-pptx-placeholder="footer" data-pptx-idx="18"
+    data-pptx-bounds="90 668 600 24">
+    <text id="proc-footer-carrier" data-pptx-carrier="true" x="90" y="686" fill="#5C6575"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="14" font-weight="400">미디어와 사회 · 3조</text>
+  </g>
+  <g id="proc-num-slot" data-pptx-placeholder="slide-number" data-pptx-idx="19"
+    data-pptx-bounds="1110 668 80 24">
+    <text id="proc-num-carrier" data-pptx-carrier="true" x="1190" y="686" text-anchor="end" fill="#5C6575"
+      font-family="Arial, 'Malgun Gothic', sans-serif" font-size="14" font-weight="400">06</text>
+  </g>
+</svg>

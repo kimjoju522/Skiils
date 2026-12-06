@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_class_master" data-pptx-master-name="KR Class"
+  data-pptx-layout="closing" data-pptx-layout-name="Closing">
+  <rect id="class-master-background" x="0" y="0" width="1280" height="720" fill="#F1F3F6"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="end-lens" x="700" y="-60" width="620" height="600" href="../images/lens_cover.png" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="end-bar" x="90" y="340" width="88" height="4" fill="#1E3A6B"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="end-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="90 214 700 120">
+    <text id="end-title-carrier" data-pptx-carrier="true" x="90" y="300" fill="#16202F"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">감사합니다</text>
+  </g>
+  <g id="end-sub-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="90 366 700 40">
+    <text id="end-sub-carrier" data-pptx-carrier="true" x="90" y="394" fill="#5C6575"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="24" font-weight="400">궁금한 점을 편하게 질문해 주세요</text>
+  </g>
+  <g id="end-info-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="90 600 700 40">
+    <text id="end-info-carrier" data-pptx-carrier="true" x="90" y="626" fill="#5C6575"
+      font-family="'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="400">미디어와 사회 · 3조 이OO, 박OO, 최OO</text>
+  </g>
+</svg>

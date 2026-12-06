@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  data-pptx-master="kr_club_master" data-pptx-master-name="KR Club"
+  data-pptx-layout="activities" data-pptx-layout-name="Three Activities">
+
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#F7F7F4"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="meta-rule" x1="64" y1="76" x2="1216" y2="76" stroke="#141414" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="act-rule-1" x1="64" y1="282" x2="422" y2="282" stroke="#141414" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="act-rule-2" x1="461" y1="282" x2="819" y2="282" stroke="#E03A2F" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="act-rule-3" x1="858" y1="282" x2="1216" y2="282" stroke="#141414" stroke-width="1.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="meta-club-slot" data-pptx-placeholder="footer" data-pptx-idx="1"
+    data-pptx-bounds="64 42 560 29.12">
+    <text id="meta-club-carrier" data-pptx-carrier="true" x="64" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">PHOTO CLUB 빛담</text>
+  </g>
+  <g id="meta-page-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="656 42 560 29.12">
+    <text id="meta-page-carrier" data-pptx-carrier="true" x="1216" y="62" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1.5">03 — 활동</text>
+  </g>
+  <g id="act-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="60 126 1000 82">
+    <text id="act-title-carrier" data-pptx-carrier="true" x="64" y="186" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-2.5"><tspan x="64" dy="0">한 학기 동안 </tspan><tspan fill="#E03A2F">이런 걸</tspan><tspan> 해요</tspan></text>
+  </g>
+  <g id="act-num-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="64 298 200 79.28">
+    <text id="act-num-1-carrier" data-pptx-carrier="true" x="64" y="356" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">01</text>
+  </g>
+  <g id="act-head-1-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="64 400 340 46.96">
+    <text id="act-head-1-carrier" data-pptx-carrier="true" x="64" y="434" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">정기 출사</text>
+  </g>
+  <g id="act-desc-1-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="64 456 340 70">
+    <text id="act-desc-1-carrier" data-pptx-carrier="true" x="64" y="478" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="64" dy="0">매달 한 번 서울 곳곳으로</tspan><tspan x="64" dy="28">함께 사진 찍으러 가요.</tspan></text>
+  </g>
+  <g id="act-num-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="461 298 200 79.28">
+    <text id="act-num-2-carrier" data-pptx-carrier="true" x="461" y="356" fill="#E03A2F" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">02</text>
+  </g>
+  <g id="act-head-2-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="461 400 340 46.96">
+    <text id="act-head-2-carrier" data-pptx-carrier="true" x="461" y="434" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">사진 스터디</text>
+  </g>
+  <g id="act-desc-2-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="461 456 340 70">
+    <text id="act-desc-2-carrier" data-pptx-carrier="true" x="461" y="478" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="461" dy="0">구도·보정 기초부터</tspan><tspan x="461" dy="28">필름까지 같이 배워요.</tspan></text>
+  </g>
+  <g id="act-num-3-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="858 298 200 79.28">
+    <text id="act-num-3-carrier" data-pptx-carrier="true" x="858" y="356" fill="#141414" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">03</text>
+  </g>
+  <g id="act-head-3-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="858 400 340 46.96">
+    <text id="act-head-3-carrier" data-pptx-carrier="true" x="858" y="434" fill="#141414" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">연말 전시</text>
+  </g>
+  <g id="act-desc-3-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="858 456 340 70">
+    <text id="act-desc-3-carrier" data-pptx-carrier="true" x="858" y="478" fill="#77776F" font-family="'Malgun Gothic', Arial, sans-serif" font-size="17" font-weight="400"><tspan x="858" dy="0">한 해 동안 찍은 사진으로</tspan><tspan x="858" dy="28">작은 전시를 열어요.</tspan></text>
+  </g>
+</svg>
