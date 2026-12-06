@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1080" height="1080" viewBox="0 0 1080 1080"
+  data-pptx-master="kr_cardnews_master" data-pptx-master-name="KR Cardnews"
+  data-pptx-layout="info" data-pptx-layout-name="Info Card">
+
+  <rect id="master-background" x="0" y="0" width="1080" height="1080" fill="#F6F6F3"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="info-bar" x="76" y="214" width="8" height="46" fill="#2F5BFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="info-rule" x1="76" y1="560" x2="1004" y2="560" stroke="#121212" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="top-num-slot" data-pptx-placeholder="slide-number" data-pptx-idx="1"
+    data-pptx-bounds="76 66 300 42.32">
+    <text id="top-num-carrier" data-pptx-carrier="true" x="76" y="96" fill="#121212" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" letter-spacing="0.5">02 / 05</text>
+  </g>
+  <g id="top-topic-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="504 66 500 42.32">
+    <text id="top-topic-carrier" data-pptx-carrier="true" x="1004" y="96" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end">대외활동 꿀팁</text>
+  </g>
+  <g id="info-label-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="100 214 400 47.6">
+    <text id="info-label-carrier" data-pptx-carrier="true" x="100" y="248" fill="#2F5BFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="30" font-weight="700">먼저 알아두기</text>
+  </g>
+  <g id="info-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="72 300 928 230">
+    <text id="info-title-carrier" data-pptx-carrier="true" x="76" y="390" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-4"><tspan x="76" dy="0">서류는 30초 안에</tspan><tspan x="76" dy="100">읽힌다고 생각하세요</tspan></text>
+  </g>
+  <g id="info-body-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="76 590 928 230">
+    <text id="info-body-carrier" data-pptx-carrier="true" x="76" y="648" fill="#6B6B66" font-family="'Malgun Gothic', Arial, sans-serif" font-size="36" font-weight="400"><tspan x="76" dy="0">심사위원은 지원서 한 장을 오래 보지 않아요.</tspan><tspan x="76" dy="64">첫 문단에 활동 목적과 내 경험을 함께 쓰면</tspan><tspan x="76" dy="64">끝까지 읽힐 가능성이 훨씬 높아져요.</tspan></text>
+  </g>
+  <g id="bottom-left-slot" data-pptx-placeholder="footer" data-pptx-idx="5"
+    data-pptx-bounds="76 972 520 44.96">
+    <text id="bottom-left-carrier" data-pptx-carrier="true" x="76" y="1004" fill="#8A8A84" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700">@your_id</text>
+  </g>
+  <g id="bottom-right-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="604 972 400 44.96">
+    <text id="bottom-right-carrier" data-pptx-carrier="true" x="1004" y="1004" fill="#8A8A84" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="28" font-weight="700" text-anchor="end">KEEP READING ↓</text>
+  </g>
+</svg>

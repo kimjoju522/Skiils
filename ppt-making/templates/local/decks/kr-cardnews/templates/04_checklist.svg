@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1080" height="1080" viewBox="0 0 1080 1080"
+  data-pptx-master="kr_cardnews_master" data-pptx-master-name="KR Cardnews"
+  data-pptx-layout="checklist" data-pptx-layout-name="Checklist">
+
+  <rect id="master-background" x="0" y="0" width="1080" height="1080" fill="#F6F6F3"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="chk-top" x1="76" y1="356" x2="1004" y2="356" stroke="#121212" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="chk-dot-1" cx="114" cy="439" r="36" fill="none" stroke="#121212" stroke-width="4"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="chk-mark-1" x="114" y="453" fill="#121212" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="38" font-weight="700" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">✓</text>
+  <line id="chk-rule-1" x1="76" y1="522" x2="1004" y2="522" stroke="#DCDCD7" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="chk-dot-2" cx="114" cy="605" r="36" fill="none" stroke="#121212" stroke-width="4"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="chk-mark-2" x="114" y="619" fill="#121212" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="38" font-weight="700" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">✓</text>
+  <line id="chk-rule-2" x1="76" y1="688" x2="1004" y2="688" stroke="#DCDCD7" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="chk-dot-3" cx="114" cy="771" r="38" fill="#2F5BFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="chk-mark-3" x="114" y="785" fill="#FFFFFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="38" font-weight="700" text-anchor="middle"
+    data-pptx-layer="layout" data-pptx-editable="false">✓</text>
+  <line id="chk-rule-3" x1="76" y1="854" x2="1004" y2="854" stroke="#DCDCD7" stroke-width="2"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="top-num-slot" data-pptx-placeholder="slide-number" data-pptx-idx="1"
+    data-pptx-bounds="76 66 300 42.32">
+    <text id="top-num-carrier" data-pptx-carrier="true" x="76" y="96" fill="#121212" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" letter-spacing="0.5">04 / 05</text>
+  </g>
+  <g id="top-topic-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="504 66 500 42.32">
+    <text id="top-topic-carrier" data-pptx-carrier="true" x="1004" y="96" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end">대외활동 꿀팁</text>
+  </g>
+  <g id="chk-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="72 170 928 134.72">
+    <text id="chk-title-carrier" data-pptx-carrier="true" x="76" y="270" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-5">체크리스트</text>
+  </g>
+  <g id="chk-text-1-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="190 399 810 81.92">
+    <text id="chk-text-1-carrier" data-pptx-carrier="true" x="190" y="459" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-2">활동 목적부터 쓰기</text>
+  </g>
+  <g id="chk-text-2-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="190 565 810 81.92">
+    <text id="chk-text-2-carrier" data-pptx-carrier="true" x="190" y="625" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-2">숫자로 경험 증명하기</text>
+  </g>
+  <g id="chk-text-3-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="190 731 810 81.92">
+    <text id="chk-text-3-carrier" data-pptx-carrier="true" x="190" y="791" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-2">활동 후 계획 보여주기</text>
+  </g>
+  <g id="bottom-left-slot" data-pptx-placeholder="footer" data-pptx-idx="6"
+    data-pptx-bounds="76 972 520 44.96">
+    <text id="bottom-left-carrier" data-pptx-carrier="true" x="76" y="1004" fill="#8A8A84" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700">캡처해서 지원 전에 확인하기</text>
+  </g>
+</svg>

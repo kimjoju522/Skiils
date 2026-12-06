@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1080" height="1080" viewBox="0 0 1080 1080"
+  data-pptx-master="kr_cardnews_master" data-pptx-master-name="KR Cardnews"
+  data-pptx-layout="numbered" data-pptx-layout-name="Numbered Card">
+
+  <rect id="master-background" x="0" y="0" width="1080" height="1080" fill="#F6F6F3"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="num-tip" x="76" y="948" width="128" height="56" rx="28" fill="none" stroke="#121212" stroke-width="2.5"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="top-num-slot" data-pptx-placeholder="slide-number" data-pptx-idx="1"
+    data-pptx-bounds="76 66 300 42.32">
+    <text id="top-num-carrier" data-pptx-carrier="true" x="76" y="96" fill="#121212" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" letter-spacing="0.5">03 / 05</text>
+  </g>
+  <g id="top-topic-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="504 66 500 42.32">
+    <text id="top-topic-carrier" data-pptx-carrier="true" x="1004" y="96" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end">대외활동 꿀팁</text>
+  </g>
+  <g id="num-big-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="70 159 420 293.12">
+    <text id="num-big-carrier" data-pptx-carrier="true" x="70" y="379" fill="#2F5BFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="216" font-weight="700" letter-spacing="-8">01</text>
+  </g>
+  <g id="num-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="72 450 928 224.52">
+    <text id="num-title-carrier" data-pptx-carrier="true" x="76" y="540" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="-5"><tspan x="76" dy="0">활동 목적부터</tspan><tspan x="76" dy="103">먼저 쓰세요</tspan></text>
+  </g>
+  <g id="num-body-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="76 700 874 200">
+    <text id="num-body-carrier" data-pptx-carrier="true" x="76" y="750" fill="#6B6B66" font-family="'Malgun Gothic', Arial, sans-serif" font-size="38" font-weight="400"><tspan x="76" dy="0">‘왜 지원했는지’보다 ‘이 활동으로</tspan><tspan x="76" dy="62">무엇을 만들고 싶은지’가 서류에서</tspan><tspan x="76" dy="62">훨씬 눈에 띄어요.</tspan></text>
+  </g>
+  <g id="num-tip-text-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="76 954 128 44.96">
+    <text id="num-tip-text-carrier" data-pptx-carrier="true" x="140" y="986" fill="#121212" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="28" font-weight="700" text-anchor="middle">TIP</text>
+  </g>
+</svg>

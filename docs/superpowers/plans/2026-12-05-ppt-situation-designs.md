@@ -101,9 +101,9 @@
 
 ### Task 5: 덱 `kr-cardnews` (1:1)
 
-**Files:** `ppt-making/templates/local/decks/kr-cardnews/templates/design_spec.md`, `01_hook_cover.svg`, `02_info_card.svg`, `03_info_card_numbered.svg`, `04_summary_cta.svg`
+**Files:** `ppt-making/templates/local/decks/kr-cardnews/templates/design_spec.md`, `01_hook_cover.svg`, `02_info_card.svg`, `03_info_card_numbered.svg`, `04_checklist.svg`, `05_summary_cta.svg` (체크리스트 장은 확정 시안에 있어 추가)
 
-- [ ] Task 3 Step 2~6, 8을 따른다. 프런트매터는 `canvas_format: moments`, `canvas_width: 1080`, `canvas_height: 1080`, `canvas_viewbox: "0 0 1080 1080"`, `primary_color: "#2F5BFF"`, `page_count: 4`이다. 검증 명령은 `--format moments`로 실행한다.
+- [ ] Task 3 Step 2~6, 8을 따른다. 프런트매터는 `canvas_format: moments`, `canvas_width: 1080`, `canvas_height: 1080`, `canvas_viewbox: "0 0 1080 1080"`, `primary_color: "#2F5BFF"`, `page_count: 5`이다. 검증 명령은 `--format moments`로 실행한다.
 - [ ] 디자인: 시안 06 NEW(클린 미니멀). 오프화이트 `#F6F6F3` + 블랙 `#121212`, 포인트 코발트 `#2F5BFF` 하나. 상단 번호·주제 줄, 큰 훅 문구 슬롯(포인트색 한 단어), 숫자 원 배지, 큰 번호, 원형 체크리스트(마지막만 채움), 테두리 TIP 라벨, 블랙 반전 마지막 장. 그레인·도트·스티커 그림자 없음. 블로그용 기본 문구(`KEEP READING ↓`, `공감`·`이웃 추가`)로 만들고, 인스타용 대체 문구(`SWIPE →`, `저장`·`팔로우`)를 design_spec에 적는다. 본문 슬롯 3줄 용량.
 - [ ] 미리보기를 사용자에게 보내고 확인을 받는다.
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1080" height="1080" viewBox="0 0 1080 1080"
+  data-pptx-master="kr_cardnews_master" data-pptx-master-name="KR Cardnews"
+  data-pptx-layout="hook" data-pptx-layout-name="Hook Cover">
+
+  <rect id="master-background" x="0" y="0" width="1080" height="1080" fill="#F6F6F3"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <circle id="hook-badge" cx="912" cy="351" r="92" fill="#2F5BFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="top-num-slot" data-pptx-placeholder="slide-number" data-pptx-idx="1"
+    data-pptx-bounds="76 66 300 42.32">
+    <text id="top-num-carrier" data-pptx-carrier="true" x="76" y="96" fill="#121212" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" letter-spacing="0.5">VOL.12</text>
+  </g>
+  <g id="top-topic-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="504 66 500 42.32">
+    <text id="top-topic-carrier" data-pptx-carrier="true" x="1004" y="96" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end">대외활동 꿀팁</text>
+  </g>
+  <g id="hook-badge-num-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="852 272 120 126.88">
+    <text id="hook-badge-num-carrier" data-pptx-carrier="true" x="912" y="368" fill="#FFFFFF" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="84" font-weight="700" text-anchor="middle">3</text>
+  </g>
+  <g id="hook-badge-unit-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="852 374 120 50.24">
+    <text id="hook-badge-unit-carrier" data-pptx-carrier="true" x="912" y="410" fill="#FFFFFF" font-family="'Malgun Gothic', Arial, sans-serif" font-size="32" font-weight="700" text-anchor="middle">가지</text>
+  </g>
+  <g id="hook-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="72 250 760 520">
+    <text id="hook-title-carrier" data-pptx-carrier="true" x="76" y="399" fill="#121212" font-family="'Malgun Gothic', Arial, sans-serif" font-size="140" font-weight="700" letter-spacing="-8"><tspan x="76" dy="0">서류</tspan><tspan x="76" fill="#2F5BFF" dy="160">합격률</tspan><tspan x="76" dy="160">올리는 법</tspan></text>
+  </g>
+  <g id="bottom-left-slot" data-pptx-placeholder="footer" data-pptx-idx="5"
+    data-pptx-bounds="76 972 520 44.96">
+    <text id="bottom-left-carrier" data-pptx-carrier="true" x="76" y="1004" fill="#8A8A84" font-family="'Malgun Gothic', Arial, sans-serif" font-size="28" font-weight="700">@your_id</text>
+  </g>
+  <g id="bottom-right-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="604 972 400 44.96">
+    <text id="bottom-right-carrier" data-pptx-carrier="true" x="1004" y="1004" fill="#8A8A84" font-family="Arial, 'Malgun Gothic', sans-serif" font-size="28" font-weight="700" text-anchor="end">KEEP READING ↓</text>
+  </g>
+</svg>
