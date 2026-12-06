@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>롬앤(rom&amp;nd) 경쟁사·시장 분석</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f1; --paper:#ffffff; --ink:#1f2328; --muted:#5f6670; --line:#dcdfe3;
+  --point:#2f5bea; --point-soft:#e8eefe;
+  --s:#2e8b57; --w:#c0392b; --o:#2f5bea; --t:#d68910;
+  --tag-orig:#1e7d4f; --tag-sum:#8a6d00; --tag-est:#6c3fb5; --tag-judge:#4a5560;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --paper:#1f2226; --ink:#e7e9ec; --muted:#a3aab3; --line:#353a40;
+    --point:#7c9cff; --point-soft:#262f4a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --paper:#1f2226; --ink:#e7e9ec; --muted:#a3aab3; --line:#353a40;
+  --point:#7c9cff; --point-soft:#262f4a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.7;word-break:keep-all}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line);font-size:14px}
+.toolbar button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.toolbar button.on{background:var(--point);border-color:var(--point);color:#fff}
+.toolbar .sp{flex:1}
+.toolbar .legend{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted)}
+main{max-width:960px;margin:24px auto;padding:0 16px}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:40px 44px;margin-bottom:24px}
+@media (max-width:640px){.page{padding:24px 18px}}
+.cover{min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.cover .kicker{color:var(--point);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:40px;line-height:1.25;margin:8px 0 12px;font-weight:900}
+.cover .meta{color:var(--muted)}
+h2{font-size:24px;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+.lead{font-weight:700;margin:12px 0 16px}
+.reading{background:var(--point-soft);border-left:4px solid var(--point);padding:10px 14px;border-radius:6px;margin:10px 0 18px;font-size:15px}
+.reading::before{content:"표에서 읽히는 것";display:block;font-weight:700;font-size:13px;color:var(--point);margin-bottom:2px}
+.summary{font-size:17px}
+.summary li{margin-bottom:6px}
+.table-wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:var(--point-soft);font-weight:700;white-space:nowrap}
+tr.target td{background:color-mix(in srgb,var(--point-soft) 55%,transparent);font-weight:500}
+caption{caption-side:top;text-align:left;font-weight:700;padding:4px 0;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border-radius:4px;color:#fff;vertical-align:1px;margin:0 1px;white-space:nowrap}
+.tag.orig{background:var(--tag-orig)}.tag.sum{background:var(--tag-sum)}.tag.est{background:var(--tag-est)}.tag.judge{background:var(--tag-judge)}
+a.fn{font-size:11px;vertical-align:super;text-decoration:none;color:var(--point);font-weight:700}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:640px){.swot{grid-template-columns:1fr}}
+.swot>div{border:1px solid var(--line);border-top:5px solid;border-radius:8px;padding:12px 14px}
+.swot .S{border-top-color:var(--s)}.swot .W{border-top-color:var(--w)}.swot .O{border-top-color:var(--o)}.swot .T{border-top-color:var(--t)}
+.swot h4{margin:0 0 6px;font-size:15px}
+.swot ol{margin:0;padding-left:20px;font-size:14px}
+.map-box{display:flex;flex-direction:column;align-items:center;margin:10px 0}
+#posmap{width:100%;max-width:620px;height:auto}
+#posmap text{fill:var(--ink);font-family:'Noto Sans KR',sans-serif}
+.map-note{font-size:13px;color:var(--muted);max-width:620px}
+.template-note{border:2px dashed var(--t);border-radius:8px;padding:10px 14px;color:var(--muted);font-size:13px;margin-bottom:16px}
+ol.sources{font-size:13px;padding-left:28px}
+ol.sources li{margin-bottom:4px;scroll-margin-top:70px}
+ol.sources li:target{background:var(--point-soft)}
+#toc ol{padding-left:20px}
+#toc a{color:var(--ink)}
+body.editing [contenteditable="true"]{outline:1px dashed var(--line)}
+body.editing [contenteditable="true"]:focus{outline:2px solid var(--point)}
+@media print{
+  :root{--bg:#fff;--paper:#fff;--ink:#000;--line:#bbb;--point-soft:#eef2fd}
+  .toolbar,.template-note{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .page{border:none;border-radius:0;padding:0 0 12mm;margin:0;break-after:page}
+  .page:last-child{break-after:auto}
+  table,.swot>div,.map-box{break-inside:avoid}
+  a{color:inherit}
+  @page{size:A4;margin:16mm 14mm}
+  .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,tr.target td,.reading{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button id="btn-edit" type="button">✏️ 편집 모드</button>
+  <button id="btn-print" type="button">🖨️ PDF로 저장</button>
+  <button id="btn-theme" type="button">🌓 테마</button>
+  <span class="sp"></span>
+  <span class="legend">근거: [원문] [요약] [추정] [판단]</span>
+</div>
+
+<main id="report">
+<section class="page cover">
+<div class="kicker">시장조사 보고서</div>
+<h1>롬앤(rom&amp;nd) 경쟁사·시장 분석</h1>
+<div class="meta">기준일 2026-12-06 · 목적: 표준 · 깊이: 빠른 · 스킬 테스트 실행본 (예시)</div>
+</section>
+
+<section class="page" id="toc-page">
+<h2 data-notoc>목차</h2>
+<nav id="toc"></nav>
+</section>
+
+<section class="page">
+<p class="map-note">근거 표시: [원문] 원문 확인 · [요약] 검색 요약만 · [추정] 계산값 · [판단] 분석자 해석 · [n] 출처 번호(<code>sources.md</code>)</p>
+</section>
+
+<section class="page">
+<h2>0. 3줄 요약</h2>
+<ol class="summary"><li>롬앤 운영사 아이패밀리에스씨의 2025년 연결 매출은 2,240억 원, 그중 수출이 1,461.6억 원(약 65%)으로 해외 의존도가 높다 [원문][1]. 영업이익은 271억 원이지만 판관비가 611억 → 830억 원(최근 4분기 합산)으로 늘며 이익률이 12.1% → 8.3%로 낮아졌다 [원문][1] (계산).</li><li>대표 틴트 정가는 롬앤·페리페라가 13,000원으로 같은 가격대에서 겹치고, 3CE는 19,000원으로 한 단계 위다 [원문][2][5][6]. 인스타그램 팔로워는 3CE 약 100만 &gt; 롬앤 84.1만 &gt; 페리페라 73만 &gt; 어뮤즈 38.4만이다 [원문][4][13][14][15].</li><li>집행 중인 광고는 네 브랜드 모두 12월 올리브영 세일·기획세트 소구가 중심이고, 페리페라·어뮤즈는 크리에이터 명의 협업 광고가 많다 [원문][9][10][12]. 롬앤은 "코덕"(코스메틱 덕후) 커뮤니티 자산을 크리에이터형 광고와 해외 역직구로 넓히는 것이 핵심 제언이다 [판단].</li></ol>
+</section>
+
+<section class="page">
+<h2>1. 조사 개요</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>항목</th>
+<th>내용</th>
+</tr></thead><tbody>
+<tr><td>목적</td><td>스킬 테스트(표준 형식)</td></tr>
+<tr><td>분석 대상</td><td>롬앤(rom&amp;nd), 운영사 (주)아이패밀리에스씨 [원문][2], 분석 단위: 브랜드(재무는 회사 단위)</td></tr>
+<tr><td>범위</td><td>한국, 기준일 2026-12-06, 경쟁사 3개(직접 2, 간접 1)</td></tr>
+<tr><td>방법</td><td>재무 데이터, 공식몰·판매처, 공식 인스타그램 프로필, Meta 광고 라이브러리, 기사</td></tr>
+<tr><td>조사 범위</td><td>웹 검색 13회, 원문 확인 17건(재무 1, 공식몰·판매처 4, 인스타그램 4, 광고 라이브러리 4, 기사 2, 공식 홈페이지 2), 인스타그램 게시물 목록은 로그인 필요로 확인 못 함</td></tr>
+<tr><td>가정</td><td>테스트이므로 범위 확인 단계(② 멈춤)를 건너뛰고 제안 범위로 진행. 깊이는 "빠른"</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page">
+<h2>2. 시장 현황</h2>
+<p class="lead">결론: 국내 화장품 소비는 줄고 있지만 온라인과 해외 직접 판매는 커지고 있다.</p>
+<p>시장 정의: 국내에서 판매되는 색조 립 제품(틴트) 시장. 이 정의로 좁힌 시장 규모는 공개 자료에서 찾지 못했다. 아래는 상위 시장(화장품 전체) 지표다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>지표</th>
+<th>값</th>
+<th>기준</th>
+<th>근거</th>
+</tr></thead><tbody>
+<tr><td>화장품 소매판매액</td><td>33.3조 원 (-2.9%)</td><td>2025년</td><td>[원문][16] (기사, 통계 원자료 미확인)</td></tr>
+<tr><td>화장품 온라인 매출</td><td>13.8조 원 (+7.1%)</td><td>2025년 추계</td><td>[원문][16]</td></tr>
+<tr><td>화장품 온라인 침투율</td><td>41.4% (2024년 36.7%)</td><td>2025년</td><td>[원문][16]</td></tr>
+<tr><td>해외 직접 판매(역직구) 중 화장품 증가율</td><td>+20.4%</td><td>2025년</td><td>[원문][17]</td></tr>
+<tr><td>국내 립 틴트 시장 규모</td><td>확인 필요</td><td>—</td><td>공개 자료 없음. 해외 리서치사 추정치만 있어 쓰지 않음</td></tr>
+</tbody></table></div>
+<p><b>트렌드</b></p>
+<ul><li>내수 정체, 온라인 이동: 소매판매는 3년 연속 줄었지만 온라인 비중은 41.4%까지 높아졌다 [원문][16] → 공식몰·올리브영 온라인 등 온라인 접점의 효율이 중요해진다 [판단].</li><li>K-뷰티 역직구 성장: 화장품 역직구 +20.4% [원문][17] → 해외 매출이 큰 롬앤에 유리한 흐름 [판단].</li><li>올리브영 세일 중심 경쟁: 12월 집행 광고 대부분이 올리브영 특가·기획세트로 연결된다 [원문][9][10][12] → 가격 경쟁이 세일 기간에 몰린다 [판단].</li></ul>
+</section>
+
+<section class="page">
+<h2>3. 대상 브랜드 프로필</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>항목</th>
+<th>내용</th>
+<th>근거</th>
+</tr></thead><tbody>
+<tr><td>회사</td><td>(주)아이패밀리에스씨, 코스닥 114840</td><td>[원문][1][2]</td></tr>
+<tr><td>대표 제품</td><td>더 쥬시 래스팅 틴트 (리뉴얼 라인, ZERO·미니 등 파생)</td><td>[원문][2]</td></tr>
+<tr><td>가격</td><td>더 쥬시 래스팅 틴트 정가 13,000원, 공식몰 판매가 9,900원(24% 할인 표시), 미니 8,000원 / 용량 확인 필요</td><td>[원문][2]</td></tr>
+<tr><td>유통 채널</td><td>공식몰, 올리브영(광고 랜딩 기준)</td><td>[원문][2][9]</td></tr>
+<tr><td>매출·영업이익</td><td>2025년 연결 매출 2,240억 원, 영업이익 271억 원 (회사 전체, 브랜드 단독 매출 비공개)</td><td>[원문][1]</td></tr>
+<tr><td>매출 구성</td><td>2025년 내수 779.3억 원, 수출 1,461.6억 원 → 수출 비중 약 65%</td><td>[원문][1], 계산: 1,461.6 ÷ 2,240</td></tr>
+<tr><td>최근 흐름</td><td>최근 4분기(2025.10~2026.9) 매출 2,276억 원, 영업이익 190억 원, 판관비 830억 원</td><td>[원문][1] — 밸류라인의 분기 열이 직전 4분기 합산 값으로 표기됨(2025/12 열이 연간 실적과 일치) [판단]</td></tr>
+<tr><td>핵심 메시지</td><td>인스타 소개글 "바르면 청순미녀가 되는 #청순글로스?"</td><td>[원문][4]</td></tr>
+<tr><td>최근 이슈</td><td>10주년, 신제품 듀얼립 출시 예고, 베러 댄 컨투어·글래스팅 컬러 글로스 12월 올영 특가</td><td>[원문][4][9]</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page">
+<h2>4. 경쟁 환경</h2>
+<p class="lead">결론: 롬앤은 13,000원대 틴트에서 페리페라와 정면으로 겹치고, 광고 방식(자사 명의 vs 크리에이터 협업)이 가장 큰 차이다.</p>
+<h3>4.1 경쟁사 선정</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>구분</th>
+<th>브랜드 (운영사)</th>
+<th>선정 이유</th>
+</tr></thead><tbody>
+<tr><td>직접 경쟁</td><td>페리페라 (클리오)</td><td>대표 틴트 정가 13,000원으로 롬앤과 동일 [원문][2][5], 같은 올리브영 세일 광고 [원문][10]. 클리오 2025년 연결 매출 3,289억 원 [요약][18]</td></tr>
+<tr><td>직접 경쟁</td><td>3CE (난다, 로레알 2018년 100% 인수 [요약][20])</td><td>리뷰 플랫폼 틴트 순위에서 롬앤과 함께 상위권 [요약][22], 인스타 팔로워 최다 [원문][14]</td></tr>
+<tr><td>간접 경쟁</td><td>어뮤즈 (신세계인터내셔날, 2024년 100% 인수 [요약][19])</td><td>같은 틴트 카테고리지만 "비건·스킨 퍼스트" 가치 중심 [원문][15]. 2025년 상반기 매출 322억 원 [요약][19]</td></tr>
+</tbody></table></div>
+<h3>4.2 제품·가격·유통 비교</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>구분</th>
+<th>브랜드</th>
+<th>대표 틴트</th>
+<th>정가(용량)</th>
+<th>용량당 가격</th>
+<th>주 유통</th>
+<th>근거</th>
+</tr></thead><tbody>
+<tr class="target"><td>대상</td><td>롬앤</td><td>더 쥬시 래스팅 틴트</td><td>13,000원 (용량 확인 필요)</td><td>확인 필요</td><td>공식몰, 올리브영</td><td>[원문][2]</td></tr>
+<tr><td>직접</td><td>페리페라</td><td>잉크 무드 글로이 틴트</td><td>13,000원 (4g)</td><td>3,250원/g (계산: 13,000 ÷ 4)</td><td>올리브영, 컬리</td><td>[원문][5] (판매처 표시 정가)</td></tr>
+<tr><td>직접</td><td>3CE</td><td>블러 워터 틴트</td><td>19,000원 (4.6g [요약][7])</td><td>약 4,130원/g (계산: 19,000 ÷ 4.6)</td><td>공식몰, 면세점</td><td>[원문][6]</td></tr>
+<tr><td>간접</td><td>어뮤즈</td><td>젤핏 틴트</td><td>확인 필요 (3.8g [요약][8])</td><td>확인 필요</td><td>올리브영</td><td>[요약][8]</td></tr>
+</tbody></table></div>
+<p class="reading">롬앤과 페리페라는 정가가 같고 둘 다 상시 할인·기획세트를 쓰므로 가격으로는 차별화가 어렵다. 3CE는 정가가 약 46% 높아(19,000 ÷ 13,000) 가격보다 브랜드 무드로 팔고 있다 [판단].</p>
+<h3>4.3 SNS 운영 비교 (인스타그램, 2026-12-06)</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>브랜드</th>
+<th>계정</th>
+<th>팔로워</th>
+<th>누적 게시물</th>
+<th>소개글(원문)</th>
+<th>운영 특징</th>
+<th>근거</th>
+</tr></thead><tbody>
+<tr class="target"><td>롬앤</td><td>@romandyou</td><td>84.1만</td><td>2,354</td><td>"바르면 청순미녀가 되는 #청순글로스?"</td><td>하이라이트: 10주년, 개발일지, Rom&amp;ate, 코덕파티, Review → 팬 커뮤니티형 [판단]</td><td>[원문][3][4]</td></tr>
+<tr><td>페리페라</td><td>@peripera_official</td><td>73만 (730K 표기)</td><td>3,472</td><td>"#올영세일 … 올리브영에서 만나요"</td><td>소개글부터 올리브영 세일 안내 → 유통 연동형 [판단]</td><td>[원문][13]</td></tr>
+<tr><td>3CE</td><td>@3ce_official</td><td>약 100만 (1M 표기)</td><td>1,739</td><td>"on-trend stylish, color expertise, playful creativity"</td><td>영문 소개, 글로벌·스타일 지향 [판단]</td><td>[원문][14]</td></tr>
+<tr><td>어뮤즈</td><td>@amuse</td><td>38.4만 (384K 표기)</td><td>3,356</td><td>"Skin-first makeup. Glow always. 100% vegan."</td><td>가치(비건) 중심, 글로벌 계정 분리</td><td>[원문][15]</td></tr>
+</tbody></table></div>
+<ul><li>최근 게시 빈도·형식 비중·참여율: <b>확인 못 함</b>(게시물 목록은 로그인 필요). 3CE 계정은 공식 홈페이지 링크로 공식 여부를 교차 확인하지 못했다.</li></ul>
+<p class="reading">롬앤은 팔로워 규모는 2위지만 누적 게시물 대비 팔로워(84.1만 ÷ 2,354 ≈ 357명/게시물)가 3CE(약 100만 ÷ 1,739 ≈ 575명, 1M은 반올림 표기라 근사)보다 낮다 (계산). 3CE는 적게 올리고 크게 모으는 "무드 브랜드", 롬앤·페리페라는 자주 올리는 "커뮤니티·세일 브랜드"로 보인다 [판단].</p>
+<h3>4.4 광고 카피 비교 (Meta 광고 라이브러리, 대한민국, 게재 중, 2026-12-06)</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>브랜드</th>
+<th>카피(원문)</th>
+<th>광고 명의</th>
+<th>게재 시작</th>
+<th>소구 유형 [판단]</th>
+<th>CTA</th>
+<th>근거</th>
+</tr></thead><tbody>
+<tr class="target"><td>롬앤</td><td>"[12월] #조각코쉐딩 베러댄컨투어 🤎 오직 한 달간 만날 수 있는 가격!"</td><td>롬앤 자사 페이지</td><td>2026-12-04</td><td>가격·프로모션 + 결과형</td><td>지금 구매하기(올리브영)</td><td>[원문][9]</td></tr>
+<tr class="target"><td>롬앤</td><td>"[올영단독] #히든컬러 미출시 리퀴드치크 0원? 😮"</td><td>롬앤 자사 페이지</td><td>2026-12-05</td><td>희소성 + 프로모션</td><td>지금 구매하기</td><td>[원문][9]</td></tr>
+<tr><td>페리페라</td><td>"하늘아래 같은 애쉬 컬러는 없잖아!" (브로우 마스카라 광고)</td><td>페리페라 자사 페이지</td><td>2026-11-10</td><td>기능·USP(컬러 선택)</td><td>—</td><td>[원문][10]</td></tr>
+<tr><td>페리페라</td><td>"#광고 틴트를 샀더니 치크도 줘요🫢"</td><td>크리에이터(Minsco) × 페리페라</td><td>2026-12-02</td><td>프로모션 + 사회적 증거("매년 #올영어워즈 수상" — 크리에이터 문구, 회사 주장 기준 미확인)</td><td>—</td><td>[원문][10]</td></tr>
+<tr><td>3CE</td><td>확인 못 함(텍스트 없는 광고, 게재 중 약 8건)</td><td>3CE</td><td>2026-12-05</td><td>—</td><td>Learn More</td><td>[원문][11]</td></tr>
+<tr><td>어뮤즈</td><td>"#광고 틴트보다 더 자주 바르는 컬러 립밤 추천"</td><td>크리에이터(yun.beautylog) × 어뮤즈</td><td>2026-12-01</td><td>혜택형, 자매 브랜드 '로듀' 홍보</td><td>—</td><td>[원문][12]</td></tr>
+</tbody></table></div>
+<p class="reading">게재 중 광고는 틴트보다 컨투어·글로스·치크·브로우 등 다른 품목이 많았다. 롬앤 광고는 자사 명의·가격 중심이고, 페리페라·어뮤즈는 크리에이터 명의의 브랜디드 콘텐츠 광고가 많다(라이브러리 상위 결과 중 페리페라 6건 중 4건, 어뮤즈 관련 5건 중 5건이 크리에이터 명의) [원문][10][12]. 틴트 자체의 기능 메시지는 네 브랜드 모두 약하다 [판단].</p>
+</section>
+
+<section class="page">
+<h2>5. 포지셔닝 분석</h2>
+<p class="lead">결론: 롬앤은 "저가 × 컬러·트렌드" 칸에 페리페라와 함께 몰려 있고, "저가 × 가치·성분" 칸이 비어 있다.</p>
+<ul><li>가로축 — 대표 틴트 정가: 확인된 정가로 환산(10,000원 = -5, 22,000원 = +5, 1,200원당 1칸). 근거: [원문][2][5][6]</li><li>세로축 — 가치·성분 강조(-) ↔ 컬러·트렌드 강조(+): 각 브랜드 인스타 소개글과 집행 광고의 주 메시지로 판단 [판단]. 가격과 따로 움직이는 축(같은 13,000원인 롬앤·페리페라도 위치가 다름)이라 독립성 조건을 만족한다.</li></ul>
+<div class="map-box"><svg id="posmap" viewBox="0 0 620 560" role="img" aria-label="포지셔닝 맵"></svg><p class="map-note" id="map-note"></p></div>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>브랜드</th>
+<th>좌표 (x, y)</th>
+<th>좌표 근거</th>
+<th>포지셔닝 문장</th>
+</tr></thead><tbody>
+<tr class="target"><td>롬앤</td><td>(-2.5, 2.5)</td><td>정가 13,000원, "청순" 컬러 무드·코덕 컬러 출시 중심 [원문][2][4]</td><td>컬러를 수집하는 10~20대에게, 데일리 틴트 중에서 "코덕이 고른 컬러"를 주는 브랜드 [판단]</td></tr>
+<tr><td>페리페라</td><td>(-2.5, 1)</td><td>정가 13,000원, 올영 세일·기획세트 중심 [원문][5][13]</td><td>가성비를 따지는 10~20대에게, 틴트 중 "세일 때 가장 알찬 구성"을 주는 브랜드 [판단]</td></tr>
+<tr><td>3CE</td><td>(2.5, 4)</td><td>정가 19,000원, "on-trend stylish" [원문][6][14]</td><td>스타일을 표현하려는 20대에게, 틴트 중 "트렌드 컬러와 무드"를 주는 브랜드 [판단]</td></tr>
+<tr><td>어뮤즈</td><td>(0, -3.5)</td><td>정가 확인 필요(좌표 잠정), "Skin-first, 100% vegan" [원문][15]</td><td>성분을 따지는 20대에게, 색조 중 "비건·스킨 퍼스트"를 주는 브랜드 [판단]</td></tr>
+</tbody></table></div>
+<p>빈 자리: 왼쪽 아래(저가 × 가치·성분)는 비어 있다. 다만 이 칸에 수요가 있는지는 확인하지 못했으므로 "기회 후보"로만 본다 [판단].</p>
+</section>
+
+<section class="page">
+<h2>6. 3C 분석과 핵심 성공 요인</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>C</th>
+<th>핵심 사실</th>
+<th>근거</th>
+</tr></thead><tbody>
+<tr><td>Customer</td><td>화장품 소매판매 감소(33.3조, -2.9%), 온라인 침투율 41.4%로 상승, 역직구 화장품 +20.4%</td><td>[원문][16][17]</td></tr>
+<tr><td>Competitor</td><td>페리페라: 같은 정가·올영 세일 집중, 크리에이터 광고 / 3CE: 고가·스타일 무드, 팔로워 최다 / 어뮤즈: 비건 가치, 대기업 인수 후 성장</td><td>[원문][5][6][10][13][14][15], [요약][19]</td></tr>
+<tr><td>Company</td><td>수출 비중 약 65%, 팔로워 84.1만, 커뮤니티형 계정 운영 / 판관비 증가로 이익률 하락</td><td>[원문][1][4]</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>고객이 중시</th>
+<th>경쟁사 현황</th>
+<th>자사 역량</th>
+<th>KSF</th>
+</tr></thead><tbody>
+<tr><td>온라인에서 고르고 세일 때 산다 [판단, 근거 [16][9]]</td><td>모두 올영 세일 가격 경쟁 [원문][9][10]</td><td>공식몰 상시 할인, 올영 광고 집행 [원문][2][9]</td><td>세일 밖에서도 사게 만드는 이유(컬러 신제품·커뮤니티)</td></tr>
+<tr><td>해외 소비자의 K-틴트 수요 [원문][17]</td><td>3CE는 로레알 글로벌 유통 [요약][20]</td><td>수출 1,461.6억 원 [원문][1]</td><td>해외 팬을 국내 수준의 커뮤니티로 묶는 운영</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page">
+<h2>7. STP (현재 STP 추론 → 개선 제안)</h2>
+<p>세분화 변수: 추구 혜택 × 구매 상황 [판단]. 세그먼트 규모는 공개 자료로 확인하지 못했다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>세그먼트</th>
+<th>특징</th>
+<th>규모</th>
+<th>경쟁 강도</th>
+<th>롬앤 적합도</th>
+</tr></thead><tbody>
+<tr><td>컬러 수집 코덕</td><td>신컬러 출시마다 구매, 커뮤니티 활동</td><td>확인 필요</td><td>중</td><td>높음 (코덕파티·개발일지 하이라이트 [원문][4])</td></tr>
+<tr><td>세일 가성비족</td><td>올영 세일·기획세트 때 구매</td><td>확인 필요</td><td>높음 (페리페라)</td><td>중</td></tr>
+<tr><td>트렌드 무드족</td><td>패션·무드 표현</td><td>확인 필요</td><td>높음 (3CE)</td><td>낮음</td></tr>
+<tr><td>성분·가치 지향</td><td>비건·저자극</td><td>확인 필요</td><td>중 (어뮤즈)</td><td>낮음</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>세그먼트</th>
+<th>규모 ×0.3</th>
+<th>성장성 ×0.2</th>
+<th>경쟁 낮음 ×0.2</th>
+<th>적합도 ×0.3</th>
+<th>합계</th>
+</tr></thead><tbody>
+<tr><td>컬러 수집 코덕</td><td>3</td><td>3</td><td>3</td><td>5</td><td>3.6</td></tr>
+<tr><td>세일 가성비족</td><td>5</td><td>2</td><td>1</td><td>3</td><td>3.0</td></tr>
+<tr><td>트렌드 무드족</td><td>4</td><td>3</td><td>2</td><td>2</td><td>2.7</td></tr>
+<tr><td>성분·가치 지향</td><td>3</td><td>4</td><td>3</td><td>1</td><td>2.6</td></tr>
+</tbody></table></div>
+<p>점수는 모두 [판단]. 규모는 확인된 값이 없어 상대 평가했다. 표적화 전략: 집중(컬러 수집 코덕) + 세일 가성비족 보조.</p>
+<p>페르소나(가상 인물): 22세 대학생 "지민". 신상 컬러 발색 리뷰를 인스타·유튜브에서 보고, 올영 세일 때 2~3개를 한 번에 산다. 불만은 "비슷한 컬러가 너무 많다". 근거: 롬앤 하이라이트의 Review·코덕파티 운영 [원문][4], 12월 올영 특가 광고 [원문][9]. 인물 세부는 가상이다.</p>
+<p>포지셔닝: 현재는 "코덕 컬러 틴트"로 추론된다 [판단]. 권장은 "코덕이 같이 만드는 컬러" — 커뮤니티 참여(개발일지, 컬러 투표)를 메시지 전면에 둔다.</p>
+</section>
+
+<section class="page">
+<h2>8. SWOT과 TOWS 전략</h2>
+<div class="swot">
+<div class="S"><h4>S 강점 (내부)</h4><ol><li>해외 매출 기반: 2025년 수출 1,461.6억 원, 매출의 약 65% [원문][1]</li><li>팔로워 84.1만 — 직접 경쟁 페리페라(73만)보다 많음 [원문][4][13]</li><li>팬 커뮤니티형 운영(코덕파티, 개발일지, Rom&amp;ate) [원문][4]</li></ol></div>
+<div class="W"><h4>W 약점 (내부)</h4><ol><li>이익률 하락: 영업이익률 12.1%(2025) → 8.3%(최근 4분기), 판관비 611억 → 830억 원 [원문][1] (계산)</li><li>가격 차별화 없음: 대표 틴트 정가가 페리페라와 같은 13,000원 [원문][2][5]</li><li>광고가 자사 명의 가격 소구에 치우침, 크리에이터 협업 광고가 상위 결과에 없음 [원문][9]</li></ol></div>
+<div class="O"><h4>O 기회 (외부)</h4><ol><li>화장품 온라인 침투율 41.4%로 상승 [원문][16]</li><li>화장품 역직구 +20.4% (2025) [원문][17]</li></ol></div>
+<div class="T"><h4>T 위협 (외부)</h4><ol><li>국내 화장품 소매판매 3년 연속 감소(2025년 33.3조, -2.9%) [원문][16]</li><li>경쟁사의 크리에이터 협업 광고 확대(페리페라·어뮤즈) [원문][10][12]</li><li>대기업 계열 경쟁사(로레알 3CE, 신세계 어뮤즈)의 자본력 [요약][19][20]</li></ol></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>구분</th>
+<th>전략</th>
+<th>조합</th>
+</tr></thead><tbody>
+<tr><td>SO1</td><td>해외 팬에게 공식몰 역직구 전용 컬러·세트를 출시하고, 국가별 인스타 계정으로 신컬러 공개를 동시에 한다</td><td>S1 × O2</td></tr>
+<tr><td>ST1</td><td>코덕파티 참여자 중 크리에이터를 골라 브랜디드 콘텐츠 광고로 집행한다(자사 명의 광고 일부 대체)</td><td>S3 × T2</td></tr>
+<tr><td>WO1</td><td>세일 의존을 줄이려 공식몰 회원 대상 "컬러 투표 → 한정 출시"를 상시 운영하고 판관비 대비 공식몰 매출을 지표로 본다</td><td>W1·W2 × O1</td></tr>
+<tr><td>WT1</td><td>가격 경쟁 대신 "같은 가격, 코덕이 고른 컬러" 메시지로 정가 할인 폭을 줄인다</td><td>W2 × T1</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page">
+<h2>9. 시사점과 제언</h2>
+<p class="lead">핵심 발견</p>
+<ol><li>롬앤은 해외 비중이 약 65%인 회사인데, 국내 광고는 올영 세일 가격 소구에 머문다 → 국내는 가격, 해외는 팬덤이라는 이원 구조 [판단].</li><li>같은 13,000원대의 페리페라는 크리에이터 협업 광고로 신뢰를 빌려 오고 있다 → 롬앤의 커뮤니티 자산이 광고에 쓰이지 않고 있다 [판단].</li><li>판관비가 1년 새 약 36% 늘었지만(611억 → 830억, 계산) 매출은 1.6% 늘었다(2,240억 → 2,276억, 계산) → 마케팅 효율 점검이 필요하다 [원문][1].</li></ol>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>제언</th>
+<th>대상·채널</th>
+<th>성과 지표</th>
+<th>근거 분석</th>
+</tr></thead><tbody>
+<tr><td>코덕 크리에이터 협업 광고</td><td>컬러 수집 코덕, 인스타·릴스</td><td>협업 광고 비중, 저장·공유 수</td><td>ST1, KSF 1</td></tr>
+<tr><td>컬러 투표 → 공식몰 한정 출시</td><td>공식몰 회원</td><td>세일 기간 외 매출 비중</td><td>WO1, 빈 자리</td></tr>
+<tr><td>해외 역직구 전용 세트</td><td>일본·중화권 팬, 공식몰</td><td>역직구 주문 수</td><td>SO1, O2</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page">
+<h2>10. 한계와 추가 조사 제안</h2>
+<ul><li>매출은 회사(아이패밀리에스씨) 단위이며 브랜드 단독 매출이 아니다. 재무는 공시 기반 2차 데이터(밸류라인)로 확인했고 DART 사업보고서 원문은 열지 않았다.</li><li>롬앤 틴트 용량, 어뮤즈 정가는 확인하지 못해 용량당 가격 비교가 불완전하다.</li><li>인스타그램 게시 빈도·참여율은 로그인 필요로 확인하지 못했다. 3CE 광고 카피는 텍스트 없는 광고여서 확인하지 못했다.</li><li>립 틴트 단독 시장 규모와 세그먼트 규모는 공개 자료가 없어 상대 평가했다. 해외 매출 비중 기사(1,409억/2,049억)는 기준 연도가 불분명해 쓰지 않았다 [요약][21].</li><li>보완 조사 제안(설문 문항 초안): ① 최근 3개월 틴트 구매 채널 ② 틴트 고를 때 가장 중요한 기준 ③ 세일이 아닐 때 정가로 산 적이 있는지 ④ 롬앤·페리페라·3CE·어뮤즈 중 떠오르는 이미지 ⑤ 컬러 투표 참여 의향.</li></ul>
+</section>
+
+<section class="page" id="sources-page">
+<h2>출처</h2>
+<ol class="sources" id="sources">
+<li>밸류라인(재무 데이터 서비스, 공시 기반 2차 가공). (26.3Q 업데이트). <i>아이패밀리에스씨(114840) 손익계산서, 연결 IFRS</i>. <a href="https://www.valueline.co.kr/finance/income/114840" target="_blank" rel="noopener">https://www.valueline.co.kr/finance/income/114840</a> — 확인일 2026-12-06, 원문 (DART 원문 미확인)</li>
+<li>롬앤 공식 홈페이지 (주)아이패밀리에스씨. (실시간). <i>롬앤 공식몰 "쥬시 래스팅 틴트" 검색 결과</i>. <a href="https://romand.co.kr/product/search.html?keyword=%EC%A5%AC%EC%8B%9C+%EB%9E%98%EC%8A%A4%ED%8C%85+%ED%8B%B4%ED%8A%B8" target="_blank" rel="noopener">https://romand.co.kr/product/search.html?keyword=%EC%A5%AC%EC%8B%9C+%EB%9E%98%EC%8A%A4%ED%8C%85+%ED%8B%B4%ED%8A%B8</a> — 확인일 2026-12-06, 원문</li>
+<li>롬앤. (실시간). <i>롬앤 공식 홈페이지 (공식 SNS 링크)</i>. <a href="https://romand.co.kr/" target="_blank" rel="noopener">https://romand.co.kr/</a> — 확인일 2026-12-06, 원문</li>
+<li>인스타그램. (실시간). <i>롬앤 romand official (@romandyou)</i>. <a href="https://www.instagram.com/romandyou/" target="_blank" rel="noopener">https://www.instagram.com/romandyou/</a> — 확인일 2026-12-06, 원문 (프로필 상단만, 게시물 목록은 로그인 필요)</li>
+<li>마켓컬리. (실시간). <i>[페리페라] 무드 글로이 틴트 26종</i>. <a href="https://www.kurly.com/goods/1002019365" target="_blank" rel="noopener">https://www.kurly.com/goods/1002019365</a> — 확인일 2026-12-06, 원문</li>
+<li>3CE 공식 홈페이지. (실시간). <i>3CE 립틴트 목록</i>. <a href="https://www.3cecosmetics.com/all-products/lips/lip-tint" target="_blank" rel="noopener">https://www.3cecosmetics.com/all-products/lips/lip-tint</a> — 확인일 2026-12-06, 원문</li>
+<li>마켓컬리·신라면세점. (실시간). <i>3CE 블러 워터 틴트 용량 4.6g (상품고시)</i>. — 확인일 2026-12-06, 요약</li>
+<li>11번가. (실시간). <i>어뮤즈 젤핏 틴트 3.8g 판매 페이지</i>. — 확인일 2026-12-06, 요약</li>
+<li>Meta. (실시간). <i>Meta 광고 라이브러리 — "롬앤" 정확한 구문, 대한민국, 게재 중</i>. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%22%EB%A1%AC%EC%95%A4%22&amp;search_type=keyword_exact_phrase" target="_blank" rel="noopener">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%22%EB%A1%AC%EC%95%A4%22&amp;search_type=keyword_exact_phrase</a> — 확인일 2026-12-06, 원문</li>
+<li>Meta. (실시간). <i>Meta 광고 라이브러리 — "페리페라"</i>. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%22%ED%8E%98%EB%A6%AC%ED%8E%98%EB%9D%BC%22&amp;search_type=keyword_exact_phrase" target="_blank" rel="noopener">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%22%ED%8E%98%EB%A6%AC%ED%8E%98%EB%9D%BC%22&amp;search_type=keyword_exact_phrase</a> — 확인일 2026-12-06, 원문</li>
+<li>Meta. (실시간). <i>Meta 광고 라이브러리 — "3CE"</i>. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%223CE%22&amp;search_type=keyword_exact_phrase" target="_blank" rel="noopener">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%223CE%22&amp;search_type=keyword_exact_phrase</a> — 확인일 2026-12-06, 원문</li>
+<li>Meta. (실시간). <i>Meta 광고 라이브러리 — "어뮤즈"</i>. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%22%EC%96%B4%EB%AE%A4%EC%A6%88%22&amp;search_type=keyword_exact_phrase" target="_blank" rel="noopener">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=KR&amp;q=%22%EC%96%B4%EB%AE%A4%EC%A6%88%22&amp;search_type=keyword_exact_phrase</a> — 확인일 2026-12-06, 원문</li>
+<li>인스타그램. (실시간). <i>페리페라 Peripera Official (@peripera_official)</i>. <a href="https://www.instagram.com/peripera_official/" target="_blank" rel="noopener">https://www.instagram.com/peripera_official/</a> — 확인일 2026-12-06, 원문 (프로필 상단만)</li>
+<li>인스타그램. (실시간). <i>3CE (@3ce_official)</i>. <a href="https://www.instagram.com/3ce_official/" target="_blank" rel="noopener">https://www.instagram.com/3ce_official/</a> — 확인일 2026-12-06, 원문 (프로필 상단만)</li>
+<li>인스타그램. (실시간). <i>AMUSE 어뮤즈 (@amuse)</i>. <a href="https://www.instagram.com/amuse/" target="_blank" rel="noopener">https://www.instagram.com/amuse/</a> — 확인일 2026-12-06, 원문 (프로필 상단만)</li>
+<li>CNC뉴스. (발행일 확인 필요 (국가데이터처 2026-02-02 발표 인용)). <i>'25년 화장품 온라인 매출 13.8조원 7.1%↑</i>. <a href="https://cncnews.co.kr/news/article.html?no=10703" target="_blank" rel="noopener">https://cncnews.co.kr/news/article.html?no=10703</a> — 확인일 2026-12-06, 원문 (기사, 통계 원자료 미확인)</li>
+<li>뉴데일리 경제. (2026-02-02). <i>온라인거래 272兆 '사상 최대'</i>. <a href="https://biz.newdaily.co.kr/site/data/html/2026/02/02/2026020200320.amp.html" target="_blank" rel="noopener">https://biz.newdaily.co.kr/site/data/html/2026/02/02/2026020200320.amp.html</a> — 확인일 2026-12-06, 원문</li>
+<li>IB토마토. (확인 필요). <i>클리오 연결 매출 2025년 3,289억 원</i>. — 확인일 2026-12-06, 요약</li>
+<li>딜사이트·한경비즈니스. (2024-08-02 / 2025-08-11). <i>신세계인터내셔날, 어뮤즈 지분 100% 713억 원 인수(2024년 10월 취득) / 2025년 상반기 매출 322억 원</i>. — 확인일 2026-12-06, 요약</li>
+<li>머니투데이방송. (2018-05-03). <i>로레알, 난다(스타일난다) 지분 100% 인수</i>. — 확인일 2026-12-06, 요약</li>
+<li>다음 뉴스(원 매체 확인 필요). (기준 연도 확인 필요(2024년으로 보임)). <i>아이패밀리에스씨 해외 매출 1,409억 원(전체 2,049억 원의 약 70%)</i>. — 확인일 2026-12-06, 요약</li>
+<li>글로우픽. (2026년 7월 작성으로 요약됨). <i>글로우픽 틴트 카테고리 순위(리뷰 기반)</i>. — 확인일 2026-12-06, 요약</li>
+</ol>
+</section>
+</main>
+
+<!-- 포지셔닝 맵 데이터: 이것만 채우면 맵이 그려진다 -->
+<script type="application/json" id="positioning-data">
+{
+  "xAxis": {
+    "left": "저가 (1만 원)",
+    "right": "고가 (2.2만 원)"
+  },
+  "yAxis": {
+    "bottom": "가치·성분 강조",
+    "top": "컬러·트렌드 강조"
+  },
+  "note": "좌표는 분석자 판단([판단]). 가로축은 대표 틴트 정가 환산, 어뮤즈 가로 위치는 정가 미확인으로 잠정.",
+  "brands": [
+    {
+      "name": "롬앤",
+      "x": -2.5,
+      "y": 2.5,
+      "target": true
+    },
+    {
+      "name": "페리페라",
+      "x": -2.5,
+      "y": 1
+    },
+    {
+      "name": "3CE",
+      "x": 2.5,
+      "y": 4
+    },
+    {
+      "name": "어뮤즈 (잠정)",
+      "x": 0,
+      "y": -3.5
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  // ---- 근거 배지와 각주 링크 ----
+  var TAGS = {"원문":"orig","요약":"sum","추정":"est","판단":"judge"};
+  function decorate(root){
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var p = n.parentNode;
+        if(!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest('.tag,.fn')) return NodeFilter.FILTER_REJECT;
+        return /\[(원문|요약|추정|판단|\d{1,3})\]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var frag = document.createDocumentFragment();
+      var parts = n.nodeValue.split(/(\[(?:원문|요약|추정|판단|\d{1,3})\])/);
+      parts.forEach(function(s){
+        var m = /^\[(.+)\]$/.exec(s);
+        if(m && TAGS[m[1]]){
+          var sp = document.createElement('span'); sp.className = 'tag ' + TAGS[m[1]]; sp.textContent = m[1];
+          sp.contentEditable = 'false'; frag.appendChild(sp);
+        } else if(m && /^\d+$/.test(m[1]) && !n.parentNode.closest('#sources-page')){
+          var a = document.createElement('a'); a.className = 'fn'; a.href = '#src-' + m[1]; a.textContent = '[' + m[1] + ']';
+          frag.appendChild(a);
+        } else if(s){ frag.appendChild(document.createTextNode(s)); }
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+    document.querySelectorAll('#sources > li').forEach(function(li, i){ li.id = 'src-' + (i + 1); });
+  }
+
+  // ---- 목차 ----
+  function buildToc(){
+    var toc = document.getElementById('toc'); if(!toc) return;
+    var ol = document.createElement('ol');
+    document.querySelectorAll('#report h2:not([data-notoc])').forEach(function(h, i){
+      h.id = h.id || 'sec-' + (i + 1);
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li);
+    });
+    toc.innerHTML = ''; toc.appendChild(ol);
+  }
+
+  // ---- 포지셔닝 맵 ----
+  function drawMap(){
+    var svg = document.getElementById('posmap'); if(!svg) return;
+    var data;
+    try { data = JSON.parse(document.getElementById('positioning-data').textContent); }
+    catch(e){ svg.outerHTML = '<p style="color:var(--w)">포지셔닝 맵 데이터(JSON) 형식 오류: ' + e.message + '</p>'; return; }
+    var NS = 'http://www.w3.org/2000/svg', W = 620, H = 560, pad = 70, cx = W/2, cy = H/2 - 10;
+    var R = (Math.min(W, H) - pad * 2) / 2;
+    function el(tag, attrs, text){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text != null) e.textContent = text; svg.appendChild(e); return e; }
+    function px(v){ return cx + Math.max(-5, Math.min(5, v)) / 5 * R; }
+    function py(v){ return cy - Math.max(-5, Math.min(5, v)) / 5 * R; }
+    svg.innerHTML = '';
+    var cs = getComputedStyle(document.documentElement);
+    var line = cs.getPropertyValue('--line').trim(), ink = cs.getPropertyValue('--ink').trim(),
+        muted = cs.getPropertyValue('--muted').trim(), point = cs.getPropertyValue('--point').trim();
+    el('rect', {x: cx - R, y: cy - R, width: R * 2, height: R * 2, fill: 'none', stroke: line});
+    el('line', {x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: muted, 'stroke-width': 1.5});
+    el('line', {x1: cx, y1: cy - R, x2: cx, y2: cy + R, stroke: muted, 'stroke-width': 1.5});
+    el('text', {x: cx - R, y: cy + R + 22, 'font-size': 13}, '◀ ' + data.xAxis.left);
+    el('text', {x: cx + R, y: cy + R + 22, 'font-size': 13, 'text-anchor': 'end'}, data.xAxis.right + ' ▶');
+    el('text', {x: cx, y: cy - R - 10, 'font-size': 13, 'text-anchor': 'middle'}, '▲ ' + data.yAxis.top);
+    el('text', {x: cx, y: cy + R + 44, 'font-size': 13, 'text-anchor': 'middle'}, '▼ ' + data.yAxis.bottom);
+    (data.brands || []).forEach(function(b){
+      var r = 7 + (b.size ? Math.max(1, Math.min(5, b.size)) * 4 : 4);
+      var x = px(b.x), y = py(b.y);
+      el('circle', {cx: x, cy: y, r: r, fill: b.target ? point : muted, 'fill-opacity': b.target ? .9 : .45, stroke: b.target ? point : 'none', 'stroke-width': 2});
+      var t = el('text', {x: x, y: y - r - 6, 'font-size': b.target ? 15 : 13, 'font-weight': b.target ? 700 : 500, 'text-anchor': 'middle'}, b.name);
+      t.setAttribute('fill', ink);
+    });
+    var note = document.getElementById('map-note');
+    if(note){ note.textContent = (data.note || '') + (data.sizeLabel ? ' 원 크기: ' + data.sizeLabel + '.' : ''); decorate(note); }
+  }
+
+  // ---- 도구 막대 ----
+  var editing = false;
+  document.getElementById('btn-edit').addEventListener('click', function(){
+    editing = !editing; this.classList.toggle('on', editing);
+    document.body.classList.toggle('editing', editing);
+    document.querySelectorAll('#report h1,#report h2,#report h3,#report h4,#report p,#report li,#report td,#report th,#report .meta,#report .kicker')
+      .forEach(function(n){ if(n.closest('#toc')) return; n.contentEditable = editing ? 'true' : 'false'; });
+    if(!editing){ buildToc(); }
+  });
+  document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('btn-theme').addEventListener('click', function(){
+    var r = document.documentElement, cur = r.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-theme', dark ? 'light' : 'dark'); drawMap();
+  });
+  window.addEventListener('beforeprint', function(){ document.documentElement.setAttribute('data-theme','light'); drawMap(); });
+
+  decorate(document.getElementById('report'));
+  buildToc();
+  drawMap();
+})();
+</script>
+</body>
+</html>
