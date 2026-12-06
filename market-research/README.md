@@ -70,9 +70,22 @@ market-research/
 │  ├─ sns-ad-analysis.md        브랜드 조사 카드, SNS 지표, 광고 카피 소구 유형
 │  ├─ report-structure.md       보고서 목차, 학교·실무 문체, 조별과제 역할 분담·발표 목차
 │  └─ checklist.md              전달 전 점검표
-└─ assets/
-   └─ report-template.html      편집·PDF 저장 가능한 HTML 보고서 템플릿
+├─ assets/
+│  ├─ report-template.html      편집·PDF 저장 가능한 HTML 보고서 템플릿
+│  └─ build_report.py           report.md + sources.md → report.html 변환 (표준 라이브러리만)
+└─ examples/
+   └─ romand-20261206/          테스트 실행 결과 예시 (롬앤, 빠른 깊이)
 ```
+
+`report.md`를 고친 뒤 HTML을 다시 만들려면:
+
+```bash
+python3 ~/.claude/skills/market-research/assets/build_report.py research/<브랜드>-<날짜>/report.md
+```
+
+## 예시
+
+`examples/romand-20261206/`은 롬앤으로 "빠른" 깊이를 돌린 실제 결과입니다(기준일 2026-12-06). 숫자는 그 날짜 기준이므로 과제에 그대로 쓰지 말고 형식 참고용으로만 보세요. `report.html`을 브라우저로 열면 완성본 모습을 볼 수 있습니다.
 
 ## 한계
 
