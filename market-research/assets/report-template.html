@@ -61,6 +61,7 @@ h3{font-size:18px;margin:28px 0 8px}
 .summary li{margin-bottom:6px}
 .table-wrap{overflow-x:auto;margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+table.wide{font-size:12.5px}
 th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
 th{background:var(--point-soft);font-weight:700;white-space:nowrap}
 tr.target td{background:color-mix(in srgb,var(--point-soft) 55%,transparent);font-weight:500}
@@ -92,7 +93,12 @@ body.editing [contenteditable="true"]:focus{outline:2px solid var(--point)}
   main{max-width:none;margin:0;padding:0}
   .page{border:none;border-radius:0;padding:0 0 12mm;margin:0;break-after:page}
   .page:last-child{break-after:auto}
-  table,.swot>div,.map-box{break-inside:avoid}
+  .table-wrap{overflow:visible}
+  table{min-width:0;font-size:11px}
+  table.wide{font-size:9.5px}
+  th,td{padding:4px 5px;overflow-wrap:anywhere}
+  thead{display:table-header-group}
+  tr,.swot>div,.map-box{break-inside:avoid}
   a{color:inherit}
   @page{size:A4;margin:16mm 14mm}
   .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
