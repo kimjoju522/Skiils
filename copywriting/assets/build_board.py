@@ -21,6 +21,8 @@ copies.md 형식(SKILL.md "결과물"과 같다):
 - 채점표의 점수 열 이름은 "합계"나 "총점"으로 시작하면 된다(예: "합계(가중)").
 - `## 요약` 장은 보드 맨 위에, 나머지 `##` 장(입력 정리, 점검 메모, 목적별 장)은 보드 아래에 그대로 붙는다.
 - 어느 장이든 "카피"와 "글자 수" 열이 있는 표(예: 매체 규격 맞춤표)는 글자 수를 검사한다.
+- 베스트 이유와 "아깝게 떨어진 안" 문장에 쓴 "○자"가 그 카피의 실제 글자 수와 맞는지 검사한다
+  ("14자라" → 실제 길이와 비교, "15자 이내"·"안팎" 같은 상한·어림 표현은 넘는지만 본다). 이 검사는 --fix 가 고치지 않는다.
 - 카피 안의 줄바꿈은 " / " 로 쓴다. 글자 수는 공백 포함, " / " 제외.
 """
 import argparse
@@ -76,6 +78,38 @@ def risky(text):
     for a in ALLOW:
         text = text.replace(a, "")
     return [w for w in RISKY if w in text]
+
+
+LEN_RE = re.compile(r"(?<![\d.,])(\d{1,3})\s*자(\s*(?:이내|이하|안에|안쪽|까지|미만|안팎|내외|정도|넘|이상|초과))?")
+BOUND_UPPER = ("이내", "이하", "안에", "안쪽", "까지", "미만")
+
+
+def lengths_of(it, kind):
+    """카피의 실제 글자 수 후보(배너는 메인·서브·CTA·메인+서브)."""
+    if kind == "banner":
+        m, s_, c = count_len(it.get("main")), count_len(it.get("sub")), count_len(it.get("cta"))
+        return {m, s_, c, m + s_}
+    return {count_len(it.get("text"))}
+
+
+def check_reason_lengths(text, cid, it, kind, where, warnings):
+    """이유 문장 속 '○자'가 카피의 실제 글자 수와 맞는지 본다."""
+    if not it:
+        return
+    real = lengths_of(it, kind)
+    if kind == "banner":
+        shown = f"메인 {count_len(it.get('main'))} / 서브 {count_len(it.get('sub'))} / CTA {count_len(it.get('cta'))}"
+    else:
+        shown = str(count_len(it.get("text")))
+    for m in LEN_RE.finditer(text):
+        n, tail = int(m.group(1)), (m.group(2) or "").strip()
+        if tail in BOUND_UPPER:
+            if min(real) > n:
+                warnings.append(f"{where} {cid} 이유에 '{m.group(0).strip()}'라고 썼지만 실제는 {shown}자다.")
+        elif tail:
+            continue  # 안팎·이상·넘 같은 어림·하한 표현은 건너뛴다
+        elif n not in real:
+            warnings.append(f"{where} {cid} 이유에 '{n}자'라고 썼지만 실제 글자 수는 {shown}자다.")
 
 
 def inline(text):
@@ -310,6 +344,14 @@ def parse_type(sec, kind, warnings, fixes):
             extra_lines += ["### " + name] + body
     if not best:
         warnings.append(f"'{label}' 장에 '### 베스트 3'이 없다.")
+    by_id = {it["id"]: it for it in items}
+    for b in best:
+        check_reason_lengths(b["reason"], b["id"], by_id.get(b["id"]), kind, f"'{label}' 베스트", warnings)
+    for ln in best_rest:
+        mentioned = set(re.findall(r"\*\*([HSB]\d+)\*\*", ln))
+        if len(mentioned) == 1:
+            cid = mentioned.pop()
+            check_reason_lengths(ln, cid, by_id.get(cid), kind, f"'{label}' 아깝게 떨어진 안", warnings)
     note = md_to_html(without_table(main_lines)).strip()
     best_note = md_to_html(best_rest).strip()
     return {"kind": kind, "label": label, "items": items, "best": best,
