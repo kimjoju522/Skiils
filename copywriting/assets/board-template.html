@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카피 시안 보드</title>
+<!--
+==================== 채우는 법 (Claude용) ====================
+※ 기본은 손으로 채우지 않는다: copies.md 를 쓰고
+   python3 build_board.py copies.md  로 만든다(SKILL.md "결과물").
+   아래는 파이썬을 실행할 수 없을 때의 수동 방법이다.
+1. 이 파일을 copy/<제품>-<YYYYMMDD>/board.html 로 복사한다.
+2. 아래 <script id="board-data"> 의 JSON만 바꾼다. 형식:
+   {
+     "title": "제품 카피 시안",
+     "meta": "기준일 · 목적 · 매체",
+     "top": [{"title":"요약","html":"<p>■ …</p>"}],
+     "strategy": [["타깃","…"],["인사이트","…"],["핵심 제안","…"]],
+     "strategy_note": "",
+     "types": [
+       {"kind":"headline","label":"헤드라인",
+        "items":[{"id":"H1","text":"첫 줄 / 둘째 줄","tone":"감성·서정","appeal":"감성·무드형","technique":"비유","len":14,"score":21}],
+        "best":[{"id":"H1","reason":"[기준] 근거 → 효과. 보완: …"}],
+        "note":"<p>표 앞 메모(선택)</p>", "best_note":"<p>아깝게 떨어진 안(선택)</p>"},
+       {"kind":"banner","label":"배너 카피",
+        "items":[{"id":"B1","main":"메인","sub":"서브","cta":"CTA","tone":"…","appeal":"…","len":"메인 2 / 서브 2"}],
+        "best":[]}
+     ],
+     "extras": [{"title":"점검 메모","html":"<ul><li>…</li></ul>"}]
+   }
+   kind 는 headline / slogan / banner. 줄바꿈은 " / ". score(합계), flags(["[확인 필요]"]), note, best_note 는 없으면 빼도 된다.
+3. <title> 을 바꾼다. 예시 문구("예시 제품")가 남지 않게 한다.
+===============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f3f0; --paper:#ffffff; --ink:#1d2024; --muted:#626a73; --line:#dde0e4;
+  --point:#ff5a36; --best:#f2b705; --warn:#d6336c; --chip:#eef0f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --paper:#1f2226; --ink:#e8eaed; --muted:#a2a9b2; --line:#343940; --chip:#2a2e34;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --paper:#1f2226; --ink:#e8eaed; --muted:#a2a9b2; --line:#343940; --chip:#2a2e34;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.6;word-break:keep-all}
+button,select,input{font:inherit;color:inherit}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line);font-size:14px}
+.toolbar .group{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.toolbar button,.toolbar select{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer}
+.toolbar button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.toolbar label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.toolbar input[type=color]{width:30px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+.toolbar .sp{flex:1}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
+header.cover h1{font-size:32px;font-weight:900;margin:8px 0 4px;line-height:1.3}
+header.cover .meta{color:var(--muted)}
+.strategy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:20px 0 8px}
+.strategy div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.strategy b{display:block;font-size:12px;color:var(--point);letter-spacing:.04em;margin-bottom:2px}
+section.type{margin-top:40px}
+section.type>h2{font-size:22px;margin:0 0 12px;display:flex;gap:10px;align-items:baseline}
+section.type>h2 small{font-size:14px;color:var(--muted);font-weight:500}
+.bestbox{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--best);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.bestbox h3{margin:0 0 6px;font-size:15px}
+.bestbox ol{margin:0;padding-left:20px}
+.bestbox li{margin:6px 0}
+.bestbox .q{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
+.card.best{border-color:var(--best);box-shadow:0 0 0 1px var(--best) inset}
+.card .id{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.card .id .star{color:var(--best);font-size:13px}
+.card .text{font-size:20px;font-weight:700;line-height:1.4;outline:none;border-radius:6px;min-height:1.4em}
+.card .text:focus,.banner [contenteditable]:focus{box-shadow:0 0 0 2px var(--point)}
+.serif .card .text,.serif .banner .main,.serif .bestbox .q{font-family:'Noto Serif KR',serif}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.tone{color:#fff}
+.chip.warn{background:var(--warn);color:#fff}
+.card .tools{display:flex;justify-content:flex-end;gap:6px}
+.card .tools button{font-size:12px;border:1px solid var(--line);background:transparent;border-radius:6px;padding:2px 8px;cursor:pointer;color:var(--muted)}
+.reason{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+/* 배너 미리보기는 실제 광고의 축소 모형이다: 글자 크기를 화면 폭이 아니라 배너 폭(cqw)에 비례시켜
+   어떤 화면에서 봐도 같은 비율로 보이고, 넘침 표시가 실제 규격에서의 넘침을 뜻하게 한다. */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.bgrid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.bgrid.full{grid-template-columns:1fr}
+@media (max-width:480px){.bgrid.wide{grid-template-columns:1fr}}
+.bwrap{container-type:inline-size;width:100%}
+.banner{position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--point);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8% 9%;gap:4cqw}
+.banner.r1x1{aspect-ratio:1/1}.banner.r4x5{aspect-ratio:4/5}.banner.r9x16{aspect-ratio:9/16;padding:22% 9%}
+.banner .main{font-weight:900;font-size:8.6cqw;line-height:1.3;outline:none}
+.banner .sub{font-size:4.8cqw;opacity:.92;line-height:1.5;outline:none}
+.banner .cta{align-self:flex-start;background:#fff;color:#111;font-weight:700;font-size:4.4cqw;border-radius:999px;padding:.45em 1.1em;outline:none}
+.banner.r191{aspect-ratio:1.91/1;padding:5% 7%;gap:2cqw}
+.banner.r191 .main{font-size:5.4cqw}.banner.r191 .sub{font-size:2.9cqw}.banner.r191 .cta{font-size:2.6cqw}
+.banner.strip{aspect-ratio:6.4/1;flex-direction:row;align-items:center;justify-content:space-between;padding:0 4%;gap:3cqw}
+.banner.strip .main{font-size:3.3cqw}.banner.strip .sub{display:none}.banner.strip .cta{align-self:center;white-space:nowrap;font-size:2.2cqw}
+.banner.light{color:#111}.banner.light .cta{background:#111;color:#fff}
+.overflow-flag{position:absolute;top:6px;right:6px;background:var(--warn);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}
+.note{font-size:14px;color:var(--muted);margin:-4px 0 12px}
+.note p{margin:4px 0}
+.bestbox .more{font-size:13px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.bestbox .more p{margin:4px 0}
+.top section{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--point);border-radius:12px;padding:16px 20px;margin-top:20px}
+.top h2{margin:0 0 6px;font-size:18px}.top p{margin:4px 0}
+.extras section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-top:24px}
+.extras h2{margin-top:0;font-size:20px}
+.extras table,.top table,.note table,.snote table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
+.extras th,.extras td,.top th,.top td,.note th,.note td,.snote th,.snote td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.extras th,.top th,.note th,.snote th{background:var(--chip)}
+.snote{font-size:14px;color:var(--muted)}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:640px){header.cover h1{font-size:24px}.card .text{font-size:18px}}
+@media print{
+  .toolbar,.card .tools,.overflow-flag{display:none!important}
+  body{background:#fff}
+  .card,.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section.type{break-before:page}
+}
+</style>
+</head>
+<body>
+<div class="toolbar" id="toolbar">
+  <div class="group" id="kindTabs"></div>
+  <div class="group" id="toneChips"></div>
+  <button id="bestOnly">★ 베스트만</button>
+  <span class="sp"></span>
+  <label>배너 <select id="ratio">
+    <option value="r1x1">피드 1:1</option>
+    <option value="r4x5">피드 4:5</option>
+    <option value="r9x16">스토리 9:16</option>
+    <option value="r191">가로형 1.91:1</option>
+    <option value="strip">띠 배너</option>
+  </select></label>
+  <label>색 <input type="color" id="pointColor" value="#ff5a36"></label>
+  <button id="fontBtn">명조</button>
+  <button id="themeBtn">다크</button>
+  <button id="printBtn">PDF로 저장</button>
+</div>
+<main id="app">
+  <header class="cover"><div class="meta" id="meta"></div><h1 id="title"></h1></header>
+  <div class="top" id="top"></div>
+  <div class="strategy" id="strategy"></div>
+  <div class="snote" id="snote"></div>
+  <div id="types"></div>
+  <div class="extras" id="extras"></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script id="board-data" type="application/json">
+{"title":"예시 제품 카피 시안","meta":"기준일 2026-01-01 · 목적 표준 · 매체 인스타 피드",
+ "strategy":[["타깃","예시 타깃"],["핵심 제안","예시 핵심 제안"]],
+ "types":[
+  {"kind":"headline","label":"헤드라인","items":[{"id":"H1","text":"예시 헤드라인 / 둘째 줄","tone":"감성·서정","appeal":"감성·무드형","technique":"비유","len":12}],"best":[{"id":"H1","reason":"예시 이유"}]},
+  {"kind":"banner","label":"배너 카피","items":[{"id":"B1","main":"예시 메인 문구","sub":"예시 서브 문구","cta":"지금 보기","tone":"직설·혜택","appeal":"혜택·결과형","len":"메인 7 / 서브 7"}],"best":[]}
+ ],
+ "extras":[]}
+</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('board-data').textContent);
+  var TONE_COLORS = ['#e8590c','#1c7ed6','#2b8a3e','#7048e8','#c2255c','#0c8599','#5c940d','#862e9c','#d9480f','#364fc7','#a61e4d','#495057'];
+  var tones = [];
+  D.types.forEach(function(t){ t.items.forEach(function(it){ if(it.tone && tones.indexOf(it.tone)<0) tones.push(it.tone); }); });
+  var toneColor = {}; tones.forEach(function(t,i){ toneColor[t] = TONE_COLORS[i % TONE_COLORS.length]; });
+  var state = {kind:'all', tones:{}, best:false};
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function lines(node, s){ (s||'').split(' / ').forEach(function(p,i){ if(i) node.appendChild(document.createElement('br')); node.appendChild(document.createTextNode(p)); }); }
+  function plain(node){ return node.innerText.replace(/\n+/g,' / ').trim(); }
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},1200); }
+  function copy(text){ if(navigator.clipboard) navigator.clipboard.writeText(text).then(function(){toast('복사했어요');},function(){toast('복사 실패');}); }
+
+  document.title = D.title; document.getElementById('title').textContent = D.title; document.getElementById('meta').textContent = D.meta || '';
+  var st = document.getElementById('strategy');
+  (D.strategy||[]).forEach(function(r){ var d=el('div'); d.appendChild(el('b',null,r[0])); d.appendChild(el('span',null,r[1])); st.appendChild(d); });
+  if(D.strategy_note) document.getElementById('snote').innerHTML=D.strategy_note;
+  var topEl=document.getElementById('top');
+  (D.top||[]).forEach(function(x){ var s=el('section'); s.appendChild(el('h2',null,x.title)); var b=el('div'); b.innerHTML=x.html; s.appendChild(b); topEl.appendChild(s); });
+
+  // toolbar: kind tabs
+  var tabs = document.getElementById('kindTabs');
+  [['all','전체']].concat(D.types.map(function(t){return [t.kind,t.label];})).forEach(function(k){
+    var b=el('button',null,k[1]); b.dataset.kind=k[0]; if(k[0]==='all') b.classList.add('on');
+    b.onclick=function(){ state.kind=k[0]; [].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b);}); apply(); };
+    tabs.appendChild(b);
+  });
+  var tc = document.getElementById('toneChips');
+  tones.forEach(function(t){
+    var b=el('button',null,t); b.style.borderColor=toneColor[t];
+    b.onclick=function(){ state.tones[t]=!state.tones[t]; b.classList.toggle('on',state.tones[t]); if(state.tones[t]){b.style.background=toneColor[t];b.style.color='#fff';}else{b.style.background='';b.style.color='';} apply(); };
+    tc.appendChild(b);
+  });
+  document.getElementById('bestOnly').onclick=function(){ state.best=!state.best; this.classList.toggle('on',state.best); apply(); };
+
+  var typesEl = document.getElementById('types');
+  D.types.forEach(function(t){
+    var bestIds = {}; (t.best||[]).forEach(function(b,i){ bestIds[b.id]={rank:i+1,reason:b.reason}; });
+    var byId = {}; t.items.forEach(function(it){ byId[it.id]=it; });
+    var sec = el('section','type'); sec.dataset.kind=t.kind;
+    var h=el('h2',null,t.label); h.appendChild(el('small',null,t.items.length+'개')); sec.appendChild(h);
+    if(t.note){ var nt=el('div','note'); nt.innerHTML=t.note; sec.appendChild(nt); }
+    if((t.best||[]).length){
+      var bb=el('div','bestbox'); bb.appendChild(el('h3',null,'★ 베스트 '+t.best.length)); var ol=el('ol');
+      t.best.forEach(function(b){ var it=byId[b.id]||{}; var li=el('li'); var q=el('span','q');
+        q.textContent=b.id+'  '+(t.kind==='banner'?[it.main,it.sub,it.cta].filter(Boolean).join(' | '):(it.text||'').replace(/ \/ /g,' '));
+        li.appendChild(q); li.appendChild(el('div','reason',b.reason)); ol.appendChild(li); });
+      bb.appendChild(ol);
+      if(t.best_note){ var mo=el('div','more'); mo.innerHTML=t.best_note; bb.appendChild(mo); }
+      sec.appendChild(bb);
+    }
+    var grid = el('div', t.kind==='banner'?'bgrid':'grid');
+    t.items.forEach(function(it){
+      var c=el('div','card'); c.dataset.tone=it.tone||''; if(bestIds[it.id]){c.classList.add('best'); c.dataset.best='1';}
+      var idr=el('div','id'); idr.appendChild(el('span',null,it.id)); if(bestIds[it.id]) idr.appendChild(el('span','star','★ 베스트 '+bestIds[it.id].rank)); c.appendChild(idr);
+      if(t.kind==='banner'){
+        var bw=el('div','bwrap'); var bn=el('div','banner '+(store('cw-ratio')||'r1x1')); bw.appendChild(bn);
+        var m=el('div','main'); lines(m,it.main); m.contentEditable=true;
+        var s=el('div','sub'); lines(s,it.sub); s.contentEditable=true;
+        var a=el('div','cta',it.cta||''); a.contentEditable=true;
+        bn.appendChild(m); if(it.sub) bn.appendChild(s); if(it.cta) bn.appendChild(a); c.appendChild(bw);
+      } else {
+        var tx=el('div','text'); lines(tx,it.text); tx.contentEditable=true; c.appendChild(tx);
+      }
+      var ch=el('div','chips');
+      if(it.tone){ var tn=el('span','chip tone',it.tone); tn.style.background=toneColor[it.tone]; ch.appendChild(tn); }
+      [it.appeal,it.technique].forEach(function(v){ if(v) ch.appendChild(el('span','chip',v)); });
+      if(it.len!==undefined && it.len!=='') ch.appendChild(el('span','chip',typeof it.len==='number'?it.len+'자':it.len));
+      if(it.score) ch.appendChild(el('span','chip','점수 '+it.score));
+      (it.flags||[]).forEach(function(f){ ch.appendChild(el('span','chip warn',f)); });
+      c.appendChild(ch);
+      var tools=el('div','tools'); var cb=el('button',null,'복사');
+      cb.onclick=function(){ copy(t.kind==='banner'?[].map.call(c.querySelectorAll('.banner>div'),plain).join('\n'):plain(c.querySelector('.text'))); };
+      tools.appendChild(cb); c.appendChild(tools);
+      grid.appendChild(c);
+    });
+    sec.appendChild(grid); typesEl.appendChild(sec);
+  });
+
+  var ex=document.getElementById('extras');
+  (D.extras||[]).forEach(function(x){ var s=el('section'); s.appendChild(el('h2',null,x.title)); var b=el('div'); b.innerHTML=x.html; s.appendChild(b); ex.appendChild(s); });
+
+  function apply(){
+    var anyTone = Object.keys(state.tones).some(function(k){return state.tones[k];});
+    [].forEach.call(document.querySelectorAll('section.type'),function(s){ s.classList.toggle('hidden', state.kind!=='all' && s.dataset.kind!==state.kind); });
+    [].forEach.call(document.querySelectorAll('.card'),function(c){
+      var hide = (anyTone && !state.tones[c.dataset.tone]) || (state.best && !c.dataset.best);
+      c.classList.toggle('hidden', hide);
+    });
+    ex.classList.toggle('hidden', state.kind!=='all');
+    checkOverflow();
+  }
+  function checkOverflow(){
+    [].forEach.call(document.querySelectorAll('.banner'),function(b){
+      var f=b.querySelector('.overflow-flag'); if(f) f.remove();
+      if(b.scrollHeight>b.clientHeight+2 || b.scrollWidth>b.clientWidth+2){ b.appendChild(el('span','overflow-flag','글자 넘침')); }
+    });
+  }
+  // banner ratio
+  var ratio=document.getElementById('ratio'); ratio.value=store('cw-ratio')||'r1x1';
+  function gridWidth(){ [].forEach.call(document.querySelectorAll('.bgrid'),function(g){ g.classList.toggle('wide',ratio.value==='r191'); g.classList.toggle('full',ratio.value==='strip'); }); }
+  ratio.onchange=function(){ store('cw-ratio',ratio.value); [].forEach.call(document.querySelectorAll('.banner'),function(b){ b.className='banner '+ratio.value+(isLight(color.value)?' light':''); }); gridWidth(); checkOverflow(); };
+  gridWidth();
+  // point color
+  function isLight(hex){ var n=parseInt(hex.slice(1),16); var r=n>>16,g=(n>>8)&255,b=n&255; return (r*299+g*587+b*114)/1000>170; }
+  var color=document.getElementById('pointColor'); color.value=store('cw-color')||'#ff5a36';
+  function setColor(){ document.documentElement.style.setProperty('--point',color.value); [].forEach.call(document.querySelectorAll('.banner'),function(b){ b.classList.toggle('light',isLight(color.value)); }); store('cw-color',color.value); }
+  color.oninput=setColor; setColor();
+  var fontBtn=document.getElementById('fontBtn');
+  fontBtn.onclick=function(){ var on=document.body.classList.toggle('serif'); fontBtn.classList.toggle('on',on); setTimeout(checkOverflow,300); };
+  var themeBtn=document.getElementById('themeBtn');
+  themeBtn.onclick=function(){ var dark=document.documentElement.getAttribute('data-theme')!=='dark'; document.documentElement.setAttribute('data-theme',dark?'dark':'light'); themeBtn.classList.toggle('on',dark); };
+  document.getElementById('printBtn').onclick=function(){ window.print(); };
+  document.addEventListener('input',function(e){ if(e.target.closest('.banner')) checkOverflow(); });
+  window.addEventListener('resize',checkOverflow);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(checkOverflow);
+  apply();
+})();
+</script>
+</body>
+</html>
